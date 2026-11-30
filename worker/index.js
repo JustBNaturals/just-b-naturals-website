@@ -166,6 +166,8 @@ async function handleOrder(request,env){
   try{
     const data=await request.json();if(clean(data.website,50))return json({ok:true,orderId:"Submitted"});
     const order={language:(data.language||data.locale)==="fr"?"fr":"en",firstName:clean(data.firstName,80),lastName:clean(data.lastName,80),email:clean(data.email,160).toLowerCase(),phone:clean(data.phone,40),area:clean(data.area,220),fulfillment:["pickup","delivery","arrange"].includes(data.fulfillment)?data.fulfillment:"pickup",deliveryAddress:clean(data.deliveryAddress,220),deliveryPlaceId:clean(data.deliveryPlaceId,300),deliveryDistanceKm:null,deliveryFeeCents:null,payment:["cash","etransfer"].includes(data.payment)?data.payment:"etransfer",notes:clean(data.notes,1000),marketingConsent:data.marketingConsent===true,consentText:clean(data.consentText,300),consentedAt:clean(data.consentedAt,60)||new Date().toISOString(),items:normalizeItems(data.items),orderId:`JB-${new Date().toISOString().slice(2,10).replaceAll("-","")}-${crypto.randomUUID().slice(0,4).toUpperCase()}`,orderEmail:env.ORDER_EMAIL||"justbnaturalss@gmail.com"};
+    order.couponCode = String(data.couponCode || "").trim().toUpperCase();
+    if (order.couponCode && order.couponCode !== "MERCI10") return json({error: order.language === "fr" ? "Code de réduction inconnu." : "Unknown discount code."}, 400);
     if(!validName(order.firstName)||!validName(order.lastName))return json({error:"Please provide a valid first and last name."},400);
     if(!validEmail(order.email))return json({error:"Please provide a complete, valid email address."},400);
     if(!validPhone(order.phone))return json({error:"Please provide a valid phone number or leave it blank."},400);
@@ -180,7 +182,7 @@ async function handleOrder(request,env){
       if(previous){
         const saved=JSON.parse(previous.order_json);
         const lines=o=>JSON.stringify(o.items.map(i=>[i.id,i.quantity]).sort());
-        if(saved.email!==order.email||lines(saved)!==lines(order)||saved.fulfillment!==order.fulfillment||saved.deliveryAddress!==order.deliveryAddress||saved.payment!==order.payment)return json({error:'This request key belongs to a different order. Refresh and try again.'},409);
+        if((saved.couponCode || "")!==order.couponCode||saved.email!==order.email||lines(saved)!==lines(order)||saved.fulfillment!==order.fulfillment||saved.deliveryAddress!==order.deliveryAddress||saved.payment!==order.payment)return json({error:'This request key belongs to a different order. Refresh and try again.'},409);
         const delivered=await deliverOrderEmails(env,saved);return json({ok:true,orderId:saved.orderId,status:'pending_confirmation',emailPending:!delivered.complete,reused:true});
       }
     }
@@ -205,7 +207,7 @@ async function handleOrder(request,env){
     if(order.items.some(item=>!Number.isInteger(item.priceCents)))return json({error:"One or more product prices need to be set before this order can be sent."},400);
     order.campaignConfig=await readCampaign(env);
     order.createdAt=new Date().toISOString();
-    Object.assign(order,priceOrder(order.items,order.campaignConfig,new Date(order.createdAt)));
+    Object.assign(order,priceOrder(order.items,order.campaignConfig,new Date(order.createdAt),order.couponCode));
     if(order.fulfillment==="delivery")order.deliveryFeeCents=localDeliveryFee(order.deliveryDistanceKm,order.itemSubtotalCents);
     order.estimatedTotalCents=order.itemSubtotalCents+(Number.isInteger(order.deliveryFeeCents)?order.deliveryFeeCents:0);
     await saveCampaignOrder(env,order);
@@ -213,7 +215,7 @@ async function handleOrder(request,env){
     const emailDelivery=await deliverOrderEmails(env,order);
     try{await recordMetric(env.INVENTORY_DB,'request_created');}catch(_){}
     let subscriberAdded=false;if(order.marketingConsent&&order.consentText){try{await addSubscriber(env,order.email);await recordConsent(env,{email:order.email,consentText:order.consentText,consentedAt:order.consentedAt,source:`checkout ${order.orderId}`});subscriberAdded=true}catch(_){subscriberAdded=false}}
-    return json({ok:true,orderId:order.orderId,status:"pending_confirmation",emailPending:!emailDelivery.complete,subscriberAdded,pricing:{regularSubtotalCents:order.regularSubtotalCents,discountCents:order.discountCents,itemSubtotalCents:order.itemSubtotalCents,estimatedTotalCents:order.estimatedTotalCents,donationCommitmentCents:order.donationCommitmentCents}});
+    return json({ok:true,orderId:order.orderId,status:"pending_confirmation",emailPending:!emailDelivery.complete,subscriberAdded,pricing:{couponDiscountCents:order.couponDiscountCents,regularSubtotalCents:order.regularSubtotalCents,discountCents:order.discountCents,itemSubtotalCents:order.itemSubtotalCents,estimatedTotalCents:order.estimatedTotalCents,donationCommitmentCents:order.donationCommitmentCents}});
   }catch(_){if(savedOrderId)try{await env.INVENTORY_DB.prepare("UPDATE campaign_orders SET email_status='failed' WHERE order_id=?").bind(savedOrderId).run();}catch(_){}return json({error:"The order could not be sent. Please try again or use the email option.",...(savedOrderId?{orderId:savedOrderId}:{})},500)}
 }
 async function deliverOrderEmails(env,order){
@@ -259,8 +261,9 @@ async function handleSubscribe(request,env){
 
 function promotionEmailRows(order){
   const fr=order.language==="fr";
-  if(!order.qualifyingPairs)return "";
-  return `<tr><th style="padding:8px 0;text-align:left;color:#9a405f">${fr?"Promotion de savons d’octobre":"October soap offer applied"}</th><td style="text-align:right">−${money(order.discountCents)}</td></tr><tr><td colspan="2" style="padding:8px 0">${fr?"Engagement de Just B envers Ruban Rose":"Just B’s commitment to Ruban Rose"}: ${money(order.donationCommitmentCents)} (${fr?"après paiement; aucun supplément":"after payment; no extra charge"}).</td></tr>`;
+  const couponRow = order.couponDiscountCents ? `<tr><th style="text-align:left">MERCI10 (10%)</th><td style="text-align:right">−${money(order.couponDiscountCents)}</td></tr>` : "";
+  if(!order.qualifyingPairs)return couponRow;
+  return couponRow + `<tr><th style="padding:8px 0;text-align:left;color:#9a405f">${fr?"Promotion de savons d’octobre":"October soap offer applied"}</th><td style="text-align:right">−${money(order.discountCents)}</td></tr><tr><td colspan="2" style="padding:8px 0">${fr?"Engagement de Just B envers Ruban Rose":"Just B’s commitment to Ruban Rose"}: ${money(order.donationCommitmentCents)} (${fr?"après paiement; aucun supplément":"after payment; no extra charge"}).</td></tr>`;
 }
 function frenchCustomerHtml(order){
   return `<div lang="fr" style="max-width:620px;margin:auto;font-family:Arial,sans-serif;color:#173329"><p>Just B Natural</p><h1>Votre demande a été reçue, ${escapeHtml(order.firstName)}.</h1><p>Numéro de demande : <strong>${escapeHtml(order.orderId)}</strong>.</p><ul>${order.items.map(i=>`<li>${escapeHtml(i.name)} × ${i.quantity} — ${money(i.priceCents*i.quantity)}</li>`).join("")}</ul><table style="width:100%"><tr><th style="text-align:left">Sous-total des produits</th><td>${money(order.regularSubtotalCents)}</td></tr>${promotionEmailRows(order)}<tr><th style="text-align:left">Sous-total après promotion</th><td>${money(order.itemSubtotalCents)}</td></tr><tr><th style="text-align:left">${order.fulfillment==="arrange"?"Livraison ou ramassage à convenir":order.fulfillment==="delivery"?"Livraison locale estimée":"Ramassage local"}</th><td>${order.fulfillment==="arrange"?"À confirmer avant le paiement":money(order.deliveryFeeCents||0)}</td></tr><tr><th style="text-align:left">${order.fulfillment==="arrange"?"Total des produits":"Total estimé"}</th><td><strong>${money(order.estimatedTotalCents)}</strong></td></tr></table><p><strong>Veuillez attendre avant de payer.</strong> Rien n’a été facturé ou finalisé. Nous confirmerons la disponibilité, le ${order.fulfillment==="arrange"?"lieu de ramassage ou la livraison":order.fulfillment==="delivery"?"prix de livraison":"ramassage"} et les instructions de paiement par courriel. ${order.fulfillment==="arrange"?'<a href="https://ig.me/m/justb.naturals">Écrivez-nous pour convenir du ramassage.</a>':""}</p></div>`;
@@ -278,7 +281,7 @@ async function readCampaign(env){
 async function saveCampaignOrder(env,order){
   // Public campaign ledger remains free of contact details. Private fulfillment copies expire after 90 days.
   await ensureBusiness(env.INVENTORY_DB);
-  const snapshot={items:order.items.map(({id,name,quantity,priceCents})=>({id,name,quantity,priceCents})),campaignConfig:order.campaignConfig,qualifyingPairs:order.qualifyingPairs,regularSubtotalCents:order.regularSubtotalCents,discountCents:order.discountCents,itemSubtotalCents:order.itemSubtotalCents,donationCommitmentCents:order.donationCommitmentCents,estimatedTotalCents:order.estimatedTotalCents,deliveryFeeCents:order.deliveryFeeCents,language:order.language};
+  const snapshot={couponCode:order.couponCode,couponDiscountCents:order.couponDiscountCents,items:order.items.map(({id,name,quantity,priceCents})=>({id,name,quantity,priceCents})),campaignConfig:order.campaignConfig,qualifyingPairs:order.qualifyingPairs,regularSubtotalCents:order.regularSubtotalCents,discountCents:order.discountCents,itemSubtotalCents:order.itemSubtotalCents,donationCommitmentCents:order.donationCommitmentCents,estimatedTotalCents:order.estimatedTotalCents,deliveryFeeCents:order.deliveryFeeCents,language:order.language};
   await env.INVENTORY_DB.batch([
     env.INVENTORY_DB.prepare("INSERT INTO campaign_orders(order_id,created_at,order_json,retained_pairs) VALUES(?,?,?,?)").bind(order.orderId,order.createdAt,JSON.stringify(snapshot),order.qualifyingPairs),
     env.INVENTORY_DB.prepare("INSERT INTO order_delivery(order_id,request_key,order_json) VALUES(?,?,?)").bind(order.orderId,order.requestKey||null,JSON.stringify(order))

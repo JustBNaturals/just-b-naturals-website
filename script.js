@@ -214,7 +214,7 @@ function cartPricing(items = orderList) {
   return priceOrder(items.map(item => {
     const product=PRODUCTS.find(p=>p.id===item.id);
     return {id:item.id,quantity:item.quantity,priceCents:Math.round((product?.price||0)*100)};
-  }),soapCampaign);
+  }),soapCampaign, new Date(), document.querySelector('[name="couponCode"]')?.value || "");
 }
 function cartSubtotalCents() { return cartPricing().itemSubtotalCents; }
 function promotionMessage(pricing) {
@@ -226,6 +226,16 @@ function updateCheckoutTotals() {
   const form = document.querySelector("[data-checkout-form]");
   const pricing=cartPricing();
   const subtotal = pricing.itemSubtotalCents;
+  const input = form?.elements.couponCode;
+  if (input) {
+    const code = input.value.trim().toUpperCase();
+    const applied = code === "MERCI10";
+    const error = code && !applied ? t("Unknown code. Check it or clear the field.", "Code inconnu. Vérifiez-le ou effacez le champ.") : "";
+    input.setCustomValidity(error);
+    document.getElementById("coupon-status").textContent = error || (applied ? t("10% discount applied.", "Rabais de 10 % appliqué.") : "");
+    document.querySelector("[data-coupon-row]").hidden = !applied;
+    document.querySelector("[data-coupon-saving]").textContent = "−" + formatPrice(pricing.couponDiscountCents / 100);
+  }
   document.querySelectorAll("[data-promotion-row]").forEach(node=>{node.hidden=!pricing.qualifyingPairs;});
   document.querySelectorAll("[data-promotion-discount]").forEach(node=>{node.textContent=`−${formatPrice(pricing.discountCents/100)}`;});
   document.querySelectorAll("[data-promotion-message]").forEach(node=>{node.textContent=promotionMessage(pricing);node.hidden=!node.textContent;});
@@ -276,6 +286,7 @@ function buildOrderSummary(details = {}) {
     "",
     `Products subtotal: ${formatPrice(pricing.regularSubtotalCents / 100)}`,
     ...(pricing.qualifyingPairs?[`October soap offer: −${formatPrice(pricing.discountCents/100)}`,`Business donation commitment after payment: ${formatPrice(pricing.donationCommitmentCents/100)} to Ruban Rose (no customer charge)`]:[]),
+    ...(pricing.couponDiscountCents ? [`MERCI10 (10%): −${formatPrice(pricing.couponDiscountCents / 100)}`] : []),
     `Subtotal after promotion: ${formatPrice(subtotalCents/100)}`,
     ...(details.fulfillment === "delivery" ? [Number.isInteger(details.deliveryFeeCents) ? `Estimated delivery: ${formatPrice(deliveryFeeCents / 100)}` : "Estimated delivery: pending address", `Estimated order total: ${formatPrice((subtotalCents + deliveryFeeCents) / 100)}`] : [`Estimated order total: ${formatPrice(subtotalCents / 100)}`]),
     "",
@@ -1450,7 +1461,7 @@ initializeMenu();
 initializeOrderList();
 if(document.querySelector('[data-checkout]')){
  const submit=document.querySelector('.checkout-submit');if(submit)submit.disabled=true;
- import('./checkout-ui.js?v=20261123-local-arrangements').then(({initializeCheckoutPage})=>{
+ import('./checkout-ui.js?v=20261130-coupon').then(({initializeCheckoutPage})=>{
   initializeCheckoutPage({STORE,campaignLanguage,t,cartSubtotalCents,updateCheckoutTotals,escapeHtml,buildOrderSummary,initializeInlineValidation,renderOrderList,syncCheckoutState,cart:()=>orderList,clearCart(){orderList=[];orderNotes="";saveOrderList();}});
   if(submit)submit.disabled=false;
  }).catch(()=>{const status=document.querySelector('[data-checkout-status]');if(status)status.textContent=t('Please refresh to load the order form.','Actualisez la page pour charger le formulaire.');});

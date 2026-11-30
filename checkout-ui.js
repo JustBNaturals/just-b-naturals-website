@@ -10,6 +10,7 @@ function checkoutPayload(form) {
   const deliveryFeeCents = Number(data.get("deliveryFeeCents"));
   return {
     language: campaignLanguage,
+    couponCode: String(data.get("couponCode") || "").trim().toUpperCase(),
     firstName: String(data.get("firstName") || "").trim(),
     lastName: String(data.get("lastName") || "").trim(),
     email: String(data.get("email") || "").trim(),
@@ -207,6 +208,7 @@ function initializeCheckout() {
   const checkout = document.querySelector("[data-checkout]");
   const form = document.querySelector("[data-checkout-form]");
   if (!checkout || !form) return;
+  form.querySelector('[name="couponCode"]')?.addEventListener("input", updateCheckoutTotals);
   initializeDeliveryEstimator(form);
   const updateValidation = initializeInlineValidation(form);
   renderOrderList();
