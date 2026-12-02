@@ -32,6 +32,10 @@ export function campaignActive(config = CAMPAIGN_DEFAULTS, now = new Date()) {
   const today = torontoDate(now);
   return config.enabled && today >= config.startDate && today <= config.endDate;
 }
+export function isThankYouCode(value) {
+  return ["BONUS10", "MERCI10"].includes(String(value || "").trim().toUpperCase());
+}
+
 export function priceOrder(items, config = CAMPAIGN_DEFAULTS, now = new Date(), couponCode = "") {
   const active = campaignActive(config, now), soaps = [];
   let regularSubtotalCents = 0;
@@ -46,7 +50,7 @@ export function priceOrder(items, config = CAMPAIGN_DEFAULTS, now = new Date(), 
   let discountCents = 0;
   for (let p = 0; p < qualifyingPairs; p++) discountCents += Math.max(0, soaps[p*2] + soaps[p*2+1] - config.pairPriceCents);
   const afterPromotion = regularSubtotalCents - discountCents;
-  const couponDiscountCents = couponCode.trim().toUpperCase() === "MERCI10" ? Math.round(afterPromotion / 10) : 0;
+  const couponDiscountCents = isThankYouCode(couponCode) ? Math.round(afterPromotion / 10) : 0;
   return { couponDiscountCents, active, eligibleQuantity: soaps.length, qualifyingPairs, regularSubtotalCents, discountCents,
     itemSubtotalCents: afterPromotion - couponDiscountCents,
     donationCommitmentCents: qualifyingPairs * config.donationPerPairCents };

@@ -6,7 +6,7 @@ import { PRODUCTS } from "../product-data.js";
 import { PRODUCT_NAMES } from "../product-names.js";
 import { launchEmailHtml } from "../email-preview.js";
 import { localDeliveryFee } from "../delivery.js";
-import { CAMPAIGN_DEFAULTS, campaignConfig, priceOrder } from "../promotion.js";
+import { CAMPAIGN_DEFAULTS, campaignConfig, isThankYouCode, priceOrder } from "../promotion.js";
 const PRODUCT_CATALOG = PRODUCT_NAMES;
 const SEEDED_INVENTORY_PRICES = new Map(PRODUCTS.filter(product => product.holiday || product.seedInventory).map(product => [product.id, Math.round(product.price * 100)]));
 const NOVEMBER_SOAP_IDS = new Set(["serenity-soap", "cozy-soap", "sunshine-soap", "maple-chai-soap", "boreal-soap", "evergreen-soap", "gingerbread-soap", "peppermint-twist-soap", "grinch-soap", "brume-soap", "himalayan-salt-scrub"]);
@@ -167,7 +167,7 @@ async function handleOrder(request,env){
     const data=await request.json();if(clean(data.website,50))return json({ok:true,orderId:"Submitted"});
     const order={language:(data.language||data.locale)==="fr"?"fr":"en",firstName:clean(data.firstName,80),lastName:clean(data.lastName,80),email:clean(data.email,160).toLowerCase(),phone:clean(data.phone,40),area:clean(data.area,220),fulfillment:["pickup","delivery","arrange"].includes(data.fulfillment)?data.fulfillment:"pickup",deliveryAddress:clean(data.deliveryAddress,220),deliveryPlaceId:clean(data.deliveryPlaceId,300),deliveryDistanceKm:null,deliveryFeeCents:null,payment:["cash","etransfer"].includes(data.payment)?data.payment:"etransfer",notes:clean(data.notes,1000),marketingConsent:data.marketingConsent===true,consentText:clean(data.consentText,300),consentedAt:clean(data.consentedAt,60)||new Date().toISOString(),items:normalizeItems(data.items),orderId:`JB-${new Date().toISOString().slice(2,10).replaceAll("-","")}-${crypto.randomUUID().slice(0,4).toUpperCase()}`,orderEmail:env.ORDER_EMAIL||"justbnaturalss@gmail.com"};
     order.couponCode = String(data.couponCode || "").trim().toUpperCase();
-    if (order.couponCode && order.couponCode !== "MERCI10") return json({error: order.language === "fr" ? "Code de réduction inconnu." : "Unknown discount code."}, 400);
+    if (order.couponCode && !isThankYouCode(order.couponCode)) return json({error: order.language === "fr" ? "Code de réduction inconnu." : "Unknown discount code."}, 400);
     if(!validName(order.firstName)||!validName(order.lastName))return json({error:"Please provide a valid first and last name."},400);
     if(!validEmail(order.email))return json({error:"Please provide a complete, valid email address."},400);
     if(!validPhone(order.phone))return json({error:"Please provide a valid phone number or leave it blank."},400);
@@ -261,7 +261,7 @@ async function handleSubscribe(request,env){
 
 function promotionEmailRows(order){
   const fr=order.language==="fr";
-  const couponRow = order.couponDiscountCents ? `<tr><th style="text-align:left">MERCI10 (10%)</th><td style="text-align:right">−${money(order.couponDiscountCents)}</td></tr>` : "";
+  const couponRow = order.couponDiscountCents ? `<tr><th style="text-align:left">${isThankYouCode(order.couponCode) ? order.couponCode : "BONUS10"} (10%)</th><td style="text-align:right">−${money(order.couponDiscountCents)}</td></tr>` : "";
   if(!order.qualifyingPairs)return couponRow;
   return couponRow + `<tr><th style="padding:8px 0;text-align:left;color:#9a405f">${fr?"Promotion de savons d’octobre":"October soap offer applied"}</th><td style="text-align:right">−${money(order.discountCents)}</td></tr><tr><td colspan="2" style="padding:8px 0">${fr?"Engagement de Just B envers Ruban Rose":"Just B’s commitment to Ruban Rose"}: ${money(order.donationCommitmentCents)} (${fr?"après paiement; aucun supplément":"after payment; no extra charge"}).</td></tr>`;
 }

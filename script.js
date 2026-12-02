@@ -2,7 +2,7 @@ import { initializeGrowth, scentFamilies } from "./growth.js?v=20261123-local-ar
 import { PRODUCTS } from "./product-data.js?v=20261123-local-arrangements";
 import { LOCAL_DELIVERY_MAX_KM, LOCAL_DELIVERY_FEE_CENTS, FREE_DELIVERY_THRESHOLD_CENTS } from "./delivery.js";
 import "./fr.js?v=20261123-local-arrangements";
-import { CAMPAIGN_DEFAULTS, campaignActive, priceOrder } from "./promotion.js";
+import { CAMPAIGN_DEFAULTS, campaignActive, isThankYouCode, priceOrder } from "./promotion.js?v=bonus10";
 import { campaignLanguage, t, initializeCampaignLanguage, campaignHero, campaignPopup, octoberHomeCard, awarenessContent } from "./campaign-ui.js?v=20261016-natural-fade";
 let growthTools = null;
 let soapCampaign = { ...CAMPAIGN_DEFAULTS, enabled: false };
@@ -229,9 +229,10 @@ function updateCheckoutTotals() {
   const input = form?.elements.couponCode;
   if (input) {
     const code = input.value.trim().toUpperCase();
-    const applied = code === "MERCI10";
+    const applied = isThankYouCode(code);
     const error = code && !applied ? t("Unknown code. Check it or clear the field.", "Code inconnu. Vérifiez-le ou effacez le champ.") : "";
     input.setCustomValidity(error);
+    if (applied) document.querySelector("[data-coupon-row] dt").textContent = `${code} (10%)`;
     document.getElementById("coupon-status").textContent = error || (applied ? t("10% discount applied.", "Rabais de 10 % appliqué.") : "");
     document.querySelector("[data-coupon-row]").hidden = !applied;
     document.querySelector("[data-coupon-saving]").textContent = "−" + formatPrice(pricing.couponDiscountCents / 100);
@@ -286,7 +287,7 @@ function buildOrderSummary(details = {}) {
     "",
     `Products subtotal: ${formatPrice(pricing.regularSubtotalCents / 100)}`,
     ...(pricing.qualifyingPairs?[`October soap offer: −${formatPrice(pricing.discountCents/100)}`,`Business donation commitment after payment: ${formatPrice(pricing.donationCommitmentCents/100)} to Ruban Rose (no customer charge)`]:[]),
-    ...(pricing.couponDiscountCents ? [`MERCI10 (10%): −${formatPrice(pricing.couponDiscountCents / 100)}`] : []),
+    ...(pricing.couponDiscountCents ? [`${document.querySelector('[name="couponCode"]').value.trim().toUpperCase()} (10%): −${formatPrice(pricing.couponDiscountCents / 100)}`] : []),
     `Subtotal after promotion: ${formatPrice(subtotalCents/100)}`,
     ...(details.fulfillment === "delivery" ? [Number.isInteger(details.deliveryFeeCents) ? `Estimated delivery: ${formatPrice(deliveryFeeCents / 100)}` : "Estimated delivery: pending address", `Estimated order total: ${formatPrice((subtotalCents + deliveryFeeCents) / 100)}`] : [`Estimated order total: ${formatPrice(subtotalCents / 100)}`]),
     "",
