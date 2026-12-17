@@ -1,9 +1,9 @@
 .noel {--wine:#841932;--pine:#163e32;--butter:#fff5dd;--foil:#ffda91}
 .noel .christmas-announcement {background:var(--pine)}
 .jolly {isolation:isolate;position:relative;overflow:hidden;background:radial-gradient(ellipse at 60% 0%,#ac293c,transparent 74%),linear-gradient(115deg,#73132b,#961d33 60%,#631026);color:var(--butter)}
-.jolly::before {content:"";position:absolute;inset:13px;border:1px solid #f6ca7d70;border-top:0;border-radius:3px;pointer-events:none}
-.jolly > i,.bauble {position:absolute;pointer-events:none;color:var(--foil);font-style:normal;opacity:.85;z-index:-1}
-.bauble {top:0}
+.jolly::before {content:"";position:absolute;inset:0 13px 13px;border:1px solid #f6ca7d70;border-top:0;border-radius:0 0 3px 3px;pointer-events:none}
+.bauble {position:absolute;pointer-events:none;color:var(--foil);font-style:normal;opacity:.85;z-index:-1}
+.bauble {top:-2px;display:block;height:auto}
 .holiday-row {max-width:1080px;margin:auto;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:5%;padding:65px 6% 26px;box-sizing:content-box;text-align:center}
 .hol-kicker,.hol-nav,.hol-shop {font:700 11px/1.5 Manrope,Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase}
 .hol-kicker {color:var(--foil);letter-spacing:.21em}
@@ -69,7 +69,6 @@
  .hol-kicker{font-size:9px;letter-spacing:.15em}
  .bauble{width:29px!important;left:89%!important}
  .bauble:first-of-type{width:31px!important;left:3%!important}
- .jolly > i:nth-of-type(3),.jolly > i:nth-of-type(4),.jolly > i:nth-of-type(7){display:none}
  .hol-offer{font-size:14px;gap:10px;padding:18px 6%}
  .hol-offer svg{width:32px}
  .hol-offer strong{font-size:21px;margin:0 0 5px}
@@ -100,7 +99,23 @@
 .hol-frame .hol-open:focus-visible {outline:3px solid white;outline-offset:-6px}
 .hol-strands {position:absolute;inset:0 13% auto;display:flex;height:68px;pointer-events:none}
 .hol-strands .christmas-lights {position:relative;flex:1;height:100%;top:-4px}
-.hol-strands .christmas-light-bulb {--bulb-color:#ffdd8f!important;box-shadow:0 0 7px #ffda91}
+.noel .christmas-light-bulb {
+  box-shadow:0 0 7px var(--bulb-color);
+  background:radial-gradient(ellipse at 35% 25%,#ffffffbd,transparent 50%),var(--bulb-color);
+}
+.noel .christmas-light-socket:nth-of-type(3n+1) i {--bulb-color:#ff545e}
+.noel .christmas-light-socket:nth-of-type(3n+2) i {--bulb-color:#58e595}
+.noel .christmas-light-socket:nth-of-type(3n) i {--bulb-color:#69acff}
+@media(prefers-reduced-motion:no-preference){
+  .noel .christmas-light-bulb {animation:holiday-glow 5.6s ease-in-out infinite}
+  .noel .christmas-light-socket:nth-of-type(2n) i {animation-delay:-2.8s}
+  .noel .christmas-light-socket:nth-of-type(3n) i {animation-delay:-1.4s;animation-duration:6.4s}
+  .noel .christmas-light-socket:nth-of-type(5n) i {animation-delay:-4s;animation-duration:5s}
+}
+@keyframes holiday-glow {
+  0%,100% {opacity:1;filter:brightness(1.22)}
+  50% {opacity:.56;filter:brightness(.85)}
+}
 .hol-strands .christmas-light-socket {background:#94633b}
 @media(max-width:740px){
  .hol-strands {height:48px}
