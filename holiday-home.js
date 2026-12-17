@@ -68,6 +68,8 @@ if (announcement && torontoToday >= "2026-11-12" && torontoToday <= "2026-12-31"
           <div class="hol-gallery">
             <div class="hol-frame">
               <img src="${path(gallery[0][0])}" alt="${gallery[0][1]}" fetchpriority="high">
+              <video class="hol-loop" muted playsinline loop preload="none" aria-hidden="true" hidden></video>
+              <button type="button" class="hol-pause" hidden aria-label="${t("Pause preview","Suspendre l’aperçu")}"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h3v12H3zM10 2h3v12h-3z"/></svg></button>
               <button class="hol-play" type="button" aria-haspopup="dialog" aria-label="${watch}"><svg aria-hidden="true" viewBox="0 0 24 24" width="25" height="25"><path fill="currentColor" d="M6 3.5v17L21 12Z"/></svg></button>
             </div>
             <div class="hol-nav">
@@ -77,7 +79,6 @@ if (announcement && torontoToday >= "2026-11-12" && torontoToday <= "2026-12-31"
             </div>
           </div>
         </div>
-        <button type="button" class="hol-snow" aria-pressed="true">${t("❄ Snow","❄ Neige")}</button>
       </section>
       <div class="hol-offer">
         <svg aria-hidden="true" viewBox="0 0 60 60" width="44" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M8 27h44v26H8zM4 17h52v10H4zM26 17v36m8 0V17M30 17C2 20 11-9 30 17C49-9 58 20 30 17Z"/></svg>
@@ -96,10 +97,33 @@ if (announcement && torontoToday >= "2026-11-12" && torontoToday <= "2026-12-31"
     const find = s => homeCard.querySelector(s);
     const play = find(".hol-play");
     const film = find(".gift-film");
-    const clip = find("video");
-    play.onclick = () => { film.showModal(); clip.play().catch(()=>{}); };
+    const clip = film.querySelector("video");
+    const loop = find(".hol-loop");
+    const pause = find(".hol-pause");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let inView = !("IntersectionObserver" in window);
+    let stopped = false;
+    loop.muted = true;
+    function syncPreview() {
+      const show = !slide && !reduced.matches && !stopped && !film.open && !document.hidden && inView;
+      if (!show) {
+        loop.pause();
+        loop.hidden = pause.hidden = true;
+        return;
+      }
+      if (!loop.hasAttribute("src")) loop.src = clip.src;
+      loop.hidden = false;
+      loop.play().catch(() => {
+        if (loop.paused) loop.hidden = pause.hidden = true;
+      });
+    }
+    loop.onplaying = () => { pause.hidden = loop.hidden; };
+    pause.onclick = () => { stopped = true; syncPreview(); play.focus(); };
+    reduced.addEventListener("change", syncPreview);
+    document.addEventListener("visibilitychange", syncPreview);
+    play.onclick = () => { film.showModal(); syncPreview(); clip.play().catch(()=>{}); };
     film.onclick = e => { if(e.target === film || e.target.closest("button")) film.close(); };
-    film.onclose = () => { clip.pause(); clip.currentTime=0; };
+    film.onclose = () => { clip.pause(); clip.currentTime=0; syncPreview(); };
     let slide = 0;
     homeCard.querySelectorAll(".hol-nav button").forEach((button,i)=>button.onclick=()=>{
       slide = (slide + (i ? 1 : -1) + gallery.length) % gallery.length;
@@ -109,6 +133,7 @@ if (announcement && torontoToday >= "2026-11-12" && torontoToday <= "2026-12-31"
       img.alt = gallery[slide][1];
       img.style.objectFit = slide===1 ? "contain" : "cover";
       play.hidden = slide !== 0;
+      syncPreview();
       find(".hol-nav span").textContent = "0"+(slide+1)+" / 03";
     });
     const filters = homeCard.querySelectorAll("[data-limit]");
@@ -120,17 +145,13 @@ if (announcement && torontoToday >= "2026-11-12" && torontoToday <= "2026-12-31"
     }
     filters.forEach(b=>b.onclick=()=>choose(b));
     choose(filters[0]);
-    const toggle = find(".hol-snow");
-    const motionPref = matchMedia("(prefers-reduced-motion: reduce)");
-    const setSnow = on => {
-      toggle.setAttribute("aria-pressed",String(on));
-      find(".gift-snow").hidden=!on;
-    };
-    toggle.onclick=()=>setSnow(find(".gift-snow").hidden);
-    function syncMotion(){toggle.hidden=motionPref.matches;setSnow(!motionPref.matches);}
-    motionPref.addEventListener("change",syncMotion);
-    syncMotion();
     homeCard.hidden=false;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([entry]) => {
+        inView = entry.isIntersecting;
+        syncPreview();
+      }).observe(find(".hol-frame"));
+    } else syncPreview();
     startSnow(homeCard);
     twinkleLights(homeCard);
     const featured = document.querySelector(".featured-section");
