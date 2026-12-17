@@ -364,3 +364,48 @@
 }
 
 .christmas-home-card .pink-index-gallery > img[data-wide-photo] { object-fit: contain; }
+
+.gift-preview {
+  display: grid;
+  grid-template-columns: clamp(78px, 9vw, 104px) 1fr;
+  gap: clamp(12px, 1.5vw, 22px);
+  align-items: center;
+  max-width: 470px;
+  margin: 20px 0;
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #fff6e6;
+}
+.gift-preview strong, .gift-preview b { display: block; color: #f6d499; }
+.gift-preview strong { margin-bottom: 4px; font-size: 16px; }
+.gift-preview b { margin-top: 9px; }
+.gift-watch {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #f6d499;
+  border-radius: 10px;
+  background: #132e22;
+  cursor: pointer;
+}
+.gift-watch img { display: block; width: 100%; height: 136px; object-fit: cover; }
+.gift-watch::before, .gift-watch::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.gift-watch::before { width: 42px; height: 42px; border-radius: 50%; background: #fff6e6; }
+.gift-watch:hover::before { background: #f6d499; }
+.gift-watch::after { margin-left: 2px; border: 8px solid transparent; border-right: none; border-left: 13px solid #244438; }
+.gift-watch span { position: absolute; bottom: 5px; right: 5px; background: #000b; color: white; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+.gift-film { margin: auto; background: #111; border: 0; padding: 0; border-radius: 12px; }
+.gift-film::backdrop { background: #071b15db; }
+.gift-film video { display: block; width: min(90vw, 49svh, 450px); aspect-ratio: 9/16; }
+.gift-film button { position: absolute; top: 8px; right: 8px; z-index: 1; width: 40px; height: 40px; border-radius: 50%; border: none; background: #111c; color: white; font-size: 26px; cursor: pointer; }
+@media (max-width: 540px) {
+  .gift-preview { font-size: 13px; }
+  .gift-preview strong { font-size: 14px; }
+}
