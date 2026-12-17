@@ -75,10 +75,13 @@
  .hol-offer strong{font-size:21px;margin:0 0 5px}
  .hol-finder{padding:36px 5%}
  .hol-filters{gap:6px}
- .hol-filters button{font-size:12px;padding:12px}
+ .hol-filters button{font-size:12px;padding:10px 9px;min-height:40px}
  .hol-picks {gap:9px}
- .hol-item {flex-basis:min(68vw,250px)}
- .hol-picks b{width:42px;height:42px;font-size:13px}
+ .hol-item {flex-basis:min(42vw,185px)}
+ .hol-picks b{width:35px;height:35px;font-size:12px;top:6px;right:6px}
+ .hol-picks a{font-size:15px}
+ .hol-picks img{margin-bottom:9px}
+ .hol-picks{margin-top:12px}
 }
 
 .jolly>.christmas-snowman {position:absolute;right:2.3%;bottom:18px;width:clamp(48px,6vw,94px);pointer-events:none}
@@ -92,7 +95,7 @@
 .hol-loop {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .hol-loop[hidden] {display:none}
 
-.hol-frame .hol-poster,.hol-loop {object-position:50% 99%;transform:scale(1.1);transform-origin:50% 87%}
+.hol-frame .hol-poster,.hol-loop {object-position:50% 99%}
 .hol-frame .hol-open {position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;padding:0;cursor:zoom-in;border-radius:inherit}
 .hol-frame .hol-open:focus-visible {outline:3px solid white;outline-offset:-6px}
 .hol-strands {position:absolute;inset:0 13% auto;display:flex;height:68px;pointer-events:none}
@@ -103,4 +106,8 @@
  .hol-strands {height:48px}
  .hol-strands .christmas-lights:not(:first-child){display:none}
  .hol-frame .hol-poster,.hol-loop {object-position:50% 94%;transform:none}
+}
+
+@media(max-width:490px){
+ .hol-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:330px;margin:auto}
 }
