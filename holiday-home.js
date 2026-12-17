@@ -40,12 +40,24 @@ if (announcement && torontoToday >= "2026-11-12" && torontoToday <= "2026-12-31"
       <rect x="-9" y="-52" width="18" height="10" fill="currentColor"/>
       <circle r="43"/><ellipse rx="24" ry="43"/><path d="M0 -43V43M-43 0H43M-36 -22Q0 -6 36 -22M-36 22Q0 6 36 22"/>
       </g></svg>`;
-    const watch=t("Watch with sound","Voir avec le son");
+    const watch=t("Play Christmas video, 15 seconds","Lire la vidéo de Noël, 15 secondes");
     homeCard.innerHTML = `
       <section class="jolly" aria-labelledby="holiday-title">
         <div class="gift-snow" aria-hidden="true"></div>
         ${ornament(4,115,65)}${ornament(9,62,40)}${ornament(91,138,54)}
         ${stars.map(([x,y,s])=>`<i aria-hidden="true" style="left:${x}%;top:${y}%;font-size:${s}px">✦</i>`).join("")}
+        ${christmasLights}
+        <div class="christmas-snowman" aria-hidden="true">
+              <span class="christmas-snowman-shadow"></span>
+              <span class="christmas-snowman-arm"></span>
+              <span class="christmas-snowman-body"></span>
+              <span class="christmas-snowman-head">
+                <span class="christmas-snowman-hat"></span>
+                <span class="christmas-snowman-eyes"></span>
+                <span class="christmas-snowman-nose"></span>
+              </span>
+              <span class="christmas-snowman-scarf"></span>
+            </div>
         <div class="holiday-row">
           <div class="hol-copy">
             <div class="hol-kicker">✦ &nbsp; ${t("Handmade in Aylmer","Fait main à Aylmer")} &nbsp; ✦</div>
@@ -56,7 +68,7 @@ if (announcement && torontoToday >= "2026-11-12" && torontoToday <= "2026-12-31"
           <div class="hol-gallery">
             <div class="hol-frame">
               <img src="${path(gallery[0][0])}" alt="${gallery[0][1]}" fetchpriority="high">
-              <button class="hol-play" type="button" aria-haspopup="dialog"><span>▶︎</span> ${watch} · 0:15</button>
+              <button class="hol-play" type="button" aria-haspopup="dialog" aria-label="${watch}"><svg aria-hidden="true" viewBox="0 0 24 24" width="25" height="25"><path fill="currentColor" d="M6 3.5v17L21 12Z"/></svg></button>
             </div>
             <div class="hol-nav">
               <button type="button" aria-label="${t("Previous","Précédent")}">←</button>
@@ -120,6 +132,7 @@ if (announcement && torontoToday >= "2026-11-12" && torontoToday <= "2026-12-31"
     syncMotion();
     homeCard.hidden=false;
     startSnow(homeCard);
+    twinkleLights(homeCard);
     const featured = document.querySelector(".featured-section");
     if(featured){
       featured.insertAdjacentHTML("afterbegin",christmasLights);

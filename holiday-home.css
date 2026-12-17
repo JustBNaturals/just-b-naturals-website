@@ -15,9 +15,9 @@
 .hol-shop:hover,.hol-play:hover {background:var(--foil);color:#621226}
 .hol-frame {width:min(32vw,364px);aspect-ratio:4/5;position:relative;overflow:hidden;margin:auto;border-radius:50% 50% 7px 7px / 40% 40% 7px 7px;outline:1px solid var(--foil);outline-offset:7px;border:2px solid var(--foil);background:var(--pine);box-shadow:0 22px 46px #37071c5e}
 .hol-frame img {width:100%;height:100%;object-fit:cover}
-.hol-play {position:absolute;bottom:6%;left:50%;transform:translateX(-50%);white-space:nowrap;gap:9px;padding:13px 18px;box-shadow:0 3px 15px #0005;font-size:10px}
+.hol-play {position:absolute;bottom:6%;left:50%;transform:translateX(-50%);width:58px;height:58px;border-radius:50%;padding:0;outline:1px solid var(--butter);outline-offset:4px;box-shadow:0 3px 15px #0005;font-size:10px}
 .hol-play[hidden],.hol-snow[hidden]{display:none}
-.hol-play span {font-size:16px}
+
 .hol-nav {display:flex;gap:16px;align-items:center;justify-content:center;margin-top:16px;position:relative}
 .hol-nav button,.hol-snow {color:inherit;background:none;border:none}
 .hol-nav button {font:24px Georgia;width:44px;height:44px}
@@ -66,7 +66,7 @@
  .hol-copy h2 em {margin-right:.14em}
  .hol-copy p{margin:14px auto 17px;font-size:14px}
  .hol-frame{width:min(68vw,284px);aspect-ratio:1}
- .hol-play{font-size:9px;padding:10px 13px}
+ .hol-play{width:48px;height:48px}
  .hol-nav{margin-top:10px;gap:6px}
  .hol-snow {left:15px;bottom:22px;font-size:9px}
  .hol-kicker{font-size:9px;letter-spacing:.15em}
@@ -84,3 +84,13 @@
  .hol-picks b{width:42px;height:42px;font-size:13px}
 }
 .hol-frame.wide-photo { border-radius:8px; }
+
+.jolly>.christmas-snowman {position:absolute;right:2.3%;bottom:18px;width:clamp(48px,6vw,94px);pointer-events:none}
+.jolly>.christmas-lights {position:absolute;top:0;left:18%;width:64%;height:52px}
+.jolly .christmas-light-wire {stroke:#e9c282}
+.jolly .christmas-light-bulb {width:8px;height:12px}
+@media(max-width:740px){
+ .jolly>.christmas-lights {height:38px;left:13%;width:74%}
+ .jolly>.christmas-snowman {right:16px;bottom:14px;width:43px}
+ .holiday-row {padding-top:52px}
+}
