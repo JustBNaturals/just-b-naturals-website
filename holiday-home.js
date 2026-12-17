@@ -21,15 +21,15 @@ if (announcement && torontoToday >= "2026-11-12" && torontoToday <= "2026-12-31"
     document.body.classList.add("noel");
     const money = n => french ? n + " $" : "$" + n;
     const gifts = [
-      [12,"gift-little-thank-you","little-thank-you-20261123",t("One artisan soap","Un savon artisanal")],
-      [22,"gift-soap-duo","gift-soap-duo-20261113",t("Two artisan soaps","Deux savons artisanaux")],
+      [12,"gift-little-thank-you","little-thank-you-20261123",t("Soap gift set","Coffret savon")],
+      [22,"gift-soap-duo","gift-soap-duo-20261113",t("Soap duo gift set","Coffret de deux savons")],
       [25,"menthol-shower-steamer","menthol-shower-steamer-20261113",t("Menthol shower steamers","Pastilles de douche au menthol")],
       [32,"gift-soap-and-scrub","gift-soap-and-scrub",t("Soap & sugar scrub","Savon et exfoliant au sucre")],
       [80,"gift-complete-care","gift-complete-care",t("Winter Ritual gift set","Coffret Rituel d’hiver")]
     ];
     const gallery = [
       ["aylmer-gifts",t("Christmas gifts under the tree","Cadeaux sous le sapin")],
-      ["holiday-promo-20261113",t("The Christmas collection","La collection de Noël")],
+      [gifts[1][2],t("Two artisan soaps wrapped with a red ribbon","Coffret de deux savons orné d’un ruban rouge")],
       ["gift-complete-care",gifts[4][3]]
     ];
     const path = id => "images/christmas/" + id + ".webp";
@@ -46,7 +46,7 @@ if (announcement && torontoToday >= "2026-11-12" && torontoToday <= "2026-12-31"
         <div class="gift-snow" aria-hidden="true"></div>
         ${ornament(4,115,65)}${ornament(9,62,40)}${ornament(91,138,54)}
         ${stars.map(([x,y,s])=>`<i aria-hidden="true" style="left:${x}%;top:${y}%;font-size:${s}px">✦</i>`).join("")}
-        ${christmasLights}
+        <div class="hol-strands" aria-hidden="true">${christmasLights.repeat(3)}</div>
         <div class="christmas-snowman" aria-hidden="true">
               <span class="christmas-snowman-shadow"></span>
               <span class="christmas-snowman-arm"></span>
@@ -62,15 +62,14 @@ if (announcement && torontoToday >= "2026-11-12" && torontoToday <= "2026-12-31"
           <div class="hol-copy">
             <div class="hol-kicker">✦ &nbsp; ${t("Handmade in Aylmer","Fait main à Aylmer")} &nbsp; ✦</div>
             <h2 id="holiday-title">${t("A little","Un peu de")}<br><em>${t("Christmas","magie de Noël")}</em>${french ? "" : "<br> magic"}</h2>
-            <p>${t("One soap for $12 or two for $22. Both come with a sisal bag and a soap ladder.","Un savon pour 12 $ ou deux pour 22 $. Chaque coffret comprend un sac en sisal et un porte-savon.")}</p>
+            <p>${t("Each gift set comes with a sisal bag and a soap ladder. Choose the single-soap set for $12 or the duo for $22.","Chaque coffret comprend un sac en sisal et un porte-savon. Choisissez le coffret avec un savon à 12 $ ou le duo à 22 $.")}</p>
             <a class="hol-shop" href="${giftUrl}">${t("Shop gift sets","Voir les coffrets")} &nbsp; →</a>
           </div>
           <div class="hol-gallery">
             <div class="hol-frame">
-              <img src="${path(gallery[0][0])}" alt="${gallery[0][1]}" fetchpriority="high">
+              <img class="hol-poster" src="${path(gallery[0][0])}" alt="${gallery[0][1]}" fetchpriority="high">
               <video class="hol-loop" muted playsinline loop preload="none" aria-hidden="true" hidden></video>
-              <button type="button" class="hol-pause" hidden aria-label="${t("Pause preview","Suspendre l’aperçu")}"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 2h3v12H3zM10 2h3v12h-3z"/></svg></button>
-              <button class="hol-play" type="button" aria-haspopup="dialog" aria-label="${watch}"><svg aria-hidden="true" viewBox="0 0 24 24" width="25" height="25"><path fill="currentColor" d="M6 3.5v17L21 12Z"/></svg></button>
+              <button class="hol-open" type="button" aria-haspopup="dialog" aria-label="${watch}"></button>
             </div>
             <div class="hol-nav">
               <button type="button" aria-label="${t("Previous","Précédent")}">←</button>
@@ -95,30 +94,26 @@ if (announcement && torontoToday >= "2026-11-12" && torontoToday <= "2026-12-31"
         <video controls playsinline preload="none" poster="${path(gallery[0][0])}" src="images/christmas/gifts.mp4"></video>
       </dialog>`;
     const find = s => homeCard.querySelector(s);
-    const play = find(".hol-play");
+    const play = find(".hol-open");
     const film = find(".gift-film");
     const clip = film.querySelector("video");
     const loop = find(".hol-loop");
-    const pause = find(".hol-pause");
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     let inView = !("IntersectionObserver" in window);
-    let stopped = false;
     loop.muted = true;
     function syncPreview() {
-      const show = !slide && !reduced.matches && !stopped && !film.open && !document.hidden && inView;
+      const show = !slide && !reduced.matches && !film.open && !document.hidden && inView;
       if (!show) {
         loop.pause();
-        loop.hidden = pause.hidden = true;
+        loop.hidden = true;
         return;
       }
       if (!loop.hasAttribute("src")) loop.src = clip.src;
       loop.hidden = false;
       loop.play().catch(() => {
-        if (loop.paused) loop.hidden = pause.hidden = true;
+        if (loop.paused) loop.hidden = true;
       });
     }
-    loop.onplaying = () => { pause.hidden = loop.hidden; };
-    pause.onclick = () => { stopped = true; syncPreview(); play.focus(); };
     reduced.addEventListener("change", syncPreview);
     document.addEventListener("visibilitychange", syncPreview);
     play.onclick = () => { film.showModal(); syncPreview(); clip.play().catch(()=>{}); };
@@ -128,10 +123,9 @@ if (announcement && torontoToday >= "2026-11-12" && torontoToday <= "2026-12-31"
     homeCard.querySelectorAll(".hol-nav button").forEach((button,i)=>button.onclick=()=>{
       slide = (slide + (i ? 1 : -1) + gallery.length) % gallery.length;
       const img = find(".hol-frame img");
-      find(".hol-frame").classList.toggle("wide-photo",slide===1);
       img.src = path(gallery[slide][0]);
       img.alt = gallery[slide][1];
-      img.style.objectFit = slide===1 ? "contain" : "cover";
+      img.classList.toggle("hol-poster", slide === 0);
       play.hidden = slide !== 0;
       syncPreview();
       find(".hol-nav span").textContent = "0"+(slide+1)+" / 03";
