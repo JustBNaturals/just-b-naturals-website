@@ -29,8 +29,8 @@
 .hol-filters,.hol-picks {display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
 .hol-filters button {border:1px solid #84203466;padding:12px 20px;border-radius:40px;background:none;color:var(--wine);font:600 13px Manrope,Arial,sans-serif}
 .hol-filters button[aria-pressed=true],.hol-filters button:hover {background:var(--wine);color:white}
-.hol-picks {gap:2%;margin:32px auto 0;max-width:1230px}
-.hol-picks a {width:18%;position:relative;color:inherit;text-decoration:none;font:21px/1.15 Georgia,serif}
+.hol-picks {gap:32px 2%;margin:32px auto 0;max-width:1080px}
+.hol-picks a {width:23%;position:relative;color:inherit;text-decoration:none;font:21px/1.15 Georgia,serif}
 .hol-picks img {width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;display:block;margin-bottom:14px}
 .hol-picks b {position:absolute;top:10px;right:10px;background:var(--wine);color:var(--butter);border-radius:50%;width:52px;height:52px;display:grid;place-items:center;font:600 15px Georgia}
 .hol-picks a:hover span {text-decoration:underline;text-underline-offset:4px}

@@ -1334,6 +1334,12 @@ function initializeScrollLife() {
   }
 }
 
+export function holidayGifts() {
+  return PRODUCTS.filter(p => (p.holiday || p.category === "gift-sets") &&
+    !p.unlisted && !isProductUnavailable(p) && Number.isFinite(p.price))
+    .sort((a,b) => a.price - b.price);
+}
+
 function refreshGiftCards() {
   document.querySelectorAll("[data-inventory-gift-grid]").forEach(grid => {
     grid._featuredCarouselCleanup?.();
@@ -1369,6 +1375,7 @@ async function loadInventory() {
     product.availability = productAvailabilityText(product);
   });
   inventoryPending = false;
+  document.dispatchEvent(new Event("jbn:inventory-ready"));
   const catalogueSort = document.querySelector("[data-product-sort]");
   if (catalogueSort) catalogueSort.dispatchEvent(new Event("change"));
   document.querySelectorAll('[data-catalog="featured"]').forEach(grid => {

@@ -1,3 +1,4 @@
+import { holidayGifts } from "./script.js?v=20261217-gifts";
 import { twinkleLights } from "./christmas-twinkle.js?v=20261113-snowman";
 import { startSnow } from "./gift-snow.js?v=20261112-wide";
 import { christmasLights } from "./christmas-lights.js?v=20261112-wide";
@@ -20,17 +21,10 @@ if (announcement && torontoToday >= "2026-11-12" && torontoToday <= "2026-12-31"
   if (homeCard) {
     document.body.classList.add("noel");
     const money = n => french ? n + " $" : "$" + n;
-    const gifts = [
-      [12,"gift-little-thank-you","little-thank-you-20261123",t("Soap gift set","Coffret savon")],
-      [22,"gift-soap-duo","gift-soap-duo-20261113",t("Soap duo gift set","Coffret de deux savons")],
-      [25,"menthol-shower-steamer","menthol-shower-steamer-20261113",t("Menthol shower steamers","Pastilles de douche au menthol")],
-      [32,"gift-soap-and-scrub","gift-soap-and-scrub",t("Soap & sugar scrub","Savon et exfoliant au sucre")],
-      [80,"gift-complete-care","gift-complete-care",t("Winter Ritual gift set","Coffret Rituel d’hiver")]
-    ];
     const gallery = [
       ["aylmer-gifts",t("Christmas gifts under the tree","Cadeaux sous le sapin")],
-      [gifts[1][2],t("Two artisan soaps wrapped with a red ribbon","Coffret de deux savons orné d’un ruban rouge")],
-      ["gift-complete-care",gifts[4][3]]
+      ["gift-soap-duo-20261113",t("Two artisan soaps wrapped with a red ribbon","Coffret de deux savons orné d’un ruban rouge")],
+      ["gift-complete-care",t("Winter Ritual gift set","Coffret Rituel d’hiver")]
     ];
     const path = id => "images/christmas/" + id + ".webp";
     const stars = [[5,43,26],[12,81,18],[48,19,24],[55,66,36],[92,51,28],[86,85,16],[37,87,14]];
@@ -86,7 +80,7 @@ if (announcement && torontoToday >= "2026-11-12" && torontoToday <= "2026-12-31"
       <section class="hol-finder" aria-labelledby="hol-choose">
         <div class="hol-kicker">${t("Santa’s shortlist","Les trouvailles du père Noël")}</div>
         <h2 id="hol-choose">${t("Find a gift by budget","Un cadeau pour chaque budget")}</h2>
-        <div class="hol-filters">${[0,15,25,40].map(n=>`<button type="button" data-limit="${n}" aria-pressed="${!n}">${n?t("Under $"+n,"Moins de "+n+" $"):t("All picks","Tout")}</button>`).join("")}</div>
+        <div class="hol-filters">${[0,15,25,40].map(n=>`<button type="button" data-limit="${n}" aria-pressed="${!n}">${n?t("Up to $"+n,"Jusqu’à "+n+" $"):t("All picks","Tout")}</button>`).join("")}</div>
         <div class="hol-picks" aria-live="polite"></div>
       </section>
       <dialog class="gift-film" aria-label="${watch}">
@@ -134,9 +128,27 @@ if (announcement && torontoToday >= "2026-11-12" && torontoToday <= "2026-12-31"
     function choose(button) {
       filters.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
       const limit = Number(button.dataset.limit);
-      find(".hol-picks").innerHTML = gifts.filter(([price])=>!limit||price<limit).map(([price,id,image,name])=>
-        `<a href="product-${id}.html${french?"?lang=fr":""}"><img loading="lazy" src="${path(image)}" alt=""><span>${name}</span><b>${money(price)}</b></a>`).join("");
+      const picks = find(".hol-picks");
+      const items = holidayGifts().filter(p=>!limit || p.price<=limit);
+      picks.replaceChildren(...items.map(product => {
+        const link = document.createElement("a");
+        link.href = "product-" + product.id + ".html" + (french ? "?lang=fr" : "");
+        const image = new Image();
+        image.loading = "lazy";
+        image.src = product.image;
+        image.alt = "";
+        const title = document.createElement("span");
+        title.textContent = product.id === "gift-little-thank-you"
+          ? t("A Little Thank You gift set","Coffret Un petit merci")
+          : product.name;
+        const price = document.createElement("b");
+        price.textContent = money(product.price);
+        link.append(image,title,price);
+        return link;
+      }));
+      if (!items.length) picks.textContent = t("No gifts available in this range right now.","Aucun cadeau disponible dans cette gamme de prix pour le moment.");
     }
+    document.addEventListener("jbn:inventory-ready", () => choose(find('[data-limit][aria-pressed="true"]')));
     filters.forEach(b=>b.onclick=()=>choose(b));
     choose(filters[0]);
     homeCard.hidden=false;
