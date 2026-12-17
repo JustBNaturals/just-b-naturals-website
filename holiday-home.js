@@ -1,4 +1,4 @@
-import { holidayGifts } from "./script.js?v=20261217-gifts";
+import { holidayGifts, initializeFeaturedCarousel } from "./script.js?v=20261217-carousel";
 import { twinkleLights } from "./christmas-twinkle.js?v=20261113-snowman";
 import { startSnow } from "./gift-snow.js?v=20261112-wide";
 import { christmasLights } from "./christmas-lights.js?v=20261112-wide";
@@ -81,7 +81,7 @@ if (announcement && torontoToday >= "2026-11-12" && torontoToday <= "2026-12-31"
         <div class="hol-kicker">${t("Santa’s shortlist","Les trouvailles du père Noël")}</div>
         <h2 id="hol-choose">${t("Find a gift by budget","Un cadeau pour chaque budget")}</h2>
         <div class="hol-filters">${[0,15,25,40].map(n=>`<button type="button" data-limit="${n}" aria-pressed="${!n}">${n?t("Up to $"+n,"Jusqu’à "+n+" $"):t("All picks","Tout")}</button>`).join("")}</div>
-        <div class="hol-picks" aria-live="polite"></div>
+        <div class="hol-picks" role="region" aria-labelledby="hol-choose" tabindex="0"></div>
       </section>
       <dialog class="gift-film" aria-label="${watch}">
         <button type="button" aria-label="${t("Close video","Fermer la vidéo")}">×</button>
@@ -125,10 +125,16 @@ if (announcement && torontoToday >= "2026-11-12" && torontoToday <= "2026-12-31"
       find(".hol-nav span").textContent = "0"+(slide+1)+" / 03";
     });
     const filters = homeCard.querySelectorAll("[data-limit]");
+    const picks = find(".hol-picks");
+    function arrangePicks() {
+      picks._featuredCarouselCleanup?.();
+      picks.scrollLeft = 0;
+      initializeFeaturedCarousel(picks);
+    }
     function choose(button) {
       filters.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
       const limit = Number(button.dataset.limit);
-      const picks = find(".hol-picks");
+      picks._featuredCarouselCleanup?.();
       const items = holidayGifts().filter(p=>!limit || p.price<=limit);
       picks.replaceChildren(...items.map(product => {
         const link = document.createElement("a");
@@ -144,14 +150,28 @@ if (announcement && torontoToday >= "2026-11-12" && torontoToday <= "2026-12-31"
         const price = document.createElement("b");
         price.textContent = money(product.price);
         link.append(image,title,price);
-        return link;
+        const item = document.createElement("div");
+        item.className = "hol-item";
+        item.append(link);
+        return item;
       }));
       if (!items.length) picks.textContent = t("No gifts available in this range right now.","Aucun cadeau disponible dans cette gamme de prix pour le moment.");
+      arrangePicks();
     }
     document.addEventListener("jbn:inventory-ready", () => choose(find('[data-limit][aria-pressed="true"]')));
     filters.forEach(b=>b.onclick=()=>choose(b));
-    choose(filters[0]);
     homeCard.hidden=false;
+    choose(filters[0]);
+    reduced.addEventListener("change", arrangePicks);
+    if ("ResizeObserver" in window) {
+      let width = picks.clientWidth;
+      new ResizeObserver(() => {
+        if (width !== picks.clientWidth) {
+          width = picks.clientWidth;
+          arrangePicks();
+        }
+      }).observe(picks);
+    }
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(([entry]) => {
         inView = entry.isIntersecting;

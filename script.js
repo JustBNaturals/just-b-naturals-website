@@ -490,11 +490,11 @@ function featuredProducts() {
     .sort((a, b) => Number(b.id === "menthol-shower-steamer") - Number(a.id === "menthol-shower-steamer"));
 }
 
-function initializeFeaturedCarousel(grid) {
+export function initializeFeaturedCarousel(grid) {
   if (typeof grid._featuredCarouselCleanup === "function") grid._featuredCarouselCleanup();
   grid.classList.add("featured-carousel");
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const originals = [...grid.querySelectorAll(":scope > .product-card:not([hidden])")];
+  const originals = [...grid.querySelectorAll(":scope > :is(.product-card,.hol-item):not([hidden])")];
   if (originals.length < 2 || grid.scrollWidth <= grid.clientWidth) return;
   const clones = originals.map(card => {
     const clone = card.cloneNode(true);
