@@ -80,12 +80,12 @@ if (announcement && torontoToday >= "2026-11-12" && torontoToday <= "2026-12-31"
       <section class="hol-finder" aria-labelledby="hol-choose">
         <div class="hol-kicker">${t("Santa’s shortlist","Les trouvailles du père Noël")}</div>
         <h2 id="hol-choose">${t("Find a gift by budget","Un cadeau pour chaque budget")}</h2>
-        <div class="hol-filters">${[0,15,25,40].map(n=>`<button type="button" data-limit="${n}" aria-pressed="${!n}">${n?t("Up to $"+n,"Jusqu’à "+n+" $"):t("All picks","Tout")}</button>`).join("")}</div>
+        <div class="hol-filters">${[0,15,30,40].map(n=>`<button type="button" data-limit="${n}" aria-pressed="${!n}">${n?t("Under $"+n,"Moins de "+n+" $"):t("All picks","Tout")}</button>`).join("")}</div>
         <div class="hol-picks" role="region" aria-labelledby="hol-choose" tabindex="0"></div>
       </section>
       <dialog class="gift-film" aria-label="${watch}">
         <button type="button" aria-label="${t("Close video","Fermer la vidéo")}">×</button>
-        <video controls playsinline preload="none" poster="${path(gallery[0][0])}" src="images/christmas/gifts.mp4"></video>
+        <video controls playsinline preload="none" poster="${path(gallery[0][0])}" src="images/christmas/gifts-clear.mp4"></video>
       </dialog>`;
     const find = s => homeCard.querySelector(s);
     const play = find(".hol-open");
@@ -135,7 +135,7 @@ if (announcement && torontoToday >= "2026-11-12" && torontoToday <= "2026-12-31"
       filters.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
       const limit = Number(button.dataset.limit);
       picks._featuredCarouselCleanup?.();
-      const items = holidayGifts().filter(p=>!limit || p.price<=limit);
+      const items = holidayGifts().filter(p=>!limit || p.price<limit);
       picks.replaceChildren(...items.map(product => {
         const link = document.createElement("a");
         link.href = "product-" + product.id + ".html" + (french ? "?lang=fr" : "");
