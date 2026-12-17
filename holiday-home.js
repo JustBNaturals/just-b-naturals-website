@@ -1,5 +1,4 @@
 import { holidayGifts, initializeFeaturedCarousel } from "./script.js?v=20261217-carousel";
-import { twinkleLights } from "./christmas-twinkle.js?v=20261113-snowman";
 import { startSnow } from "./gift-snow.js?v=20261112-wide";
 import { christmasLights } from "./christmas-lights.js?v=20261112-wide";
 import { t, campaignLanguage } from "./campaign-ui.js?v=20261016-natural-fade";
@@ -27,19 +26,18 @@ if (announcement && torontoToday >= "2026-11-12" && torontoToday <= "2026-12-31"
       ["gift-complete-care",t("Winter Ritual gift set","Coffret Rituel d’hiver")]
     ];
     const path = id => "images/christmas/" + id + ".webp";
-    const stars = [[5,43,26],[12,81,18],[48,19,24],[55,66,36],[92,51,28],[86,85,16],[37,87,14]];
     const ornament = (x,y,r) => `<svg class="bauble" style="left:${x}%;width:${r}px" viewBox="0 0 100 ${y+100}" aria-hidden="true">
-      <path d="M50 0V${y}" stroke="currentColor" stroke-width="2"/>
+      <path d="M50 -5V${y}" stroke="currentColor" stroke-width="1.2" vector-effect="non-scaling-stroke"/>
       <g transform="translate(50 ${y+48})" fill="none" stroke="currentColor" stroke-width="2">
       <rect x="-9" y="-52" width="18" height="10" fill="currentColor"/>
       <circle r="43"/><ellipse rx="24" ry="43"/><path d="M0 -43V43M-43 0H43M-36 -22Q0 -6 36 -22M-36 22Q0 6 36 22"/>
       </g></svg>`;
+    const budgets = [0,15,30,40];
     const watch=t("Play Christmas video, 15 seconds","Lire la vidéo de Noël, 15 secondes");
     homeCard.innerHTML = `
       <section class="jolly" aria-labelledby="holiday-title">
         <div class="gift-snow" aria-hidden="true"></div>
         ${ornament(4,115,65)}${ornament(9,62,40)}${ornament(91,138,54)}
-        ${stars.map(([x,y,s])=>`<i aria-hidden="true" style="left:${x}%;top:${y}%;font-size:${s}px">✦</i>`).join("")}
         <div class="hol-strands" aria-hidden="true">${christmasLights.repeat(3)}</div>
         <div class="christmas-snowman" aria-hidden="true">
               <span class="christmas-snowman-shadow"></span>
@@ -80,7 +78,7 @@ if (announcement && torontoToday >= "2026-11-12" && torontoToday <= "2026-12-31"
       <section class="hol-finder" aria-labelledby="hol-choose">
         <div class="hol-kicker">${t("Santa’s shortlist","Les trouvailles du père Noël")}</div>
         <h2 id="hol-choose">${t("Find a gift by budget","Un cadeau pour chaque budget")}</h2>
-        <div class="hol-filters">${[0,15,30,40].map(n=>`<button type="button" data-limit="${n}" aria-pressed="${!n}">${n?t("Under $"+n,"Moins de "+n+" $"):t("All picks","Tout")}</button>`).join("")}</div>
+        <div class="hol-filters">${budgets.map(n=>`<button type="button" data-limit="${n}" aria-pressed="${!n}">${n?t("Under $"+n,"Moins de "+n+" $"):t("All picks","Tout")}</button>`).join("")}</div>
         <div class="hol-picks" role="region" aria-labelledby="hol-choose" tabindex="0"></div>
       </section>
       <dialog class="gift-film" aria-label="${watch}">
@@ -135,7 +133,8 @@ if (announcement && torontoToday >= "2026-11-12" && torontoToday <= "2026-12-31"
       filters.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
       const limit = Number(button.dataset.limit);
       picks._featuredCarouselCleanup?.();
-      const items = holidayGifts().filter(p=>!limit || p.price<limit);
+      const minimum = budgets[budgets.indexOf(limit) - 1] ?? 0;
+      const items = holidayGifts().filter(p=>!limit || (p.price >= minimum && p.price < limit));
       picks.replaceChildren(...items.map(product => {
         const link = document.createElement("a");
         link.href = "product-" + product.id + ".html" + (french ? "?lang=fr" : "");
@@ -179,11 +178,9 @@ if (announcement && torontoToday >= "2026-11-12" && torontoToday <= "2026-12-31"
       }).observe(find(".hol-frame"));
     } else syncPreview();
     startSnow(homeCard);
-    twinkleLights(homeCard);
     const featured = document.querySelector(".featured-section");
     if(featured){
       featured.insertAdjacentHTML("afterbegin",christmasLights);
-      twinkleLights(featured);
     }
   }
 }
