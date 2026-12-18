@@ -126,12 +126,6 @@
   body[data-page="home"] .hol-finder h2 { margin: 8px auto 15px; font-size: clamp(30px, 8vw, 38px); }
   body[data-page="home"] .hol-item { flex-basis: min(38vw, 172px); }
   body[data-page="home"] .hol-picks img { aspect-ratio: 1; margin-bottom: 7px; }
-  body[data-page="home"] .review-heading { margin-bottom: 13px; gap: 10px; }
-  body[data-page="home"] .review-heading h2 { font-size: clamp(26px, 7.5vw, 32px); }
-  body[data-page="home"] .justb-review-card { padding: 15px; gap: 11px; }
-  body[data-page="home"] .justb-review-card blockquote { font-size: 15px; line-height: 1.6; margin: 8px 0 13px; }
-  body[data-page="home"] .review-quote-mark { font-size: 3rem; }
-  body[data-page="home"] .review-photo { max-height: 200px; }
   body[data-page="home"] .social-heading { margin-bottom: 15px; }
   body[data-page="home"] .social-heading h2 { font-size: clamp(26px, 7vw, 32px); margin-block: 8px; }
   body[data-page="home"] .social-feed { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
