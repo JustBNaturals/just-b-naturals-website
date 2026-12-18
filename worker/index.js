@@ -1,3 +1,4 @@
+import {reviewRoute} from "./reviews.js";
 import {secureResponse,boundedJsonRequest} from "./security.js";
 import {instagramRoute} from "./instagram.js";
 import { businessRoute, ensureBusiness, recordMetric, changeOrderStatus } from "./business.js";
@@ -8,6 +9,7 @@ import { launchEmailHtml } from "../email-preview.js";
 import { localDeliveryFee } from "../delivery.js";
 import { CAMPAIGN_DEFAULTS, campaignConfig, isThankYouCode, priceOrder } from "../promotion.js";
 const PRODUCT_CATALOG = PRODUCT_NAMES;
+const NEW_RELEASES = new Map(PRODUCTS.filter(product => product.newRelease).map(product => [product.id,product]));
 const SEEDED_INVENTORY_PRICES = new Map(PRODUCTS.filter(product => product.holiday || product.seedInventory).map(product => [product.id, Math.round(product.price * 100)]));
 const NOVEMBER_SOAP_IDS = new Set(["serenity-soap", "cozy-soap", "sunshine-soap", "maple-chai-soap", "boreal-soap", "evergreen-soap", "gingerbread-soap", "peppermint-twist-soap", "grinch-soap", "brume-soap", "himalayan-salt-scrub"]);
 const BREVO_BASE="https://api.brevo.com/v3";
@@ -138,9 +140,9 @@ async function ensureNovemberSoaps(env){
 async function ensureSeededInventory(env, ids = SEEDED_INVENTORY_PRICES.keys()) {
   const statements = [...new Set(ids)].filter(id => SEEDED_INVENTORY_PRICES.has(id)).map(id =>
     env.INVENTORY_DB.prepare(`INSERT INTO inventory (product_id,stock_count,price_cents,is_active,availability_status,available_date)
-      VALUES (?,NULL,?,1,'available',NULL)
+      VALUES (?,?,?,1,?,?)
       ON CONFLICT(product_id) DO UPDATE SET price_cents=excluded.price_cents WHERE inventory.price_cents IS NULL`)
-      .bind(id, SEEDED_INVENTORY_PRICES.get(id))
+      .bind(id, NEW_RELEASES.get(id)?.stock ?? null, SEEDED_INVENTORY_PRICES.get(id), NEW_RELEASES.get(id)?.availabilityStatus || "available", NEW_RELEASES.get(id)?.availableDate || null)
   );
   if (statements.length) await env.INVENTORY_DB.batch(statements);
 }
@@ -405,6 +407,6 @@ async function serveAsset(request,env){
  return new Response(html,{status:response.status,headers});
 }
 
-export default{async scheduled(event,env){await ensureBusiness(env.INVENTORY_DB);await env.INVENTORY_DB.prepare("DELETE FROM order_delivery WHERE created_at<datetime('now','-90 days')").run();},async fetch(request,env){const origin=request.headers.get("Origin");if(request.method!=="GET"&&request.method!=="HEAD"&&origin&&origin!==new URL(request.url).origin)return secureResponse(json({error:"Request not allowed."},403));const checked=await boundedJsonRequest(request);if(checked instanceof Response)return secureResponse(checked);return secureResponse(await routeRequest(checked,env));}};
-async function routeRequest(request,env){const instagram=await instagramRoute(request);if(instagram)return instagram;if(new URL(request.url).pathname==='/api/business/retry-email')return retryOrderEmail(request,env);const business=await businessRoute(request,env,{json,auth:inventoryAuthorized,names:PRODUCT_CATALOG});if(business)return business;const path=new URL(request.url).pathname.replace(/\/+$/,"")||"/";if(path==="/api/campaign/email-preview")return handleEmailPreview(request,env);if(path==="/api/campaign")return handleCampaign(request,env);if(path==="/api/campaign/orders")return handleCampaignOrders(request,env);if(path==="/api/products")return request.method==="GET"?handleProducts(env):json({error:"Method not allowed."},405);if(path==="/api/inventory")return handleInventoryAdmin(request,env);if(path==="/api/notify")return handleNotify(request,env);if(path==="/api/order")return request.method==="POST"?handleOrder(request,env):json({error:"Method not allowed."},405);if(path==="/api/subscribe")return request.method==="POST"?handleSubscribe(request,env):json({error:"Method not allowed."},405);if(path==="/api/delivery/autocomplete")return request.method==="POST"?handleDeliveryAutocomplete(request,env):json({error:"Method not allowed."},405);if(path==="/api/delivery/estimate")return request.method==="POST"?handleDeliveryEstimate(request,env):json({error:"Method not allowed."},405);return serveAsset(request,env)}
+export default{async scheduled(event,env){await ensureBusiness(env.INVENTORY_DB);await env.INVENTORY_DB.prepare("DELETE FROM order_delivery WHERE created_at<datetime('now','-90 days')").run();},async fetch(request,env){const origin=request.headers.get("Origin");if(request.method!=="GET"&&request.method!=="HEAD"&&origin&&origin!==new URL(request.url).origin)return secureResponse(json({error:"Request not allowed."},403));const checked=await boundedJsonRequest(request,new URL(request.url).pathname.replace(/\/+$/,'')==='/api/reviews'?280000:65536);if(checked instanceof Response)return secureResponse(checked);return secureResponse(await routeRequest(checked,env));}};
+async function routeRequest(request,env){const review=await reviewRoute(request,env,{json,auth:inventoryAuthorized,names:PRODUCT_CATALOG});if(review)return review;const instagram=await instagramRoute(request);if(instagram)return instagram;if(new URL(request.url).pathname==='/api/business/retry-email')return retryOrderEmail(request,env);const business=await businessRoute(request,env,{json,auth:inventoryAuthorized,names:PRODUCT_CATALOG});if(business)return business;const path=new URL(request.url).pathname.replace(/\/+$/,"")||"/";if(path==="/api/campaign/email-preview")return handleEmailPreview(request,env);if(path==="/api/campaign")return handleCampaign(request,env);if(path==="/api/campaign/orders")return handleCampaignOrders(request,env);if(path==="/api/products")return request.method==="GET"?handleProducts(env):json({error:"Method not allowed."},405);if(path==="/api/inventory")return handleInventoryAdmin(request,env);if(path==="/api/notify")return handleNotify(request,env);if(path==="/api/order")return request.method==="POST"?handleOrder(request,env):json({error:"Method not allowed."},405);if(path==="/api/subscribe")return request.method==="POST"?handleSubscribe(request,env):json({error:"Method not allowed."},405);if(path==="/api/delivery/autocomplete")return request.method==="POST"?handleDeliveryAutocomplete(request,env):json({error:"Method not allowed."},405);if(path==="/api/delivery/estimate")return request.method==="POST"?handleDeliveryEstimate(request,env):json({error:"Method not allowed."},405);return serveAsset(request,env)}
 

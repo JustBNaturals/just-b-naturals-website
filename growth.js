@@ -83,7 +83,7 @@ export function initializeGrowth(api){
   const item=api.cart().find(item=>item.id===p?.id);add.classList.toggle('is-added',!!item);add.textContent=item?t(`Added ✓ · ${item.quantity}`,`Ajouté ✓ · ${item.quantity}`):p?.availabilityStatus==='preorder'?t('Order from next batch +','Commander du prochain lot +'):t('Add to cart +','Ajouter au panier +');
  }
  function showReviews(){
-  const mount=document.querySelector('[data-customer-reviews]');if(!mount||!storefront?.reviews?.length)return;
+  const mount=document.querySelector('[data-customer-reviews]');if(!mount||mount.hasAttribute('data-review-home')||!storefront?.reviews?.length)return;
   const entries=storefront.reviews.filter(r=>language!=='fr'||r.quote_fr);if(!entries.length)return;mount.hidden=false;mount.innerHTML=`<p class="eyebrow">${t('From our customers','Les mots de nos clients')}</p><h2>${t('A few words from our customers.','Quelques mots de nos clients.')}</h2><div class="customer-review-grid">${entries.slice(0,3).map(r=>`<figure><blockquote>${escape(language==='fr'?r.quote_fr:r.quote_en)}</blockquote><figcaption>${escape(r.author)}</figcaption></figure>`).join('')}</div>`;
  }
  if(document.querySelector('.product-detail-purchase,[data-customer-reviews]'))fetch('/api/storefront',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{storefront=data;addBuyingFacts();showReviews();}).catch(()=>{});

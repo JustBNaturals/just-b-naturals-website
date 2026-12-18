@@ -103,6 +103,7 @@
       "home-linen": "Cette formule privilégie des ingrédients simples et une utilisation pratique pour prendre soin de la maison et du linge au quotidien."
     };
     products.forEach(product => {
+      if (product.newRelease && product.fr) { Object.assign(product, product.fr); return; }
       if (product.id === "menthol-shower-steamer") {
         Object.assign(product, mentholSteamerFrench, holidayTranslations[product.id]);
         return;

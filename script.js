@@ -1,7 +1,7 @@
-import { initializeGrowth, scentFamilies } from "./growth.js?v=20261123-local-arrangements";
-import { PRODUCTS } from "./product-data.js?v=20261123-local-arrangements";
+import { initializeGrowth, scentFamilies } from "./growth.js?v=20261218-reviews";
+import { PRODUCTS } from "./product-data.js?v=20261218-soaps";
 import { LOCAL_DELIVERY_MAX_KM, LOCAL_DELIVERY_FEE_CENTS, FREE_DELIVERY_THRESHOLD_CENTS } from "./delivery.js";
-import "./fr.js?v=20261123-local-arrangements";
+import "./fr.js?v=20261218-soaps";
 import { CAMPAIGN_DEFAULTS, campaignActive, isThankYouCode, priceOrder } from "./promotion.js?v=bonus10";
 import { campaignLanguage, t, initializeCampaignLanguage, campaignHero, campaignPopup, octoberHomeCard, awarenessContent } from "./campaign-ui.js?v=20261016-natural-fade";
 let growthTools = null;
@@ -466,7 +466,7 @@ function activateImageFallbacks(scope = document) {
 
 function renderProductGrid(grid, products) {
   if (inventoryPending) return;
-  const matches = products.filter(product => !product.unlisted && !isProductUnavailable(product));
+  const matches = products.filter(product => !product.unlisted && (!isProductUnavailable(product) || (product.newRelease && grid.matches('[data-category],[data-catalog="all"]'))));
   grid.innerHTML = matches.map(productCard).join("");
   grid.dataset.productIds = matches.map(product => product.id).join(",");
   const count = grid.closest("section")?.querySelector("[data-product-count]");
@@ -968,7 +968,7 @@ function productDetailCards(product, sections) {
   const paragraphs = sections.flatMap(section => section.paragraphs || []).slice(0, 3);
   return paragraphs.map((paragraph, index) => {
     const sentences = String(paragraph).trim().split(/(?<=[.!?])\s+/).filter(Boolean);
-    const copy = sentences.slice(0, 2).join(" ");
+    const copy = product.newRelease ? paragraph : sentences.slice(0, 2).join(" ");
     return { heading: headings[index] || headings[headings.length - 1], copy };
   });
 }
