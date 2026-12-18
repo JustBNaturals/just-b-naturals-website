@@ -2115,17 +2115,22 @@ export const PRODUCTS = [
   "category": "artisan-soap",
   "kicker": "Just B Clean",
   "image": "images/catalog/aloe-lemongrass-soap-20261218.webp",
-  "description": "New artisan soap. Full description and ingredients coming soon.",
-  "cardDescription": "New artisan soap. Full description and ingredients coming soon.",
-  "details": [],
+  "description": "Bright, fresh and beautifully botanical, Aloe & Lemongrass brings a burst of citrus and soft herbal notes to your everyday cleanse. Aloe vera and rich plant butters make for a creamy, gentle-feeling lather.",
+  "cardDescription": "Bright, fresh and beautifully botanical, Aloe & Lemongrass brings a burst of citrus and soft herbal notes to your everyday cleanse. Aloe vera and rich plant butters make for a creamy, gentle-feeling lather.",
+  "details": [
+    "Mango butter, shea butter and olive oil give the bar a comforting feel, while coconut and castor oils build a rich, satisfying lather. Aloe vera complements this carefully chosen blend.",
+    "Lemongrass and lavender essential oils create a bright, softly floral scent, balanced by cedarwood and cooling peppermint. Brazilian purple clay and indigo powder lend the bar its natural colour."
+  ],
   "ingredients": [
-    "Ingredients to be confirmed."
+    "Saponified olive oil, coconut oil, mango butter, castor oil and shea butter, aloe vera, water, lavender essential oil, lemongrass essential oil, cedarwood essential oil, peppermint essential oil, Brazilian purple clay and indigo powder."
   ],
   "sections": [
     {
       "title": "About this product",
       "paragraphs": [
-        "New artisan soap. Full description and ingredients coming soon."
+        "Bright, fresh and beautifully botanical, Aloe & Lemongrass brings a burst of citrus and soft herbal notes to your everyday cleanse. Aloe vera and rich plant butters make for a creamy, gentle-feeling lather.",
+        "Mango butter, shea butter and olive oil give the bar a comforting feel, while coconut and castor oils build a rich, satisfying lather. Aloe vera complements this carefully chosen blend.",
+        "Lemongrass and lavender essential oils create a bright, softly floral scent, balanced by cedarwood and cooling peppermint. Brazilian purple clay and indigo powder lend the bar its natural colour."
       ]
     }
   ],
@@ -2146,17 +2151,22 @@ export const PRODUCTS = [
   "fr": {
     "name": "Aloès et citronnelle",
     "kicker": "Just B Clean",
-    "description": "Nouveau savon artisanal. Description complète et ingrédients à venir.",
-    "cardDescription": "Nouveau savon artisanal. Description complète et ingrédients à venir.",
-    "details": [],
+    "description": "Vif, frais et délicatement végétal, Aloès et citronnelle évoque les agrumes et les herbes fraîches. L’aloès et les beurres végétaux lui donnent une mousse crémeuse et douce.",
+    "cardDescription": "Vif, frais et délicatement végétal, Aloès et citronnelle évoque les agrumes et les herbes fraîches. L’aloès et les beurres végétaux lui donnent une mousse crémeuse et douce.",
+    "details": [
+      "Les beurres de mangue et de karité, ainsi que l’huile d’olive, procurent une sensation de confort. Les huiles de coco et de ricin produisent une mousse généreuse, complétée par l’aloès.",
+      "Les huiles essentielles de citronnelle et de lavande offrent des notes vives et florales, équilibrées par le cèdre et la menthe poivrée. L’argile violette du Brésil et la poudre d’indigo lui apportent sa couleur naturelle."
+    ],
     "ingredients": [
-      "Ingrédients à confirmer."
+      "Huile d’olive, huile de coco, beurre de mangue, huile de ricin et beurre de karité saponifiés, aloès, eau, huiles essentielles de lavande, de citronnelle, de bois de cèdre et de menthe poivrée, argile violette du Brésil et poudre d’indigo."
     ],
     "sections": [
       {
         "title": "En détail",
         "paragraphs": [
-          "Nouveau savon artisanal. Description complète et ingrédients à venir."
+          "Vif, frais et délicatement végétal, Aloès et citronnelle évoque les agrumes et les herbes fraîches. L’aloès et les beurres végétaux lui donnent une mousse crémeuse et douce.",
+          "Les beurres de mangue et de karité, ainsi que l’huile d’olive, procurent une sensation de confort. Les huiles de coco et de ricin produisent une mousse généreuse, complétée par l’aloès.",
+          "Les huiles essentielles de citronnelle et de lavande offrent des notes vives et florales, équilibrées par le cèdre et la menthe poivrée. L’argile violette du Brésil et la poudre d’indigo lui apportent sa couleur naturelle."
         ]
       }
     ],
@@ -2170,17 +2180,22 @@ export const PRODUCTS = [
   "category": "artisan-soap",
   "kicker": "Just B Clean",
   "image": "images/catalog/cedarwood-ash-soap-20261218.webp",
-  "description": "New artisan soap. Full description and ingredients coming soon.",
-  "cardDescription": "New artisan soap. Full description and ingredients coming soon.",
-  "details": [],
+  "description": "Woodsy and quietly bold, Cedarwood & Ash pairs warm cedar with fresh eucalyptus. Coconut milk and activated charcoal give this forest-inspired bar a rich lather and distinctive dark colour.",
+  "cardDescription": "Woodsy and quietly bold, Cedarwood & Ash pairs warm cedar with fresh eucalyptus. Coconut milk and activated charcoal give this forest-inspired bar a rich lather and distinctive dark colour.",
+  "details": [
+    "Shea butter and olive oil contribute to a creamy, conditioning feel, while coconut and castor oils create a generous lather. Coconut milk adds extra richness.",
+    "Activated charcoal gives the bar its deep colour and helps lift away surface oils during cleansing. Cedarwood and eucalyptus essential oils bring a crisp woodland scent with earthy undertones."
+  ],
   "ingredients": [
-    "Ingredients to be confirmed."
+    "Saponified shea butter, coconut oil, olive oil and castor oil, coconut milk, water, cedarwood essential oil, eucalyptus essential oil and activated charcoal."
   ],
   "sections": [
     {
       "title": "About this product",
       "paragraphs": [
-        "New artisan soap. Full description and ingredients coming soon."
+        "Woodsy and quietly bold, Cedarwood & Ash pairs warm cedar with fresh eucalyptus. Coconut milk and activated charcoal give this forest-inspired bar a rich lather and distinctive dark colour.",
+        "Shea butter and olive oil contribute to a creamy, conditioning feel, while coconut and castor oils create a generous lather. Coconut milk adds extra richness.",
+        "Activated charcoal gives the bar its deep colour and helps lift away surface oils during cleansing. Cedarwood and eucalyptus essential oils bring a crisp woodland scent with earthy undertones."
       ]
     }
   ],
@@ -2201,17 +2216,22 @@ export const PRODUCTS = [
   "fr": {
     "name": "Bois de cèdre et cendres",
     "kicker": "Just B Clean",
-    "description": "Nouveau savon artisanal. Description complète et ingrédients à venir.",
-    "cardDescription": "Nouveau savon artisanal. Description complète et ingrédients à venir.",
-    "details": [],
+    "description": "Boisé et tout en caractère, Cèdre et cendre marie la chaleur du cèdre à la fraîcheur de l’eucalyptus. Le lait de coco et le charbon activé lui donnent une mousse riche et une couleur sombre distinctive.",
+    "cardDescription": "Boisé et tout en caractère, Cèdre et cendre marie la chaleur du cèdre à la fraîcheur de l’eucalyptus. Le lait de coco et le charbon activé lui donnent une mousse riche et une couleur sombre distinctive.",
+    "details": [
+      "Le beurre de karité et l’huile d’olive apportent une sensation crémeuse, tandis que les huiles de coco et de ricin créent une mousse généreuse. Le lait de coco ajoute une touche de richesse.",
+      "Le charbon activé donne au savon sa couleur profonde et aide à éliminer les huiles de surface lors du nettoyage. Les huiles essentielles de cèdre et d’eucalyptus évoquent la forêt, avec des notes terreuses et fraîches."
+    ],
     "ingredients": [
-      "Ingrédients à confirmer."
+      "Beurre de karité, huile de coco, huile d’olive et huile de ricin saponifiés, lait de coco, eau, huiles essentielles de bois de cèdre et d’eucalyptus et charbon activé."
     ],
     "sections": [
       {
         "title": "En détail",
         "paragraphs": [
-          "Nouveau savon artisanal. Description complète et ingrédients à venir."
+          "Boisé et tout en caractère, Cèdre et cendre marie la chaleur du cèdre à la fraîcheur de l’eucalyptus. Le lait de coco et le charbon activé lui donnent une mousse riche et une couleur sombre distinctive.",
+          "Le beurre de karité et l’huile d’olive apportent une sensation crémeuse, tandis que les huiles de coco et de ricin créent une mousse généreuse. Le lait de coco ajoute une touche de richesse.",
+          "Le charbon activé donne au savon sa couleur profonde et aide à éliminer les huiles de surface lors du nettoyage. Les huiles essentielles de cèdre et d’eucalyptus évoquent la forêt, avec des notes terreuses et fraîches."
         ]
       }
     ],
@@ -2225,17 +2245,22 @@ export const PRODUCTS = [
   "category": "artisan-soap",
   "kicker": "Just B Clean",
   "image": "images/catalog/coco-lavender-soap-20261218.webp",
-  "description": "New artisan soap. Full description and ingredients coming soon.",
-  "cardDescription": "New artisan soap. Full description and ingredients coming soon.",
-  "details": [],
+  "description": "Softly floral and earthy, Coco Lavender brings together the comforting creaminess of coconut milk and the gentle aroma of lavender with a touch of patchouli. A quiet little ritual for slower moments.",
+  "cardDescription": "Softly floral and earthy, Coco Lavender brings together the comforting creaminess of coconut milk and the gentle aroma of lavender with a touch of patchouli. A quiet little ritual for slower moments.",
+  "details": [
+    "Shea butter and olive oil create a soft, conditioning feel, while coconut and castor oils build a creamy lather. Coconut milk brings a little extra richness to this handcrafted bar.",
+    "Lavender and patchouli essential oils balance delicate floral notes with a grounded, earthy finish. Purple clay gives the soap its natural colour."
+  ],
   "ingredients": [
-    "Ingredients to be confirmed."
+    "Saponified olive oil, shea butter, coconut oil and castor oil, coconut milk, water, lavender essential oil, patchouli essential oil and purple clay."
   ],
   "sections": [
     {
       "title": "About this product",
       "paragraphs": [
-        "New artisan soap. Full description and ingredients coming soon."
+        "Softly floral and earthy, Coco Lavender brings together the comforting creaminess of coconut milk and the gentle aroma of lavender with a touch of patchouli. A quiet little ritual for slower moments.",
+        "Shea butter and olive oil create a soft, conditioning feel, while coconut and castor oils build a creamy lather. Coconut milk brings a little extra richness to this handcrafted bar.",
+        "Lavender and patchouli essential oils balance delicate floral notes with a grounded, earthy finish. Purple clay gives the soap its natural colour."
       ]
     }
   ],
@@ -2256,17 +2281,22 @@ export const PRODUCTS = [
   "fr": {
     "name": "Coco lavande",
     "kicker": "Just B Clean",
-    "description": "Nouveau savon artisanal. Description complète et ingrédients à venir.",
-    "cardDescription": "Nouveau savon artisanal. Description complète et ingrédients à venir.",
-    "details": [],
+    "description": "Doux, floral et terreux, Coco lavande réunit l’onctuosité du lait de coco et les notes délicates de lavande, rehaussées d’une touche de patchouli. Un petit rituel pour les moments de calme.",
+    "cardDescription": "Doux, floral et terreux, Coco lavande réunit l’onctuosité du lait de coco et les notes délicates de lavande, rehaussées d’une touche de patchouli. Un petit rituel pour les moments de calme.",
+    "details": [
+      "Le beurre de karité et l’huile d’olive procurent une sensation douce, tandis que les huiles de coco et de ricin créent une mousse crémeuse. Le lait de coco enrichit ce savon artisanal.",
+      "Les huiles essentielles de lavande et de patchouli équilibrent les notes florales et terreuses. L’argile violette donne au savon sa couleur naturelle."
+    ],
     "ingredients": [
-      "Ingrédients à confirmer."
+      "Huile d’olive, beurre de karité, huile de coco et huile de ricin saponifiés, lait de coco, eau, huiles essentielles de lavande et de patchouli et argile violette."
     ],
     "sections": [
       {
         "title": "En détail",
         "paragraphs": [
-          "Nouveau savon artisanal. Description complète et ingrédients à venir."
+          "Doux, floral et terreux, Coco lavande réunit l’onctuosité du lait de coco et les notes délicates de lavande, rehaussées d’une touche de patchouli. Un petit rituel pour les moments de calme.",
+          "Le beurre de karité et l’huile d’olive procurent une sensation douce, tandis que les huiles de coco et de ricin créent une mousse crémeuse. Le lait de coco enrichit ce savon artisanal.",
+          "Les huiles essentielles de lavande et de patchouli équilibrent les notes florales et terreuses. L’argile violette donne au savon sa couleur naturelle."
         ]
       }
     ],
@@ -2280,22 +2310,22 @@ export const PRODUCTS = [
   "category": "artisan-soap",
   "kicker": "Just B Clean",
   "image": "images/catalog/coconut-cream-vanilla-soap-20261218.webp",
-  "description": "After receiving many special requests for a coconut and vanilla soap, I decided to create this creamy, comforting bar. Made with coconut milk, nourishing olive oil, shea butter, coconut oil, castor oil, and oats, it offers a rich, gentle-feeling lather.",
-  "cardDescription": "After receiving many special requests for a coconut and vanilla soap, I decided to create this creamy, comforting bar. Made with coconut milk, nourishing olive oil, shea butter, coconut oil, castor oil, and oats, it offers a rich, gentle-feeling lather.",
+  "description": "Warm, creamy and softly sweet, Coconut Cream & Vanilla was crafted in response to many customer requests. Coconut milk and colloidal oats make this comforting bar a lovely addition to an everyday routine.",
+  "cardDescription": "Warm, creamy and softly sweet, Coconut Cream & Vanilla was crafted in response to many customer requests. Coconut milk and colloidal oats make this comforting bar a lovely addition to an everyday routine.",
   "details": [
-    "I chose a high-quality Coconut Cream fragrance oil from New Directions Aromatics for its warm blend of creamy coconut, soft vanilla, and subtle sweetness. The fragrance oil is free from parabens, phthalates, Lyral, and Lilial.",
-    "Vegan-friendly and handcrafted in small batches, with a focus on quality ingredients and everyday comfort."
+    "Olive oil, shea butter, coconut oil and castor oil create a rich, gentle-feeling lather. Creamy coconut milk and colloidal oats add a silky touch.",
+    "The Coconut Cream fragrance oil from New Directions Aromatics blends creamy coconut with soft vanilla and subtle sweetness. It is free from parabens, phthalates, Lyral and Lilial. This small-batch bar is vegan-friendly."
   ],
   "ingredients": [
-    "Saponified olive oil, coconut oil, shea butter, and castor oil, creamy coconut milk, colloidal oats, distilled water, and New Directions Aromatics Coconut Cream fragrance oil."
+    "Saponified olive oil, coconut oil, shea butter and castor oil, coconut milk, colloidal oats, distilled water and New Directions Aromatics Coconut Cream fragrance oil."
   ],
   "sections": [
     {
       "title": "About this product",
       "paragraphs": [
-        "After receiving many special requests for a coconut and vanilla soap, I decided to create this creamy, comforting bar. Made with coconut milk, nourishing olive oil, shea butter, coconut oil, castor oil, and oats, it offers a rich, gentle-feeling lather.",
-        "I chose a high-quality Coconut Cream fragrance oil from New Directions Aromatics for its warm blend of creamy coconut, soft vanilla, and subtle sweetness. The fragrance oil is free from parabens, phthalates, Lyral, and Lilial.",
-        "Vegan-friendly and handcrafted in small batches, with a focus on quality ingredients and everyday comfort."
+        "Warm, creamy and softly sweet, Coconut Cream & Vanilla was crafted in response to many customer requests. Coconut milk and colloidal oats make this comforting bar a lovely addition to an everyday routine.",
+        "Olive oil, shea butter, coconut oil and castor oil create a rich, gentle-feeling lather. Creamy coconut milk and colloidal oats add a silky touch.",
+        "The Coconut Cream fragrance oil from New Directions Aromatics blends creamy coconut with soft vanilla and subtle sweetness. It is free from parabens, phthalates, Lyral and Lilial. This small-batch bar is vegan-friendly."
       ]
     }
   ],
@@ -2316,22 +2346,22 @@ export const PRODUCTS = [
   "fr": {
     "name": "Crème de coco et vanille",
     "kicker": "Just B Clean",
-    "description": "Après avoir reçu de nombreuses demandes pour un savon à la noix de coco et à la vanille, j’ai créé ce savon crémeux et réconfortant. Le lait de coco, l’huile d’olive, le beurre de karité, l’huile de coco, l’huile de ricin et l’avoine lui donnent une mousse riche et douce.",
-    "cardDescription": "Après avoir reçu de nombreuses demandes pour un savon à la noix de coco et à la vanille, j’ai créé ce savon crémeux et réconfortant. Le lait de coco, l’huile d’olive, le beurre de karité, l’huile de coco, l’huile de ricin et l’avoine lui donnent une mousse riche et douce.",
+    "description": "Chaleureux, crémeux et légèrement sucré, Crème de coco et vanille est né de nombreuses demandes de notre clientèle. Le lait de coco et l’avoine colloïdale en font un savon réconfortant au quotidien.",
+    "cardDescription": "Chaleureux, crémeux et légèrement sucré, Crème de coco et vanille est né de nombreuses demandes de notre clientèle. Le lait de coco et l’avoine colloïdale en font un savon réconfortant au quotidien.",
     "details": [
-      "J’ai choisi l’huile parfumée Coconut Cream de New Directions Aromatics pour son mélange chaleureux de noix de coco crémeuse, de vanille douce et de notes sucrées. Cette huile parfumée est exempte de parabènes, de phtalates, de Lyral et de Lilial.",
-      "Végane et fabriqué à la main en petits lots, avec des ingrédients de qualité et le confort quotidien à l’esprit."
+      "L’huile d’olive, le beurre de karité et les huiles de coco et de ricin créent une mousse riche et douce. Le lait de coco et l’avoine colloïdale lui donnent une sensation soyeuse.",
+      "L’huile parfumée Coconut Cream de New Directions Aromatics marie la noix de coco crémeuse à la vanille douce et à une subtile note sucrée. Elle est exempte de parabènes, de phtalates, de Lyral et de Lilial. Ce savon en petits lots convient aux personnes véganes."
     ],
     "ingredients": [
-      "Huile d’olive, huile de coco, beurre de karité et huile de ricin saponifiés, lait de coco crémeux, avoine colloïdale, eau distillée et huile parfumée Coconut Cream de New Directions Aromatics."
+      "Huile d’olive, huile de coco, beurre de karité et huile de ricin saponifiés, lait de coco, avoine colloïdale, eau distillée et huile parfumée Coconut Cream de New Directions Aromatics."
     ],
     "sections": [
       {
         "title": "En détail",
         "paragraphs": [
-          "Après avoir reçu de nombreuses demandes pour un savon à la noix de coco et à la vanille, j’ai créé ce savon crémeux et réconfortant. Le lait de coco, l’huile d’olive, le beurre de karité, l’huile de coco, l’huile de ricin et l’avoine lui donnent une mousse riche et douce.",
-          "J’ai choisi l’huile parfumée Coconut Cream de New Directions Aromatics pour son mélange chaleureux de noix de coco crémeuse, de vanille douce et de notes sucrées. Cette huile parfumée est exempte de parabènes, de phtalates, de Lyral et de Lilial.",
-          "Végane et fabriqué à la main en petits lots, avec des ingrédients de qualité et le confort quotidien à l’esprit."
+          "Chaleureux, crémeux et légèrement sucré, Crème de coco et vanille est né de nombreuses demandes de notre clientèle. Le lait de coco et l’avoine colloïdale en font un savon réconfortant au quotidien.",
+          "L’huile d’olive, le beurre de karité et les huiles de coco et de ricin créent une mousse riche et douce. Le lait de coco et l’avoine colloïdale lui donnent une sensation soyeuse.",
+          "L’huile parfumée Coconut Cream de New Directions Aromatics marie la noix de coco crémeuse à la vanille douce et à une subtile note sucrée. Elle est exempte de parabènes, de phtalates, de Lyral et de Lilial. Ce savon en petits lots convient aux personnes véganes."
         ]
       }
     ],
@@ -2345,20 +2375,22 @@ export const PRODUCTS = [
   "category": "artisan-soap",
   "kicker": "Just B Clean",
   "image": "images/catalog/gentle-glow-soap-20261218.webp",
-  "description": "Carrot purée, naturally rich in beta-carotene, adds a beautiful warm colour, while avocado oil provides skin-conditioning fatty acids. Olive oil and shea butter contribute to a creamy, luxurious feel, and coconut oil creates a lovely cleansing lather.",
-  "cardDescription": "Carrot purée, naturally rich in beta-carotene, adds a beautiful warm colour, while avocado oil provides skin-conditioning fatty acids. Olive oil and shea butter contribute to a creamy, luxurious feel, and coconut oil creates a lovely cleansing lather.",
+  "description": "Golden and softly floral, Gentle Glow is a creamy carrot and lavender soap inspired by simple moments of self-care. Fresh carrot purée and a sprinkling of calendula petals give it a naturally cheerful character.",
+  "cardDescription": "Golden and softly floral, Gentle Glow is a creamy carrot and lavender soap inspired by simple moments of self-care. Fresh carrot purée and a sprinkling of calendula petals give it a naturally cheerful character.",
   "details": [
-    "Lightly scented with lavender essential oil, this bar was created to make everyday cleansing feel like a small moment of self-care. Decorated with calendula petals."
+    "Carrot purée, naturally rich in beta-carotene, lends the bar its warm colour. Avocado and olive oils, along with shea butter, give it a luxurious feel, while coconut oil creates a lovely cleansing lather.",
+    "Lavender essential oil adds a light floral aroma, and calendula petals add a delicate finishing touch."
   ],
   "ingredients": [
-    "Saponified plant oils (olive, avocado, coconut, and shea butter), fresh carrot purée, distilled water, and lavender essential oil. Decorated with calendula petals."
+    "Saponified olive oil, avocado oil, coconut oil and shea butter, fresh carrot purée, distilled water and lavender essential oil. Decorated with calendula petals."
   ],
   "sections": [
     {
       "title": "About this product",
       "paragraphs": [
-        "Carrot purée, naturally rich in beta-carotene, adds a beautiful warm colour, while avocado oil provides skin-conditioning fatty acids. Olive oil and shea butter contribute to a creamy, luxurious feel, and coconut oil creates a lovely cleansing lather.",
-        "Lightly scented with lavender essential oil, this bar was created to make everyday cleansing feel like a small moment of self-care. Decorated with calendula petals."
+        "Golden and softly floral, Gentle Glow is a creamy carrot and lavender soap inspired by simple moments of self-care. Fresh carrot purée and a sprinkling of calendula petals give it a naturally cheerful character.",
+        "Carrot purée, naturally rich in beta-carotene, lends the bar its warm colour. Avocado and olive oils, along with shea butter, give it a luxurious feel, while coconut oil creates a lovely cleansing lather.",
+        "Lavender essential oil adds a light floral aroma, and calendula petals add a delicate finishing touch."
       ]
     }
   ],
@@ -2379,20 +2411,22 @@ export const PRODUCTS = [
   "fr": {
     "name": "Douce lumière (carotte et lavande)",
     "kicker": "Just B Clean",
-    "description": "La purée de carotte, naturellement riche en bêta-carotène, donne une belle couleur chaude, tandis que l’huile d’avocat apporte des acides gras aux propriétés revitalisantes pour la peau. L’huile d’olive et le beurre de karité donnent une texture crémeuse et luxueuse, et l’huile de coco crée une agréable mousse nettoyante.",
-    "cardDescription": "La purée de carotte, naturellement riche en bêta-carotène, donne une belle couleur chaude, tandis que l’huile d’avocat apporte des acides gras aux propriétés revitalisantes pour la peau. L’huile d’olive et le beurre de karité donnent une texture crémeuse et luxueuse, et l’huile de coco crée une agréable mousse nettoyante.",
+    "description": "Doré et délicatement floral, Éclat doux est un savon crémeux à la carotte et à la lavande, inspiré des petits moments pour soi. La purée de carottes fraîches et les pétales de calendula lui donnent un caractère lumineux.",
+    "cardDescription": "Doré et délicatement floral, Éclat doux est un savon crémeux à la carotte et à la lavande, inspiré des petits moments pour soi. La purée de carottes fraîches et les pétales de calendula lui donnent un caractère lumineux.",
     "details": [
-      "Légèrement parfumé à l’huile essentielle de lavande, ce savon transforme le nettoyage quotidien en un petit moment de détente. Décoré de pétales de calendula."
+      "La purée de carottes, naturellement riche en bêta-carotène, donne au savon sa couleur chaleureuse. Les huiles d’avocat et d’olive et le beurre de karité lui confèrent une sensation onctueuse, tandis que l’huile de coco crée une belle mousse.",
+      "L’huile essentielle de lavande apporte un léger arôme floral, et les pétales de calendula une finition délicate."
     ],
     "ingredients": [
-      "Huiles végétales saponifiées (olive, avocat, coco et beurre de karité), purée de carotte fraîche, eau distillée et huile essentielle de lavande. Décoré de pétales de calendula."
+      "Huile d’olive, huile d’avocat, huile de coco et beurre de karité saponifiés, purée de carottes fraîches, eau distillée et huile essentielle de lavande. Décoré de pétales de calendula."
     ],
     "sections": [
       {
         "title": "En détail",
         "paragraphs": [
-          "La purée de carotte, naturellement riche en bêta-carotène, donne une belle couleur chaude, tandis que l’huile d’avocat apporte des acides gras aux propriétés revitalisantes pour la peau. L’huile d’olive et le beurre de karité donnent une texture crémeuse et luxueuse, et l’huile de coco crée une agréable mousse nettoyante.",
-          "Légèrement parfumé à l’huile essentielle de lavande, ce savon transforme le nettoyage quotidien en un petit moment de détente. Décoré de pétales de calendula."
+          "Doré et délicatement floral, Éclat doux est un savon crémeux à la carotte et à la lavande, inspiré des petits moments pour soi. La purée de carottes fraîches et les pétales de calendula lui donnent un caractère lumineux.",
+          "La purée de carottes, naturellement riche en bêta-carotène, donne au savon sa couleur chaleureuse. Les huiles d’avocat et d’olive et le beurre de karité lui confèrent une sensation onctueuse, tandis que l’huile de coco crée une belle mousse.",
+          "L’huile essentielle de lavande apporte un léger arôme floral, et les pétales de calendula une finition délicate."
         ]
       }
     ],
@@ -2406,22 +2440,22 @@ export const PRODUCTS = [
   "category": "artisan-soap",
   "kicker": "Just B Clean",
   "image": "images/catalog/honey-rose-soap-20261218.webp",
-  "description": "Honey Rose was created to bring together ingredients chosen for their unique qualities. Olive oil and shea butter contribute to a conditioning, creamy lather, while coconut and castor oils help create soft, satisfying bubbles.",
-  "cardDescription": "Honey Rose was created to bring together ingredients chosen for their unique qualities. Olive oil and shea butter contribute to a conditioning, creamy lather, while coconut and castor oils help create soft, satisfying bubbles.",
+  "description": "Delicately blush-pink and made without added fragrance or essential oils, Honey Rose celebrates the simple beauty of honey, coconut milk and French pink clay. Dried globe amaranth petals give this handcrafted bar a graceful finish.",
+  "cardDescription": "Delicately blush-pink and made without added fragrance or essential oils, Honey Rose celebrates the simple beauty of honey, coconut milk and French pink clay. Dried globe amaranth petals give this handcrafted bar a graceful finish.",
   "details": [
-    "Coconut milk adds richness, and colloidal oats give the soap a smooth, silky feel. A touch of honey enhances the lather and lends its naturally sweet character, while French pink clay provides a beautiful, soft pink colour.",
-    "Free from added fragrance and essential oils, this handcrafted bar is delicately decorated with dried globe amaranth petals."
+    "Olive oil and shea butter contribute to a creamy, conditioning feel, while coconut and castor oils produce soft, satisfying bubbles. Coconut milk and colloidal oats lend a silky richness.",
+    "A touch of honey enhances the lather, and French pink clay creates the natural rosy colour. This bar lets the ingredients speak for themselves, without added fragrance or essential oils."
   ],
   "ingredients": [
-    "Saponified olive oil, shea butter, coconut oil, and castor oil, coconut milk, colloidal oats, honey, French pink clay, and distilled water. Decorated with dried globe amaranth flower petals."
+    "Saponified olive oil, shea butter, coconut oil and castor oil, coconut milk, colloidal oats, honey, French pink clay and distilled water. Decorated with dried globe amaranth petals."
   ],
   "sections": [
     {
       "title": "About this product",
       "paragraphs": [
-        "Honey Rose was created to bring together ingredients chosen for their unique qualities. Olive oil and shea butter contribute to a conditioning, creamy lather, while coconut and castor oils help create soft, satisfying bubbles.",
-        "Coconut milk adds richness, and colloidal oats give the soap a smooth, silky feel. A touch of honey enhances the lather and lends its naturally sweet character, while French pink clay provides a beautiful, soft pink colour.",
-        "Free from added fragrance and essential oils, this handcrafted bar is delicately decorated with dried globe amaranth petals."
+        "Delicately blush-pink and made without added fragrance or essential oils, Honey Rose celebrates the simple beauty of honey, coconut milk and French pink clay. Dried globe amaranth petals give this handcrafted bar a graceful finish.",
+        "Olive oil and shea butter contribute to a creamy, conditioning feel, while coconut and castor oils produce soft, satisfying bubbles. Coconut milk and colloidal oats lend a silky richness.",
+        "A touch of honey enhances the lather, and French pink clay creates the natural rosy colour. This bar lets the ingredients speak for themselves, without added fragrance or essential oils."
       ]
     }
   ],
@@ -2442,11 +2476,11 @@ export const PRODUCTS = [
   "fr": {
     "name": "Miel et rose",
     "kicker": "Just B Clean",
-    "description": "Miel et rose réunit des ingrédients choisis pour leurs qualités uniques. L’huile d’olive et le beurre de karité contribuent à une mousse crémeuse et revitalisante, tandis que les huiles de coco et de ricin créent de douces bulles.",
-    "cardDescription": "Miel et rose réunit des ingrédients choisis pour leurs qualités uniques. L’huile d’olive et le beurre de karité contribuent à une mousse crémeuse et revitalisante, tandis que les huiles de coco et de ricin créent de douces bulles.",
+    "description": "Délicatement rosé et sans parfum ni huile essentielle ajoutés, Miel et rose célèbre la simplicité du miel, du lait de coco et de l’argile rose française. Des pétales d’amarante globuleuse séchés lui apportent une finition raffinée.",
+    "cardDescription": "Délicatement rosé et sans parfum ni huile essentielle ajoutés, Miel et rose célèbre la simplicité du miel, du lait de coco et de l’argile rose française. Des pétales d’amarante globuleuse séchés lui apportent une finition raffinée.",
     "details": [
-      "Le lait de coco apporte de la richesse et l’avoine colloïdale procure une texture lisse et soyeuse. Une touche de miel enrichit la mousse et lui confère un caractère naturellement doux, tandis que l’argile rose française offre une belle couleur rose pâle.",
-      "Sans parfum ajouté ni huiles essentielles, ce savon artisanal est délicatement décoré de pétales d’amarante globuleuse séchés."
+      "L’huile d’olive et le beurre de karité procurent une sensation crémeuse, tandis que les huiles de coco et de ricin créent de belles bulles. Le lait de coco et l’avoine colloïdale ajoutent une touche soyeuse.",
+      "Une touche de miel enrichit la mousse, tandis que l’argile rose française lui donne sa couleur naturelle. Ce savon met les ingrédients en valeur sans parfum ni huile essentielle ajoutés."
     ],
     "ingredients": [
       "Huile d’olive, beurre de karité, huile de coco et huile de ricin saponifiés, lait de coco, avoine colloïdale, miel, argile rose française et eau distillée. Décoré de pétales d’amarante globuleuse séchés."
@@ -2455,9 +2489,9 @@ export const PRODUCTS = [
       {
         "title": "En détail",
         "paragraphs": [
-          "Miel et rose réunit des ingrédients choisis pour leurs qualités uniques. L’huile d’olive et le beurre de karité contribuent à une mousse crémeuse et revitalisante, tandis que les huiles de coco et de ricin créent de douces bulles.",
-          "Le lait de coco apporte de la richesse et l’avoine colloïdale procure une texture lisse et soyeuse. Une touche de miel enrichit la mousse et lui confère un caractère naturellement doux, tandis que l’argile rose française offre une belle couleur rose pâle.",
-          "Sans parfum ajouté ni huiles essentielles, ce savon artisanal est délicatement décoré de pétales d’amarante globuleuse séchés."
+          "Délicatement rosé et sans parfum ni huile essentielle ajoutés, Miel et rose célèbre la simplicité du miel, du lait de coco et de l’argile rose française. Des pétales d’amarante globuleuse séchés lui apportent une finition raffinée.",
+          "L’huile d’olive et le beurre de karité procurent une sensation crémeuse, tandis que les huiles de coco et de ricin créent de belles bulles. Le lait de coco et l’avoine colloïdale ajoutent une touche soyeuse.",
+          "Une touche de miel enrichit la mousse, tandis que l’argile rose française lui donne sa couleur naturelle. Ce savon met les ingrédients en valeur sans parfum ni huile essentielle ajoutés."
         ]
       }
     ],
@@ -2471,17 +2505,22 @@ export const PRODUCTS = [
   "category": "artisan-soap",
   "kicker": "Just B Clean",
   "image": "images/catalog/lavender-peppermint-mint-soap-20261218.webp",
-  "description": "New artisan soap. Full description and ingredients coming soon.",
-  "cardDescription": "New artisan soap. Full description and ingredients coming soon.",
-  "details": [],
+  "description": "Cool mint meets soft lavender in this fresh, balanced bar. Naturally coloured with indigo and finished in decorative layers, Lavender & Peppermint Mint offers a crisp, creamy everyday cleanse.",
+  "cardDescription": "Cool mint meets soft lavender in this fresh, balanced bar. Naturally coloured with indigo and finished in decorative layers, Lavender & Peppermint Mint offers a crisp, creamy everyday cleanse.",
+  "details": [
+    "Tallow, mango butter and olive oil give the soap a rich, conditioning feel, while coconut and castor oils create a generous, creamy lather.",
+    "Peppermint essential oil brings a cool, invigorating mint note, softened by the floral character of lavender essential oil. Indigo powder gives the layered bar its natural colour."
+  ],
   "ingredients": [
-    "Ingredients to be confirmed."
+    "Saponified tallow, olive oil, coconut oil, mango butter and castor oil, water, peppermint essential oil, lavender essential oil and indigo powder."
   ],
   "sections": [
     {
       "title": "About this product",
       "paragraphs": [
-        "New artisan soap. Full description and ingredients coming soon."
+        "Cool mint meets soft lavender in this fresh, balanced bar. Naturally coloured with indigo and finished in decorative layers, Lavender & Peppermint Mint offers a crisp, creamy everyday cleanse.",
+        "Tallow, mango butter and olive oil give the soap a rich, conditioning feel, while coconut and castor oils create a generous, creamy lather.",
+        "Peppermint essential oil brings a cool, invigorating mint note, softened by the floral character of lavender essential oil. Indigo powder gives the layered bar its natural colour."
       ]
     }
   ],
@@ -2502,17 +2541,22 @@ export const PRODUCTS = [
   "fr": {
     "name": "Lavande et menthe poivrée",
     "kicker": "Just B Clean",
-    "description": "Nouveau savon artisanal. Description complète et ingrédients à venir.",
-    "cardDescription": "Nouveau savon artisanal. Description complète et ingrédients à venir.",
-    "details": [],
+    "description": "La menthe fraîche rencontre la douceur de la lavande dans ce savon équilibré. Coloré naturellement à l’indigo et travaillé en couches décoratives, Lavande et menthe poivrée apporte fraîcheur et onctuosité au quotidien.",
+    "cardDescription": "La menthe fraîche rencontre la douceur de la lavande dans ce savon équilibré. Coloré naturellement à l’indigo et travaillé en couches décoratives, Lavande et menthe poivrée apporte fraîcheur et onctuosité au quotidien.",
+    "details": [
+      "Le suif, le beurre de mangue et l’huile d’olive donnent au savon une sensation riche et douce, tandis que les huiles de coco et de ricin créent une mousse généreuse.",
+      "L’huile essentielle de menthe poivrée apporte une note fraîche et tonique, adoucie par le caractère floral de l’huile essentielle de lavande. La poudre d’indigo colore naturellement les couches du savon."
+    ],
     "ingredients": [
-      "Ingrédients à confirmer."
+      "Suif, huile d’olive, huile de coco, beurre de mangue et huile de ricin saponifiés, eau, huiles essentielles de menthe poivrée et de lavande et poudre d’indigo."
     ],
     "sections": [
       {
         "title": "En détail",
         "paragraphs": [
-          "Nouveau savon artisanal. Description complète et ingrédients à venir."
+          "La menthe fraîche rencontre la douceur de la lavande dans ce savon équilibré. Coloré naturellement à l’indigo et travaillé en couches décoratives, Lavande et menthe poivrée apporte fraîcheur et onctuosité au quotidien.",
+          "Le suif, le beurre de mangue et l’huile d’olive donnent au savon une sensation riche et douce, tandis que les huiles de coco et de ricin créent une mousse généreuse.",
+          "L’huile essentielle de menthe poivrée apporte une note fraîche et tonique, adoucie par le caractère floral de l’huile essentielle de lavande. La poudre d’indigo colore naturellement les couches du savon."
         ]
       }
     ],
@@ -2526,22 +2570,22 @@ export const PRODUCTS = [
   "category": "artisan-soap",
   "kicker": "Just B Clean",
   "image": "images/catalog/midnight-purity-soap-20261218.webp",
-  "description": "I created Midnight Purity with a focus on a refreshing cleanse, combining activated charcoal with carefully selected plant-based oils and essential oils.",
-  "cardDescription": "I created Midnight Purity with a focus on a refreshing cleanse, combining activated charcoal with carefully selected plant-based oils and essential oils.",
+  "description": "Deep black, fresh and herbaceous, Midnight Purity pairs activated charcoal with eucalyptus, tea tree and patchouli essential oils. Finished with dried chamomile flowers, it is a striking bar for a refreshing everyday cleanse.",
+  "cardDescription": "Deep black, fresh and herbaceous, Midnight Purity pairs activated charcoal with eucalyptus, tea tree and patchouli essential oils. Finished with dried chamomile flowers, it is a striking bar for a refreshing everyday cleanse.",
   "details": [
-    "Activated charcoal gives this soap its beautiful deep black colour and helps lift away surface oils and impurities during cleansing. Olive oil and shea butter contribute to a rich, conditioning lather, while coconut and castor oils create satisfying bubbles. Colloidal oats add a soft, silky feel.",
-    "Naturally scented with a refreshing blend of eucalyptus, tea tree, and patchouli essential oils, this handcrafted bar offers a fresh, herbal aroma with subtle earthy notes."
+    "Activated charcoal gives the soap its intense colour and helps lift away surface oils and impurities during cleansing. Olive oil, shea butter, coconut oil and castor oil create a rich lather, while colloidal oats lend a silky feel.",
+    "Eucalyptus and tea tree essential oils bring a crisp herbal scent, balanced by earthy patchouli. Dried chamomile flowers add a botanical finishing touch."
   ],
   "ingredients": [
-    "Saponified olive oil, shea butter, coconut oil, and castor oil, purified water, activated charcoal, colloidal oats, eucalyptus essential oil, tea tree essential oil, and patchouli essential oil. Decorated with dried chamomile flowers."
+    "Saponified olive oil, shea butter, coconut oil and castor oil, purified water, activated charcoal, colloidal oats, eucalyptus essential oil, tea tree essential oil and patchouli essential oil. Decorated with dried chamomile flowers."
   ],
   "sections": [
     {
       "title": "About this product",
       "paragraphs": [
-        "I created Midnight Purity with a focus on a refreshing cleanse, combining activated charcoal with carefully selected plant-based oils and essential oils.",
-        "Activated charcoal gives this soap its beautiful deep black colour and helps lift away surface oils and impurities during cleansing. Olive oil and shea butter contribute to a rich, conditioning lather, while coconut and castor oils create satisfying bubbles. Colloidal oats add a soft, silky feel.",
-        "Naturally scented with a refreshing blend of eucalyptus, tea tree, and patchouli essential oils, this handcrafted bar offers a fresh, herbal aroma with subtle earthy notes."
+        "Deep black, fresh and herbaceous, Midnight Purity pairs activated charcoal with eucalyptus, tea tree and patchouli essential oils. Finished with dried chamomile flowers, it is a striking bar for a refreshing everyday cleanse.",
+        "Activated charcoal gives the soap its intense colour and helps lift away surface oils and impurities during cleansing. Olive oil, shea butter, coconut oil and castor oil create a rich lather, while colloidal oats lend a silky feel.",
+        "Eucalyptus and tea tree essential oils bring a crisp herbal scent, balanced by earthy patchouli. Dried chamomile flowers add a botanical finishing touch."
       ]
     }
   ],
@@ -2562,11 +2606,11 @@ export const PRODUCTS = [
   "fr": {
     "name": "Pureté de minuit",
     "kicker": "Just B Clean",
-    "description": "J’ai créé Pureté de minuit pour offrir un nettoyage rafraîchissant en associant le charbon activé à des huiles végétales et essentielles soigneusement choisies.",
-    "cardDescription": "J’ai créé Pureté de minuit pour offrir un nettoyage rafraîchissant en associant le charbon activé à des huiles végétales et essentielles soigneusement choisies.",
+    "description": "Noir intense, frais et herbacé, Pureté de minuit allie le charbon activé aux huiles essentielles d’eucalyptus, d’arbre à thé et de patchouli. Décoré de fleurs de camomille séchées, ce savon au caractère affirmé offre un nettoyage rafraîchissant.",
+    "cardDescription": "Noir intense, frais et herbacé, Pureté de minuit allie le charbon activé aux huiles essentielles d’eucalyptus, d’arbre à thé et de patchouli. Décoré de fleurs de camomille séchées, ce savon au caractère affirmé offre un nettoyage rafraîchissant.",
     "details": [
-      "Le charbon activé donne à ce savon sa belle couleur noire intense et aide à éliminer les huiles de surface et les impuretés lors du nettoyage. L’huile d’olive et le beurre de karité apportent une mousse riche et revitalisante, tandis que les huiles de coco et de ricin forment de belles bulles. L’avoine colloïdale procure une texture douce et soyeuse.",
-      "Naturellement parfumé avec un mélange rafraîchissant d’huiles essentielles d’eucalyptus, d’arbre à thé et de patchouli, ce savon artisanal offre un arôme frais et herbacé aux notes terreuses subtiles."
+      "Le charbon activé donne au savon sa couleur profonde et aide à éliminer les huiles de surface et les impuretés lors du nettoyage. L’huile d’olive, le beurre de karité et les huiles de coco et de ricin créent une mousse riche, tandis que l’avoine colloïdale ajoute une sensation soyeuse.",
+      "Les huiles essentielles d’eucalyptus et d’arbre à thé offrent des notes herbacées vives, équilibrées par le patchouli terreux. Les fleurs de camomille séchées ajoutent une finition botanique."
     ],
     "ingredients": [
       "Huile d’olive, beurre de karité, huile de coco et huile de ricin saponifiés, eau purifiée, charbon activé, avoine colloïdale, huiles essentielles d’eucalyptus, d’arbre à thé et de patchouli. Décoré de fleurs de camomille séchées."
@@ -2575,9 +2619,9 @@ export const PRODUCTS = [
       {
         "title": "En détail",
         "paragraphs": [
-          "J’ai créé Pureté de minuit pour offrir un nettoyage rafraîchissant en associant le charbon activé à des huiles végétales et essentielles soigneusement choisies.",
-          "Le charbon activé donne à ce savon sa belle couleur noire intense et aide à éliminer les huiles de surface et les impuretés lors du nettoyage. L’huile d’olive et le beurre de karité apportent une mousse riche et revitalisante, tandis que les huiles de coco et de ricin forment de belles bulles. L’avoine colloïdale procure une texture douce et soyeuse.",
-          "Naturellement parfumé avec un mélange rafraîchissant d’huiles essentielles d’eucalyptus, d’arbre à thé et de patchouli, ce savon artisanal offre un arôme frais et herbacé aux notes terreuses subtiles."
+          "Noir intense, frais et herbacé, Pureté de minuit allie le charbon activé aux huiles essentielles d’eucalyptus, d’arbre à thé et de patchouli. Décoré de fleurs de camomille séchées, ce savon au caractère affirmé offre un nettoyage rafraîchissant.",
+          "Le charbon activé donne au savon sa couleur profonde et aide à éliminer les huiles de surface et les impuretés lors du nettoyage. L’huile d’olive, le beurre de karité et les huiles de coco et de ricin créent une mousse riche, tandis que l’avoine colloïdale ajoute une sensation soyeuse.",
+          "Les huiles essentielles d’eucalyptus et d’arbre à thé offrent des notes herbacées vives, équilibrées par le patchouli terreux. Les fleurs de camomille séchées ajoutent une finition botanique."
         ]
       }
     ],
@@ -2591,17 +2635,22 @@ export const PRODUCTS = [
   "category": "artisan-soap",
   "kicker": "Just B Clean",
   "image": "images/catalog/sandalwood-soap-20261218.webp",
-  "description": "New artisan soap. Full description and ingredients coming soon.",
-  "cardDescription": "New artisan soap. Full description and ingredients coming soon.",
-  "details": [],
+  "description": "Warm and earthy, Sandalwood brings together the soft richness of sandalwood and amber with the woodsy character of cedarwood. Another customer-requested scent, crafted for a comforting everyday cleanse.",
+  "cardDescription": "Warm and earthy, Sandalwood brings together the soft richness of sandalwood and amber with the woodsy character of cedarwood. Another customer-requested scent, crafted for a comforting everyday cleanse.",
+  "details": [
+    "Tallow, olive oil, coconut oil and castor oil produce a rich, creamy lather and leave skin feeling soft. Kaolin clay adds a silky touch, while madder root provides natural colour.",
+    "New Directions Aromatics Sandalwood & Amber fragrance oil adds warm, softly resinous notes, complemented by cedarwood essential oil. The fragrance is free from parabens, phthalates, Lyral and Lilial."
+  ],
   "ingredients": [
-    "Ingredients to be confirmed."
+    "Saponified tallow, olive oil, coconut oil and castor oil, water, New Directions Aromatics Sandalwood & Amber fragrance oil, cedarwood essential oil, kaolin clay and madder root."
   ],
   "sections": [
     {
       "title": "About this product",
       "paragraphs": [
-        "New artisan soap. Full description and ingredients coming soon."
+        "Warm and earthy, Sandalwood brings together the soft richness of sandalwood and amber with the woodsy character of cedarwood. Another customer-requested scent, crafted for a comforting everyday cleanse.",
+        "Tallow, olive oil, coconut oil and castor oil produce a rich, creamy lather and leave skin feeling soft. Kaolin clay adds a silky touch, while madder root provides natural colour.",
+        "New Directions Aromatics Sandalwood & Amber fragrance oil adds warm, softly resinous notes, complemented by cedarwood essential oil. The fragrance is free from parabens, phthalates, Lyral and Lilial."
       ]
     }
   ],
@@ -2622,17 +2671,22 @@ export const PRODUCTS = [
   "fr": {
     "name": "Bois de santal",
     "kicker": "Just B Clean",
-    "description": "Nouveau savon artisanal. Description complète et ingrédients à venir.",
-    "cardDescription": "Nouveau savon artisanal. Description complète et ingrédients à venir.",
-    "details": [],
+    "description": "Chaleureux et terreux, Bois de santal marie les notes douces du santal et de l’ambre au caractère boisé du cèdre. Une autre senteur demandée par notre clientèle, créée pour un rituel réconfortant.",
+    "cardDescription": "Chaleureux et terreux, Bois de santal marie les notes douces du santal et de l’ambre au caractère boisé du cèdre. Une autre senteur demandée par notre clientèle, créée pour un rituel réconfortant.",
+    "details": [
+      "Le suif et les huiles d’olive, de coco et de ricin produisent une mousse riche et crémeuse qui laisse la peau douce. Le kaolin apporte une sensation soyeuse et la racine de garance une couleur naturelle.",
+      "L’huile parfumée Sandalwood & Amber de New Directions Aromatics apporte des notes chaleureuses et légèrement résineuses, complétées par l’huile essentielle de cèdre. Elle est exempte de parabènes, de phtalates, de Lyral et de Lilial."
+    ],
     "ingredients": [
-      "Ingrédients à confirmer."
+      "Suif, huile d’olive, huile de coco et huile de ricin saponifiés, eau, huile parfumée Sandalwood & Amber de New Directions Aromatics, huile essentielle de bois de cèdre, argile kaolin et racine de garance."
     ],
     "sections": [
       {
         "title": "En détail",
         "paragraphs": [
-          "Nouveau savon artisanal. Description complète et ingrédients à venir."
+          "Chaleureux et terreux, Bois de santal marie les notes douces du santal et de l’ambre au caractère boisé du cèdre. Une autre senteur demandée par notre clientèle, créée pour un rituel réconfortant.",
+          "Le suif et les huiles d’olive, de coco et de ricin produisent une mousse riche et crémeuse qui laisse la peau douce. Le kaolin apporte une sensation soyeuse et la racine de garance une couleur naturelle.",
+          "L’huile parfumée Sandalwood & Amber de New Directions Aromatics apporte des notes chaleureuses et légèrement résineuses, complétées par l’huile essentielle de cèdre. Elle est exempte de parabènes, de phtalates, de Lyral et de Lilial."
         ]
       }
     ],
@@ -2646,17 +2700,22 @@ export const PRODUCTS = [
   "category": "artisan-soap",
   "kicker": "Just B Clean",
   "image": "images/catalog/eucalyptus-cedarwood-soap-on-a-rope-20261218.webp",
-  "description": "New artisan soap. Full description and ingredients coming soon.",
-  "cardDescription": "New artisan soap. Full description and ingredients coming soon.",
-  "details": [],
+  "description": "Fresh, woodsy and made for the shower, Soap on a Rope combines eucalyptus and cedarwood with a natural loofah. A cotton rope makes it easy to hang the bar between uses.",
+  "cardDescription": "Fresh, woodsy and made for the shower, Soap on a Rope combines eucalyptus and cedarwood with a natural loofah. A cotton rope makes it easy to hang the bar between uses.",
+  "details": [
+    "Shea butter, olive oil and coconut milk create a rich, creamy feel, while coconut and castor oils build a satisfying lather. The natural loofah provides gentle exfoliation.",
+    "Eucalyptus and cedarwood essential oils create a crisp forest-inspired aroma. French green clay and spirulina lend their natural colour, and the cotton rope makes the bar practical for everyday use."
+  ],
   "ingredients": [
-    "Ingredients to be confirmed."
+    "Saponified olive oil, shea butter, coconut oil and castor oil, coconut milk, water, cedarwood essential oil, eucalyptus essential oil, French green clay and spirulina powder. Contains a natural loofah and a cotton rope."
   ],
   "sections": [
     {
       "title": "About this product",
       "paragraphs": [
-        "New artisan soap. Full description and ingredients coming soon."
+        "Fresh, woodsy and made for the shower, Soap on a Rope combines eucalyptus and cedarwood with a natural loofah. A cotton rope makes it easy to hang the bar between uses.",
+        "Shea butter, olive oil and coconut milk create a rich, creamy feel, while coconut and castor oils build a satisfying lather. The natural loofah provides gentle exfoliation.",
+        "Eucalyptus and cedarwood essential oils create a crisp forest-inspired aroma. French green clay and spirulina lend their natural colour, and the cotton rope makes the bar practical for everyday use."
       ]
     }
   ],
@@ -2677,17 +2736,22 @@ export const PRODUCTS = [
   "fr": {
     "name": "Savon sur corde (eucalyptus et bois de cèdre)",
     "kicker": "Just B Clean",
-    "description": "Nouveau savon artisanal. Description complète et ingrédients à venir.",
-    "cardDescription": "Nouveau savon artisanal. Description complète et ingrédients à venir.",
-    "details": [],
+    "description": "Frais, boisé et pensé pour la douche, ce savon sur corde associe l’eucalyptus et le cèdre à un loofah naturel. Sa corde en coton permet de le suspendre facilement entre les utilisations.",
+    "cardDescription": "Frais, boisé et pensé pour la douche, ce savon sur corde associe l’eucalyptus et le cèdre à un loofah naturel. Sa corde en coton permet de le suspendre facilement entre les utilisations.",
+    "details": [
+      "Le beurre de karité, l’huile d’olive et le lait de coco procurent une sensation crémeuse, tandis que les huiles de coco et de ricin créent une mousse généreuse. Le loofah naturel permet une exfoliation douce.",
+      "Les huiles essentielles d’eucalyptus et de cèdre évoquent la fraîcheur de la forêt. L’argile verte française et la spiruline apportent leur couleur naturelle, et la corde en coton rend ce savon pratique au quotidien."
+    ],
     "ingredients": [
-      "Ingrédients à confirmer."
+      "Huile d’olive, beurre de karité, huile de coco et huile de ricin saponifiés, lait de coco, eau, huiles essentielles de bois de cèdre et d’eucalyptus, argile verte française et poudre de spiruline. Contient un loofah naturel et une corde en coton."
     ],
     "sections": [
       {
         "title": "En détail",
         "paragraphs": [
-          "Nouveau savon artisanal. Description complète et ingrédients à venir."
+          "Frais, boisé et pensé pour la douche, ce savon sur corde associe l’eucalyptus et le cèdre à un loofah naturel. Sa corde en coton permet de le suspendre facilement entre les utilisations.",
+          "Le beurre de karité, l’huile d’olive et le lait de coco procurent une sensation crémeuse, tandis que les huiles de coco et de ricin créent une mousse généreuse. Le loofah naturel permet une exfoliation douce.",
+          "Les huiles essentielles d’eucalyptus et de cèdre évoquent la fraîcheur de la forêt. L’argile verte française et la spiruline apportent leur couleur naturelle, et la corde en coton rend ce savon pratique au quotidien."
         ]
       }
     ],
@@ -2701,17 +2765,22 @@ export const PRODUCTS = [
   "category": "artisan-soap",
   "kicker": "Just B Clean",
   "image": "images/catalog/tea-tree-eucalyptus-soap-20261218.webp",
-  "description": "New artisan soap. Full description and ingredients coming soon.",
-  "cardDescription": "New artisan soap. Full description and ingredients coming soon.",
-  "details": [],
+  "description": "Crisp, herbal and cool, Tea Tree & Eucalyptus balances the freshness of eucalyptus and tea tree with a lively finish of peppermint. Coconut milk and oats give this naturally coloured bar a creamy, comforting lather.",
+  "cardDescription": "Crisp, herbal and cool, Tea Tree & Eucalyptus balances the freshness of eucalyptus and tea tree with a lively finish of peppermint. Coconut milk and oats give this naturally coloured bar a creamy, comforting lather.",
+  "details": [
+    "Olive oil and shea butter contribute to a soft, conditioning feel, while coconut and castor oils create a rich lather. Coconut milk and oats add a gentle touch.",
+    "Tea tree, eucalyptus and peppermint essential oils create a fresh herbal aroma with a cool minty finish. Spirulina powder adds the bar’s natural colour."
+  ],
   "ingredients": [
-    "Ingredients to be confirmed."
+    "Saponified olive oil, shea butter, coconut oil and castor oil, coconut milk, water, oats, spirulina powder, eucalyptus essential oil, tea tree essential oil and peppermint essential oil."
   ],
   "sections": [
     {
       "title": "About this product",
       "paragraphs": [
-        "New artisan soap. Full description and ingredients coming soon."
+        "Crisp, herbal and cool, Tea Tree & Eucalyptus balances the freshness of eucalyptus and tea tree with a lively finish of peppermint. Coconut milk and oats give this naturally coloured bar a creamy, comforting lather.",
+        "Olive oil and shea butter contribute to a soft, conditioning feel, while coconut and castor oils create a rich lather. Coconut milk and oats add a gentle touch.",
+        "Tea tree, eucalyptus and peppermint essential oils create a fresh herbal aroma with a cool minty finish. Spirulina powder adds the bar’s natural colour."
       ]
     }
   ],
@@ -2732,17 +2801,22 @@ export const PRODUCTS = [
   "fr": {
     "name": "Arbre à thé et eucalyptus",
     "kicker": "Just B Clean",
-    "description": "Nouveau savon artisanal. Description complète et ingrédients à venir.",
-    "cardDescription": "Nouveau savon artisanal. Description complète et ingrédients à venir.",
-    "details": [],
+    "description": "Vif, herbacé et frais, Arbre à thé et eucalyptus marie les notes d’eucalyptus et d’arbre à thé à une touche de menthe poivrée. Le lait de coco et l’avoine donnent à ce savon naturellement coloré une mousse crémeuse.",
+    "cardDescription": "Vif, herbacé et frais, Arbre à thé et eucalyptus marie les notes d’eucalyptus et d’arbre à thé à une touche de menthe poivrée. Le lait de coco et l’avoine donnent à ce savon naturellement coloré une mousse crémeuse.",
+    "details": [
+      "L’huile d’olive et le beurre de karité apportent une sensation douce, tandis que les huiles de coco et de ricin créent une mousse riche. Le lait de coco et l’avoine ajoutent une touche de douceur.",
+      "Les huiles essentielles d’arbre à thé, d’eucalyptus et de menthe poivrée composent un arôme herbacé frais, aux notes mentholées. La poudre de spiruline apporte la couleur naturelle du savon."
+    ],
     "ingredients": [
-      "Ingrédients à confirmer."
+      "Huile d’olive, beurre de karité, huile de coco et huile de ricin saponifiés, lait de coco, eau, avoine, poudre de spiruline, huiles essentielles d’eucalyptus, d’arbre à thé et de menthe poivrée."
     ],
     "sections": [
       {
         "title": "En détail",
         "paragraphs": [
-          "Nouveau savon artisanal. Description complète et ingrédients à venir."
+          "Vif, herbacé et frais, Arbre à thé et eucalyptus marie les notes d’eucalyptus et d’arbre à thé à une touche de menthe poivrée. Le lait de coco et l’avoine donnent à ce savon naturellement coloré une mousse crémeuse.",
+          "L’huile d’olive et le beurre de karité apportent une sensation douce, tandis que les huiles de coco et de ricin créent une mousse riche. Le lait de coco et l’avoine ajoutent une touche de douceur.",
+          "Les huiles essentielles d’arbre à thé, d’eucalyptus et de menthe poivrée composent un arôme herbacé frais, aux notes mentholées. La poudre de spiruline apporte la couleur naturelle du savon."
         ]
       }
     ],

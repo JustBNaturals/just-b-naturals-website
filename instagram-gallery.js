@@ -10,7 +10,7 @@ const LOCAL_POSTS=[
 export function galleryPosts(connected){
  const seen=new Set();
  const posts=[...connected,...LOCAL_POSTS].filter(post=>{const key=post.permalink?.split('/').filter(Boolean).at(-1);if(!key||seen.has(key))return false;seen.add(key);return true;}).sort((a,b)=>(Date.parse(b.timestamp)||0)-(Date.parse(a.timestamp)||0)).slice(0,9);
- // The first six mobile tiles include two reels separated by four photos.
+ // Keep two reels separated by four photos within the nine-tile gallery.
  // Desktop places the second reel last through CSS order.
  const videos=posts.filter(p=>p.type==='VIDEO'&&p.video);
  const photos=posts.filter(p=>!videos.includes(p));
@@ -60,6 +60,7 @@ export function initializeInstagramGallery(){
  const visible=state=>(state.ratio||0)>=.35&&state.tile.isConnected&&state.tile.getClientRects().length>0;
  function stopPreviews(){playback?.stop();}
  const profileDoor=mount.querySelector('.social-profile-door')?.cloneNode(true);
+ const fallbackTiles=[...mount.querySelectorAll('.social-tile:not(.social-profile-door)')].map(tile=>tile.cloneNode(true));
  document.addEventListener('visibilitychange',()=>{playback?.sync();if(!document.hidden&&started)load();});
  addEventListener('pagehide',stopPreviews);
  addEventListener('pageshow',()=>playback?.sync());
@@ -99,6 +100,17 @@ export function initializeInstagramGallery(){
    // A broken provider photo must not prevent the other reels from loading.
    results.forEach((ok,i)=>{if(!ok){const tile=photos[i].closest('.social-tile');tile.remove();tiles=tiles.filter(t=>t!==tile);nextReels=nextReels.filter(s=>s.tile!==tile);}});
    if(!tiles.length||mount.contains(document.activeElement))return;
+   // Fill any unused slots with existing local photos, avoiding duplicates of specific posts.
+   const imageKeys=new Set(tiles.map(tile=>new URL(tile.querySelector('img').getAttribute('src'),location.href).href));
+   const postKeys=new Set(tiles.map(tile=>tile.querySelector('a')?.href).filter(Boolean));
+   for(const fallback of fallbackTiles){
+    if(tiles.length>=9)break;
+    const image=fallback.querySelector('img');if(!image)continue;
+    const imageKey=new URL(image.getAttribute('src'),location.href).href;
+    const href=fallback.href||fallback.querySelector('a')?.href||'';
+    if(imageKeys.has(imageKey)||(/\/(reel|p)\//.test(href)&&postKeys.has(href)))continue;
+    const tile=fallback.cloneNode(true);fragment.append(tile);tiles.push(tile);imageKeys.add(imageKey);postKeys.add(href);
+   }
    if(profileDoor&&tiles.length<9)fragment.append(profileDoor.cloneNode(true));visibility?.disconnect();stopPreviews();mount.replaceChildren(fragment);mount.dataset.connected='true';signature=nextSignature;reels=nextReels;
    playback=reelPlayback(reels,{allowed:autoAllowed,hidden:()=>document.hidden,visible});
    if(typeof IntersectionObserver!=='undefined'){visibility=new IntersectionObserver(entries=>{for(const e of entries){const state=reels.find(s=>s.tile===e.target);if(state)playback.intersection(state,e.isIntersecting?e.intersectionRatio:0,true);}playback.sync();},{threshold:[0,.1,.35,.6,1]});reels.forEach(state=>visibility.observe(state.tile));}else measure();

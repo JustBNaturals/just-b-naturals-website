@@ -1,5 +1,5 @@
 import { initializeGrowth, scentFamilies } from "./growth.js?v=20261218-reviews";
-import { PRODUCTS } from "./product-data.js?v=20261218-soaps";
+import { PRODUCTS } from "./product-data.js?v=20261218-soap-copy";
 import { LOCAL_DELIVERY_MAX_KM, LOCAL_DELIVERY_FEE_CENTS, FREE_DELIVERY_THRESHOLD_CENTS } from "./delivery.js";
 import "./fr.js?v=20261218-soaps";
 import { CAMPAIGN_DEFAULTS, campaignActive, isThankYouCode, priceOrder } from "./promotion.js?v=bonus10";
@@ -562,16 +562,21 @@ export function initializeFeaturedCarousel(grid) {
   };
 }
 
-// On phones, the homepage carousel is a stable, touch-scrollable row.
-function initializeHomeFeaturedCarousel(grid) {
+// Homepage carousels share the same touch scrolling and arrow controls.
+function initializeHomeCarousel(grid, featured = false) {
   grid._homeFeaturedCleanup?.();
   const mobile = window.matchMedia("(max-width: 740px)");
-  const nav = grid.closest(".featured-section")?.querySelector("[data-featured-nav]");
-  if (!nav) { initializeFeaturedCarousel(grid); return; }
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const nav = grid.closest("section")?.querySelector(featured ? "[data-featured-nav]" : "[data-category-nav]");
+  if (!nav) { if (featured) initializeFeaturedCarousel(grid); return; }
   const prev = nav.querySelector("[data-featured-prev]");
   const next = nav.querySelector("[data-featured-next]");
-  prev.setAttribute("aria-label", t("Previous products", "Produits précédents"));
-  next.setAttribute("aria-label", t("Next products", "Produits suivants"));
+  prev.setAttribute("aria-label", featured ? t("Previous products", "Produits précédents") : t("Previous categories", "Catégories précédentes"));
+  next.setAttribute("aria-label", featured ? t("Next products", "Produits suivants") : t("Next categories", "Catégories suivantes"));
+  let timer = 0, pauseUntil = 0, pointerHeld = false, isVisible = false;
+  const pause = () => { pauseUntil = performance.now() + 8000; };
+  const pointerDown = () => { pointerHeld = true; pause(); };
+  const pointerUp = () => { pointerHeld = false; pause(); };
   function update() {
     if (!mobile.matches) { nav.hidden = true; return; }
     const end = Math.max(0, grid.scrollWidth - grid.clientWidth);
@@ -580,34 +585,56 @@ function initializeHomeFeaturedCarousel(grid) {
     next.disabled = grid.scrollLeft >= end - 2;
   }
   function move(direction) {
-    const first = grid.querySelector(".product-card");
+    const first = grid.querySelector(featured ? ".product-card" : ".category-card");
     if (!first) return;
     const gap = parseFloat(getComputedStyle(grid).columnGap) || 0;
     grid.scrollBy({
       left: direction * (first.getBoundingClientRect().width + gap),
-      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"
+      behavior: reduced.matches ? "instant" : "smooth"
     });
   }
-  const previous = () => move(-1);
-  const following = () => move(1);
+  function autoAdvance() {
+    if (!featured || !mobile.matches || reduced.matches || document.hidden || !isVisible ||
+        pointerHeld || performance.now() < pauseUntil || grid.querySelector(":focus-visible") ||
+        nav.querySelector(":focus-visible")) return;
+    const end = grid.scrollWidth - grid.clientWidth;
+    if (end <= 2) return;
+    if (grid.scrollLeft >= end - 2) grid.scrollTo({left: 0, behavior: "instant"});
+    else move(1);
+  }
+  const observer = "IntersectionObserver" in window ? new IntersectionObserver(([entry]) => {
+    isVisible = entry.isIntersecting && entry.intersectionRatio >= .25;
+  }, {threshold: [.25]}) : null;
+  function checkVisibility() {
+    if (observer) return;
+    const box = grid.getBoundingClientRect();
+    isVisible = box.top < innerHeight && box.bottom > 0;
+  }
+  observer?.observe(grid);
+  const previous = () => { pause(); move(-1); };
+  const following = () => { pause(); move(1); };
   const keydown = event => {
     if (event.target !== grid || !mobile.matches || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
     event.preventDefault();
+    pause();
     move(event.key === "ArrowLeft" ? -1 : 1);
   };
   function setMode() {
     grid._featuredCarouselCleanup?.();
+    clearInterval(timer);
     grid.scrollLeft = 0;
-    grid.classList.add("featured-carousel");
+    if (featured) grid.classList.add("featured-carousel");
     if (mobile.matches) {
       grid.setAttribute("tabindex", "0");
       grid.setAttribute("role", "region");
-      grid.setAttribute("aria-label", t("Featured products carousel", "Carrousel des produits vedettes"));
+      grid.setAttribute("aria-label", featured ? t("Featured products carousel", "Carrousel des produits vedettes") : t("Shop by category carousel", "Carrousel des catégories"));
+      checkVisibility();
+      if (featured) timer = setInterval(autoAdvance, 3200);
     } else {
       grid.removeAttribute("tabindex");
       grid.removeAttribute("role");
       grid.removeAttribute("aria-label");
-      initializeFeaturedCarousel(grid);
+      if (featured) initializeFeaturedCarousel(grid);
     }
     update();
   }
@@ -615,16 +642,32 @@ function initializeHomeFeaturedCarousel(grid) {
   next.addEventListener("click", following);
   grid.addEventListener("scroll", update, { passive: true });
   grid.addEventListener("keydown", keydown);
+  grid.addEventListener("pointerdown", pointerDown, {passive: true});
+  grid.addEventListener("touchstart", pause, {passive: true});
+  grid.addEventListener("touchend", pointerUp, {passive: true});
+  grid.addEventListener("wheel", pause, {passive: true});
+  window.addEventListener("pointerup", pointerUp, {passive: true});
+  window.addEventListener("pointercancel", pointerUp, {passive: true});
+  window.addEventListener("scroll", checkVisibility, {passive: true});
   mobile.addEventListener("change", setMode);
   const resize = "ResizeObserver" in window ? new ResizeObserver(update) : null;
   resize?.observe(grid);
   setMode();
   grid._homeFeaturedCleanup = () => {
     grid._featuredCarouselCleanup?.();
+    clearInterval(timer);
+    observer?.disconnect();
     prev.removeEventListener("click", previous);
     next.removeEventListener("click", following);
     grid.removeEventListener("scroll", update);
     grid.removeEventListener("keydown", keydown);
+    grid.removeEventListener("pointerdown", pointerDown);
+    grid.removeEventListener("touchstart", pause);
+    grid.removeEventListener("touchend", pointerUp);
+    grid.removeEventListener("wheel", pause);
+    window.removeEventListener("pointerup", pointerUp);
+    window.removeEventListener("pointercancel", pointerUp);
+    window.removeEventListener("scroll", checkVisibility);
     mobile.removeEventListener("change", setMode);
     resize?.disconnect();
     delete grid._homeFeaturedCleanup;
@@ -1450,7 +1493,7 @@ async function loadInventory() {
   document.querySelectorAll('[data-catalog="featured"]').forEach(grid => {
     grid._homeFeaturedCleanup?.();
     renderProductGrid(grid, featuredProducts());
-    if (grid.id === "home-featured-products") initializeHomeFeaturedCarousel(grid);
+    if (grid.id === "home-featured-products") initializeHomeCarousel(grid, true);
     else initializeFeaturedCarousel(grid);
   });
   refreshRelatedProducts();
@@ -1548,6 +1591,8 @@ if(document.querySelector('[data-checkout]')){
 initializeCatalogueFeatures();
 initializeNewsletter();
 initializeScrollLife();
+const homeCategoryCarousel = document.querySelector("#home-category-carousel");
+if (homeCategoryCarousel) initializeHomeCarousel(homeCategoryCarousel);
 initializeAvailabilityNotifications();
 loadInventory();
 
@@ -1610,4 +1655,4 @@ window.addEventListener('storage',event=>{
  orderList=loadOrderList();orderNotes=loadOrderNotes();renderOrderList();growthTools?.refresh();
 });
 
-if(document.querySelector('[data-instagram-gallery]'))import('./instagram-gallery.js?v=20261027-mobile-six').then(module=>module.initializeInstagramGallery()).catch(()=>{});
+if(document.querySelector('[data-instagram-gallery]'))import('./instagram-gallery.js?v=20261218-mobile-nine').then(module=>module.initializeInstagramGallery()).catch(()=>{});

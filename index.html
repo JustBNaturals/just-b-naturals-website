@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.min.css?v=20261116-product-tile-hover">
-  <script type="module" src="script.js?v=20261218-mobile-home" defer></script>
+  <script type="module" src="script.js?v=20261218-soap-copy" defer></script>
 
 
 
@@ -22,13 +22,13 @@
 
   <link rel="stylesheet" href="christmas.css?v=20261217-gift-video">
   <link rel="stylesheet" href="holiday-home.css?v=20261217-rgb">
-  <script type="module" src="holiday-home.js?v=20261218-mobile-home"></script>
+  <script type="module" src="holiday-home.js?v=20261218-soap-copy"></script>
 
 
 <!-- SEARCH-METADATA --><link rel="canonical" href="https://justbnatural.ca/"><link rel="alternate" hreflang="en-CA" href="https://justbnatural.ca/"><link rel="alternate" hreflang="fr-CA" href="https://justbnatural.ca/?lang=fr"><link rel="alternate" hreflang="x-default" href="https://justbnatural.ca/"><meta property="og:type" content="website"><meta property="og:title" content="Just B Natural | Small-Batch Natural Care"><meta property="og:description" content="Natural, small-batch soaps and body care made with thoughtfully selected ingredients."><meta property="og:url" content="https://justbnatural.ca/"><meta property="og:image" content="https://justbnatural.ca/images/wooden-product-display.webp"><meta property="og:locale" content="en_CA"><meta property="og:locale:alternate" content="fr_CA"><meta property="og:image:alt" content="Just B Natural handmade soaps and natural care"><meta property="og:site_name" content="Just B Natural"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json" data-product-schema>{"@context":"https://schema.org","@type":"Organization","name":"Just B Natural","url":"https://justbnatural.ca/","logo":"https://justbnatural.ca/images/just-b-logo-192.webp","email":"justbnaturalss@gmail.com","sameAs":["https://www.instagram.com/justb.naturals/"],"areaServed":[{"@type":"AdministrativeArea","name":"Outaouais, Québec"},{"@type":"Place","name":"Ottawa area, Ontario"}]}</script><!-- /SEARCH-METADATA -->
   <link rel="stylesheet" href="reviews.css?v=20261218-stars">
   <script type="module" src="reviews.js?v=20261218-stars"></script>
-  <link rel="stylesheet" href="mobile-home.css?v=20261218">
+  <link rel="stylesheet" href="mobile-home.css?v=20261218-carousels">
 </head>
 <body data-page="home">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -60,14 +60,19 @@
       <div class="section-heading">
         <div><p class="eyebrow">Explore the collection</p><h2 id="category-title">Shop by category</h2></div>
         <a class="text-link desktop-link" href="shop.html">View all products <span>→</span></a>
+        <div class="featured-mobile-controls" data-category-nav hidden>
+          <button type="button" data-featured-prev aria-label="Previous categories" aria-controls="home-category-carousel">←</button>
+          <button type="button" data-featured-next aria-label="Next categories" aria-controls="home-category-carousel">→</button>
+        </div>
       </div>
-      <div class="category-grid">
+      <div class="category-grid" id="home-category-carousel">
         <a class="category-card category-bars" href="artisan-soap.html"><div class="category-visual"><img src="images/catalog/soap-mint-eucalyptus-spa.webp" alt="Mint and eucalyptus handmade soap" width="240" height="240" loading="lazy"></div><div class="category-copy"><h3>Artisan Soaps</h3><p>Pure, handcrafted bars in rotating scents and colours.</p></div><span class="circle-arrow">→</span></a>
         <a class="category-card category-rollers" href="roller-oils.html"><div class="category-visual"><img src="images/catalog/calm-botanical-oil-20261117.webp" alt="Calm botanical oil" width="240" height="240" loading="lazy"></div><div class="category-copy"><h3>Botanical Oils</h3><p>Calm, Eased and Balanced botanical oils.</p></div><span class="circle-arrow">→</span></a>
         <a class="category-card category-scrubs" href="sugar-scrubs.html"><div class="category-visual"><img src="images/catalog/lavender-bloom-scrub-20261117.webp" alt="Lavender Bloom sugar scrub" width="240" height="240" loading="lazy"></div><div class="category-copy"><h3>Sugar Scrubs</h3><p>Lavender Bloom, Maple Chai and Vanilla sugar scrubs.</p></div><span class="circle-arrow">→</span></a>
         <a class="category-card category-body" href="body-care.html"><div class="category-visual"><img src="images/catalog/mango-butter-20261117.webp" alt="Handcrafted mango butter" width="240" height="240" loading="lazy"></div><div class="category-copy"><h3>Body Care</h3><p>Mango butter and whipped tallow moisturizers.</p></div><span class="circle-arrow">→</span></a>
         <a class="category-card category-home" href="home-linen.html"><div class="category-visual"><img src="images/catalog/lavender-room-spray-20261113.webp" alt="Lavender aromatherapy mist" width="240" height="240" loading="lazy"></div><div class="category-copy"><h3>Home & Linen</h3><p>Aromatherapy mists and solid dish soap.</p></div><span class="circle-arrow">→</span></a>
       </div>
+      <a class="text-link category-mobile-all" href="shop.html">View all products <span>→</span></a>
     </section>
 
 
