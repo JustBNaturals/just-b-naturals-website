@@ -562,6 +562,75 @@ export function initializeFeaturedCarousel(grid) {
   };
 }
 
+// On phones, the homepage carousel is a stable, touch-scrollable row.
+function initializeHomeFeaturedCarousel(grid) {
+  grid._homeFeaturedCleanup?.();
+  const mobile = window.matchMedia("(max-width: 740px)");
+  const nav = grid.closest(".featured-section")?.querySelector("[data-featured-nav]");
+  if (!nav) { initializeFeaturedCarousel(grid); return; }
+  const prev = nav.querySelector("[data-featured-prev]");
+  const next = nav.querySelector("[data-featured-next]");
+  prev.setAttribute("aria-label", t("Previous products", "Produits précédents"));
+  next.setAttribute("aria-label", t("Next products", "Produits suivants"));
+  function update() {
+    if (!mobile.matches) { nav.hidden = true; return; }
+    const end = Math.max(0, grid.scrollWidth - grid.clientWidth);
+    nav.hidden = end <= 2;
+    prev.disabled = grid.scrollLeft <= 2;
+    next.disabled = grid.scrollLeft >= end - 2;
+  }
+  function move(direction) {
+    const first = grid.querySelector(".product-card");
+    if (!first) return;
+    const gap = parseFloat(getComputedStyle(grid).columnGap) || 0;
+    grid.scrollBy({
+      left: direction * (first.getBoundingClientRect().width + gap),
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"
+    });
+  }
+  const previous = () => move(-1);
+  const following = () => move(1);
+  const keydown = event => {
+    if (event.target !== grid || !mobile.matches || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault();
+    move(event.key === "ArrowLeft" ? -1 : 1);
+  };
+  function setMode() {
+    grid._featuredCarouselCleanup?.();
+    grid.scrollLeft = 0;
+    grid.classList.add("featured-carousel");
+    if (mobile.matches) {
+      grid.setAttribute("tabindex", "0");
+      grid.setAttribute("role", "region");
+      grid.setAttribute("aria-label", t("Featured products carousel", "Carrousel des produits vedettes"));
+    } else {
+      grid.removeAttribute("tabindex");
+      grid.removeAttribute("role");
+      grid.removeAttribute("aria-label");
+      initializeFeaturedCarousel(grid);
+    }
+    update();
+  }
+  prev.addEventListener("click", previous);
+  next.addEventListener("click", following);
+  grid.addEventListener("scroll", update, { passive: true });
+  grid.addEventListener("keydown", keydown);
+  mobile.addEventListener("change", setMode);
+  const resize = "ResizeObserver" in window ? new ResizeObserver(update) : null;
+  resize?.observe(grid);
+  setMode();
+  grid._homeFeaturedCleanup = () => {
+    grid._featuredCarouselCleanup?.();
+    prev.removeEventListener("click", previous);
+    next.removeEventListener("click", following);
+    grid.removeEventListener("scroll", update);
+    grid.removeEventListener("keydown", keydown);
+    mobile.removeEventListener("change", setMode);
+    resize?.disconnect();
+    delete grid._homeFeaturedCleanup;
+  };
+}
+
 function orderItemMarkup(item) {
   const product = PRODUCTS.find(candidate => candidate.id === item.id);
   if (!product) return "";
@@ -1379,8 +1448,10 @@ async function loadInventory() {
   const catalogueSort = document.querySelector("[data-product-sort]");
   if (catalogueSort) catalogueSort.dispatchEvent(new Event("change"));
   document.querySelectorAll('[data-catalog="featured"]').forEach(grid => {
+    grid._homeFeaturedCleanup?.();
     renderProductGrid(grid, featuredProducts());
-    initializeFeaturedCarousel(grid);
+    if (grid.id === "home-featured-products") initializeHomeFeaturedCarousel(grid);
+    else initializeFeaturedCarousel(grid);
   });
   refreshRelatedProducts();
   refreshGiftCards();

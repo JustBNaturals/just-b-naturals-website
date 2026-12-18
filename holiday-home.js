@@ -1,4 +1,4 @@
-import { holidayGifts, initializeFeaturedCarousel } from "./script.js?v=20261217-carousel";
+import { holidayGifts, initializeFeaturedCarousel } from "./script.js?v=20261218-mobile-home";
 import { startSnow } from "./gift-snow.js?v=20261112-wide";
 import { christmasLights } from "./christmas-lights.js?v=20261112-wide";
 import { t, campaignLanguage } from "./campaign-ui.js?v=20261016-natural-fade";
