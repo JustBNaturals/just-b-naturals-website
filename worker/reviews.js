@@ -7,15 +7,12 @@ const initialized=new WeakSet();
 async function ensure(db){
   if(initialized.has(db))return;
   await ensureBusiness(db);
-  await db.exec(`CREATE TABLE IF NOT EXISTS customer_review_meta (
-    review_id INTEGER PRIMARY KEY, rating INTEGER CHECK(rating BETWEEN 1 AND 5), product_id TEXT NOT NULL DEFAULT '',
-    language TEXT NOT NULL DEFAULT 'en', status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','published','rejected')),
-    photo TEXT, source TEXT NOT NULL DEFAULT 'website', submitted_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-  );
-  CREATE TABLE IF NOT EXISTS review_rate (bucket TEXT PRIMARY KEY, attempts INTEGER NOT NULL, expires_at TEXT NOT NULL);
-  CREATE TABLE IF NOT EXISTS review_seed (key TEXT PRIMARY KEY);
-  CREATE INDEX IF NOT EXISTS customer_review_status ON customer_review_meta(status, review_id);
-  `);
+  await db.batch([
+    db.prepare("CREATE TABLE IF NOT EXISTS customer_review_meta (review_id INTEGER PRIMARY KEY, rating INTEGER CHECK(rating BETWEEN 1 AND 5), product_id TEXT NOT NULL DEFAULT '', language TEXT NOT NULL DEFAULT 'en', status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','published','rejected')), photo TEXT, source TEXT NOT NULL DEFAULT 'website', submitted_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)"),
+    db.prepare("CREATE TABLE IF NOT EXISTS review_rate (bucket TEXT PRIMARY KEY, attempts INTEGER NOT NULL, expires_at TEXT NOT NULL)"),
+    db.prepare("CREATE TABLE IF NOT EXISTS review_seed (key TEXT PRIMARY KEY)"),
+    db.prepare("CREATE INDEX IF NOT EXISTS customer_review_status ON customer_review_meta(status, review_id)")
+  ]);
   // The supplied Facebook testimonial has no star rating. Seed it only once; never republish an unpublished review.
   await db.batch([
     db.prepare("INSERT OR IGNORE INTO business_reviews(id,author,quote_en,quote_fr,permission,published,created_at) SELECT ?,?,?,?,1,1,'2026-12-08T12:00:00.000Z' WHERE NOT EXISTS(SELECT 1 FROM review_seed WHERE key='facebook-20261208')").bind(IMPORT_ID,'Kimberly M.',IMPORT_EN,IMPORT_FR),
