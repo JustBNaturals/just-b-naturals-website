@@ -11,6 +11,8 @@ async function ensure(db){
     db.prepare("CREATE TABLE IF NOT EXISTS customer_review_meta (review_id INTEGER PRIMARY KEY, rating INTEGER CHECK(rating BETWEEN 1 AND 5), product_id TEXT NOT NULL DEFAULT '', language TEXT NOT NULL DEFAULT 'en', status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending','published','rejected')), photo TEXT, source TEXT NOT NULL DEFAULT 'website', submitted_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP)"),
     db.prepare("CREATE TABLE IF NOT EXISTS review_rate (bucket TEXT PRIMARY KEY, attempts INTEGER NOT NULL, expires_at TEXT NOT NULL)"),
     db.prepare("CREATE TABLE IF NOT EXISTS review_seed (key TEXT PRIMARY KEY)"),
+    db.prepare("CREATE TABLE IF NOT EXISTS review_notification (review_id INTEGER PRIMARY KEY, attempts INTEGER NOT NULL DEFAULT 0, next_attempt_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, sent_at TEXT)"),
+    db.prepare("CREATE INDEX IF NOT EXISTS review_notification_due ON review_notification(sent_at,next_attempt_at)"),
     db.prepare("CREATE INDEX IF NOT EXISTS customer_review_status ON customer_review_meta(status, review_id)")
   ]);
   // The supplied Facebook testimonial has no star rating. Seed it only once; never republish an unpublished review.
@@ -40,6 +42,22 @@ async function rateLimit(db,request,env){
 function validPhoto(p){
   if(typeof p!=='string'||p.length>240000||!/^data:image\/jpeg;base64,[A-Za-z0-9+/]+={0,2}$/.test(p))return false;
   try{const raw=atob(p.split(',')[1]);return raw.length>=4&&raw.length<=180000&&raw.charCodeAt(0)===255&&raw.charCodeAt(1)===216&&raw.charCodeAt(raw.length-2)===255&&raw.charCodeAt(raw.length-1)===217;}catch{return false;}
+}
+// Claim before sending, so concurrent requests/cron runs do not duplicate emails.
+async function sendPendingReviewNotification(db,id,notify){
+  if(typeof notify!=='function')return;
+  const row=await db.prepare("SELECT r.id,r.author,r.quote_en,r.quote_fr,m.rating,m.product_id,m.language FROM review_notification n JOIN business_reviews r ON r.id=n.review_id JOIN customer_review_meta m ON m.review_id=r.id WHERE n.review_id=? AND n.sent_at IS NULL AND n.attempts<5 AND n.next_attempt_at<=CURRENT_TIMESTAMP AND r.published=0 AND m.status='pending'").bind(id).first();
+  if(!row)return;
+  const claim=await db.prepare("UPDATE review_notification SET attempts=attempts+1,next_attempt_at=datetime('now','+30 minutes') WHERE review_id=? AND sent_at IS NULL AND attempts<5 AND next_attempt_at<=CURRENT_TIMESTAMP").bind(id).run();
+  if(!claim.meta.changes)return;
+  try{await notify(row);await db.prepare("UPDATE review_notification SET sent_at=CURRENT_TIMESTAMP WHERE review_id=?").bind(id).run();}
+  catch(error){console.error('Review notification failed',error?.message);}
+}
+export async function retryReviewNotifications(env,notify){
+  const db=env.INVENTORY_DB;if(!db)return;
+  await ensure(db);
+  const due=await db.prepare("SELECT n.review_id FROM review_notification n JOIN customer_review_meta m ON m.review_id=n.review_id JOIN business_reviews r ON r.id=n.review_id WHERE n.sent_at IS NULL AND n.attempts<5 AND n.next_attempt_at<=CURRENT_TIMESTAMP AND m.status='pending' AND r.published=0 ORDER BY n.next_attempt_at LIMIT 30").all();
+  for(const row of due.results||[])await sendPendingReviewNotification(db,row.review_id,notify);
 }
 export async function reviewRoute(request,env,h){
   const url=new URL(request.url),path=url.pathname.replace(/\/+$/,'');
@@ -74,8 +92,12 @@ export async function reviewRoute(request,env,h){
       const parts=crypto.getRandomValues(new Uint32Array(2));const id=parts[0]*1048576+(parts[1]&1048575);
       await db.batch([
         db.prepare("INSERT INTO business_reviews(id,author,quote_en,quote_fr,permission,published) VALUES(?,?,?,?,1,0)").bind(id,author,language==='en'?quote:'',language==='fr'?quote:''),
-        db.prepare("INSERT INTO customer_review_meta(review_id,rating,product_id,language,status,photo) VALUES(?,?,?,?,'pending',?)").bind(id,rating,product,language,d.photo||null)
+        db.prepare("INSERT INTO customer_review_meta(review_id,rating,product_id,language,status,photo) VALUES(?,?,?,?,'pending',?)").bind(id,rating,product,language,d.photo||null),
+        db.prepare("INSERT INTO review_notification(review_id) VALUES(?)").bind(id)
       ]);
+      // The review is already safely pending. Email failures never undo it.
+      const notification=sendPendingReviewNotification(db,id,h.notify).catch(error=>console.error('Review notification error',error?.message));
+      if(h.defer)h.defer(notification);else await notification;
       return h.json({ok:true},201);
     }
     if(path==='/api/business/customer-reviews'&&request.method==='GET'){

@@ -46,3 +46,34 @@ test('review moderation and private photo lifecycle',async()=>{
  assert.equal((await post('/api/reviews',{name:'Marie L.',review:'Un savon vraiment agréable!',rating:4,language:'fr',consent:true})).status,201);
  const french=(await (await route('/api/business/customer-reviews',{admin:true})).json()).reviews.find(r=>r.author==='Marie L.');assert.equal(french.quote_fr,'Un savon vraiment agréable!');assert.equal(french.quote_en,'');
 });
+
+test('notification is sent only for valid new submissions; failed delivery is retried without publishing',async()=>{
+ const {retryReviewNotifications}=await import('../worker/reviews.js');
+ const {reviewApprovalEmail}=await import('../worker/review-email.js');
+ const messages=[];
+ const submit=body=>reviewRoute(new Request('https://justbnatural.ca/api/reviews',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}),env,{...handlers,notify:async row=>{messages.push(reviewApprovalEmail(row,PRODUCT_NAMES));}});
+ const valid={name:'Email <test>',review:'Good soap & carefully packed!',rating:5,consent:true,productId:'gentle-glow-soap'};
+ assert.equal((await submit({...valid,website:'trap'})).status,201);
+ assert.equal((await submit({...valid,consent:false})).status,400);
+ assert.equal(messages.length,0);
+ assert.equal((await submit(valid)).status,201);
+ assert.equal(messages.length,1);
+ assert.equal(messages[0].to,'justbnaturalss@gmail.com');
+ assert.match(messages[0].subject,/approval required/i);
+ assert.match(messages[0].htmlContent,/inventory\.html#review-manager/);
+ assert.match(messages[0].htmlContent,/Email &lt;test&gt;/);
+ assert.doesNotMatch(messages[0].htmlContent,/Email <test>/);
+ assert.equal(sqlite.prepare('SELECT COUNT(*) n FROM review_notification WHERE sent_at IS NOT NULL').get().n,1);
+ assert(!(await (await route('/api/reviews')).json()).reviews.some(r=>r.author==='Email <test>'));
+ const failed=await reviewRoute(new Request('https://justbnatural.ca/api/reviews',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...valid,name:'Retry reviewer'})}),env,{...handlers,notify:async()=>{throw new Error('Simulated provider failure');}});
+ assert.equal(failed.status,201);
+ const row=sqlite.prepare("SELECT id FROM business_reviews WHERE author='Retry reviewer'").get();
+ assert.equal(sqlite.prepare('SELECT attempts FROM review_notification WHERE review_id=?').get(row.id).attempts,1);
+ sqlite.prepare("UPDATE review_notification SET next_attempt_at=datetime('now','-1 minute') WHERE review_id=?").run(row.id);
+ await retryReviewNotifications(env,async r=>messages.push(reviewApprovalEmail(r,PRODUCT_NAMES)));
+ assert(messages.some(m=>m.htmlContent.includes('Retry reviewer')));
+ assert(sqlite.prepare('SELECT sent_at FROM review_notification WHERE review_id=?').get(row.id).sent_at);
+ const before=messages.length;
+ await retryReviewNotifications(env,async r=>messages.push(reviewApprovalEmail(r,PRODUCT_NAMES)));
+ assert.equal(messages.length,before);
+});

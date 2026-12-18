@@ -35,8 +35,13 @@
     min-height: 0; min-width: 0; width: auto; padding: 0; gap: 0;
     justify-content: flex-start; align-items: stretch; flex-direction: column;
     border: 1px solid var(--line); border-radius: 9px; box-shadow: none;
-    background: var(--paper); text-align: left; opacity: 1; transform: none;
+    background: var(--category-color, var(--paper)); text-align: left; opacity: 1; transform: none;
   }
+  #home-category-carousel .category-bars { --category-color: #c99879; }
+  #home-category-carousel .category-rollers { --category-color: #b9cdbb; }
+  #home-category-carousel .category-scrubs { --category-color: #e2ad7a; }
+  #home-category-carousel .category-body { --category-color: #d8c09e; }
+  #home-category-carousel .category-home { --category-color: #b9c9b5; }
   body[data-page="home"] #home-category-carousel .category-visual,
   body[data-page="home"] #home-category-carousel .category-card:last-child .category-visual {
     position: relative; width: 100%; height: auto; aspect-ratio: 1 / .88;
@@ -48,7 +53,7 @@
   }
   body[data-page="home"] #home-category-carousel .category-copy {
     display: flex; align-items: center; margin: 0; transform: none; flex: 1;
-    padding: 11px 8px; border-top: 2px solid #d2c9b6;
+    padding: 11px 8px; border-top: 1px solid rgba(41,75,59,.16);
   }
   body[data-page="home"] #home-category-carousel .category-card h3 {
     font-size: clamp(16px, 4.4vw, 19px); line-height: 1.15; margin: 0;
@@ -96,7 +101,8 @@
   #home-featured-products .product-price { padding: 0; font-size: 12px; font-weight: 600; }
   #home-featured-products .stock-status { margin: 0 0 8px; font-size: 9px; line-height: 1.3; }
   #home-featured-products .product-order-options { gap: 0; margin-top: auto; }
-  #home-featured-products .product-order-options .button {
+  #home-featured-products .product-order-options .button,
+  #home-featured-products .product-order-options .notify-product-button {
     width: 100%; min-height: 44px; padding: 7px 5px; font-size: 9px; gap: 3px;
     white-space: normal; line-height: 1.2; text-align: center;
   }

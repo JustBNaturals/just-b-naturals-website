@@ -26,4 +26,5 @@ export async function openReviewAdmin({fetcher,catalog}){
     try{const res=await fetcher(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,id})});const payload=await res.json();if(!res.ok)throw Error(payload.error||'Could not update review.');loading=false;await refresh(action==='publish'?'Review published.':action==='reject'?'Review rejected and hidden.':'Review unpublished.');}catch(e){status.textContent=e.message;}finally{loading=false;row.querySelectorAll('button').forEach(b=>b.disabled=false);}
   });
   await refresh();
+  if(location.hash==='#review-manager')root.scrollIntoView({block:'start'});
 }

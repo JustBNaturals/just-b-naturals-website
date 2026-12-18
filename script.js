@@ -1,4 +1,5 @@
 import { initializeGrowth, scentFamilies } from "./growth.js?v=20261218-reviews";
+import { isNewArrival, isDiscoverable, prioritizeProducts, rankFeatured } from "./product-priority.js?v=20261218-priority";
 import { PRODUCTS } from "./product-data.js?v=20261218-soap-copy";
 import { LOCAL_DELIVERY_MAX_KM, LOCAL_DELIVERY_FEE_CENTS, FREE_DELIVERY_THRESHOLD_CENTS } from "./delivery.js";
 import "./fr.js?v=20261218-soaps";
@@ -109,7 +110,7 @@ function productAvailabilityMarkup(product) {
 }
 
 function availabilitySummary(products) {
-  const available = products.filter(product => product.featured && !isProductUnavailable(product) && product.availabilityStatus !== "preorder" && (!product.requiresPrice || Number.isFinite(product.price))).length;
+  const available = products.filter(product => !isProductUnavailable(product) && product.availabilityStatus !== "preorder" && (!product.requiresPrice || Number.isFinite(product.price))).length;
   const preorder = products.filter(product => product.active !== false && product.availabilityStatus === "preorder").length;
   const parts = [];
   if (available) parts.push(`${available} product${available === 1 ? "" : "s"} available`);
@@ -440,6 +441,7 @@ function artMarkup(product) {
 }
 
 function productCard(product) {
+  const unavailable = isProductUnavailable(product);
   const availabilityText = productAvailabilityText(product);
   const availability = availabilityText ? `<p class="stock-status${product.availabilityStatus === "preorder" ? " is-preorder" : ""}" data-stock-product="${product.id}">${productAvailabilityMarkup(product)}</p>` : `<p class="stock-status" data-stock-product="${product.id}" hidden></p>`;
   return `<article class="product-card" data-product-id="${product.id}" style="--tone:${product.tone};--accent:${product.accent}">
@@ -449,7 +451,7 @@ function productCard(product) {
       <div class="product-title-row"><h2><a href="${productPageUrl(product)}">${product.name}</a></h2>${Number.isFinite(product.price) ? `<span class="product-price">${formatPrice(product.price)}</span>` : ""}</div>
       <p class="product-description">${product.cardDescription || product.description}</p>
       ${availability}
-      <div class="product-order-options"><button class="button button-dark add-order-button" type="button" data-add-order="${product.id}">${product.availabilityStatus === "preorder" ? t("Order from next batch","Commander du prochain lot") : t("Add to cart")} <span>＋</span></button><button class="notify-product-button" type="button" data-notify-product="${product.id}" hidden>Notify me when available</button><a class="product-detail-link" href="${productPageUrl(product)}">${t("View full details")}</a></div>
+      <div class="product-order-options"><button class="button button-dark add-order-button" type="button" data-add-order="${product.id}">${product.availabilityStatus === "preorder" ? t("Order from next batch","Commander du prochain lot") : t("Add to cart")} <span>＋</span></button><button class="notify-product-button${unavailable ? " notify-product-button--primary" : ""}" type="button" data-notify-product="${product.id}" ${unavailable ? "" : "hidden"}>${t("Notify me when available","M’avertir lorsque disponible")}</button><a class="product-detail-link" href="${productPageUrl(product)}">${t("View full details")}</a></div>
     </div>
   </article>`;
 }
@@ -466,7 +468,7 @@ function activateImageFallbacks(scope = document) {
 
 function renderProductGrid(grid, products) {
   if (inventoryPending) return;
-  const matches = products.filter(product => !product.unlisted && (!isProductUnavailable(product) || (product.newRelease && grid.matches('[data-category],[data-catalog="all"]'))));
+  const matches = products.filter(product => isDiscoverable(product) && (!isProductUnavailable(product) || ((isNewArrival(product) || product.newRelease) && grid.matches('[data-category],[data-catalog="all"],[data-catalog="featured"],[data-related-products]'))));
   grid.innerHTML = matches.map(productCard).join("");
   grid.dataset.productIds = matches.map(product => product.id).join(",");
   const count = grid.closest("section")?.querySelector("[data-product-count]");
@@ -484,10 +486,7 @@ function renderProductGrid(grid, products) {
 }
 
 function featuredProducts() {
-  return visibleProducts
-    .filter(product => product.featured && !isProductUnavailable(product) && product.availabilityStatus !== "preorder" && (!product.requiresPrice || Number.isFinite(product.price)))
-    .sort(() => Math.random() - .5)
-    .sort((a, b) => Number(b.id === "menthol-shower-steamer") - Number(a.id === "menthol-shower-steamer"));
+  return rankFeatured(visibleProducts);
 }
 
 export function initializeFeaturedCarousel(grid) {
@@ -573,10 +572,17 @@ function initializeHomeCarousel(grid, featured = false) {
   const next = nav.querySelector("[data-featured-next]");
   prev.setAttribute("aria-label", featured ? t("Previous products", "Produits précédents") : t("Previous categories", "Catégories précédentes"));
   next.setAttribute("aria-label", featured ? t("Next products", "Produits suivants") : t("Next categories", "Catégories suivantes"));
-  let timer = 0, pauseUntil = 0, pointerHeld = false, isVisible = false;
-  const pause = () => { pauseUntil = performance.now() + 8000; };
-  const pointerDown = () => { pointerHeld = true; pause(); };
-  const pointerUp = () => { pointerHeld = false; pause(); };
+  let timer = 0, pauseUntil = 0, pointerHeld = false, pointerStart = null;
+  const pause = () => { pauseUntil = performance.now() + 4500; };
+  const pointerDown = event => { pointerHeld = true; pointerStart = {x:event.clientX,y:event.clientY}; };
+  const pointerUp = event => {
+    // Ignore taps/swipes elsewhere on the page. In particular, vertical scrolling
+    // past the carousel must not keep resetting its automatic advance timer.
+    if(!pointerHeld)return;
+    const horizontal=pointerStart&&Math.abs(event.clientX-pointerStart.x)>Math.abs(event.clientY-pointerStart.y);
+    pointerHeld=false;pointerStart=null;
+    if(horizontal||event.type==='pointerup')pause();
+  };
   function update() {
     if (!mobile.matches) { nav.hidden = true; return; }
     const end = Math.max(0, grid.scrollWidth - grid.clientWidth);
@@ -585,32 +591,29 @@ function initializeHomeCarousel(grid, featured = false) {
     next.disabled = grid.scrollLeft >= end - 2;
   }
   function move(direction) {
-    const first = grid.querySelector(featured ? ".product-card" : ".category-card");
-    if (!first) return;
-    const gap = parseFloat(getComputedStyle(grid).columnGap) || 0;
-    grid.scrollBy({
-      left: direction * (first.getBoundingClientRect().width + gap),
-      behavior: reduced.matches ? "instant" : "smooth"
-    });
+    const cards=[...grid.querySelectorAll(featured ? ":scope > .product-card" : ":scope > .category-card")];
+    if(!cards.length)return;
+    const end=Math.max(0,grid.scrollWidth-grid.clientWidth);
+    const gridLeft=grid.getBoundingClientRect().left;
+    const padding=parseFloat(getComputedStyle(grid).scrollPaddingLeft)||0;
+    const points=[...new Set([0,...cards.map(card=>Math.max(0,Math.min(end,Math.round(card.getBoundingClientRect().left-gridLeft+grid.scrollLeft-grid.clientLeft-padding)))),end])].sort((a,b)=>a-b);
+    const position=grid.scrollLeft;
+    const target=direction>0 ? points.find(point=>point>position+3)??end : [...points].reverse().find(point=>point<position-3)??0;
+    // Target an actual snap point rather than relying on scrollBy: mobile
+    // Safari can snap the relative smooth scroll back to the current card.
+    grid.scrollTo({left:target,behavior:reduced.matches?"auto":"smooth"});
   }
   function autoAdvance() {
-    if (!featured || !mobile.matches || reduced.matches || document.hidden || !isVisible ||
-        pointerHeld || performance.now() < pauseUntil || grid.querySelector(":focus-visible") ||
-        nav.querySelector(":focus-visible")) return;
-    const end = grid.scrollWidth - grid.clientWidth;
-    if (end <= 2) return;
-    if (grid.scrollLeft >= end - 2) grid.scrollTo({left: 0, behavior: "instant"});
+    if(!featured||!mobile.matches||reduced.matches||document.hidden||pointerHeld||
+       performance.now()<pauseUntil||grid.querySelector(":focus-visible")||nav.querySelector(":focus-visible"))return;
+    const box=grid.getBoundingClientRect();
+    const visible=Math.min(box.bottom,innerHeight)-Math.max(box.top,0);
+    if(visible<Math.min(box.height*.2,80))return;
+    const end=grid.scrollWidth-grid.clientWidth;
+    if(end<=2)return;
+    if(grid.scrollLeft>=end-3)grid.scrollTo({left:0,behavior:"auto"});
     else move(1);
   }
-  const observer = "IntersectionObserver" in window ? new IntersectionObserver(([entry]) => {
-    isVisible = entry.isIntersecting && entry.intersectionRatio >= .25;
-  }, {threshold: [.25]}) : null;
-  function checkVisibility() {
-    if (observer) return;
-    const box = grid.getBoundingClientRect();
-    isVisible = box.top < innerHeight && box.bottom > 0;
-  }
-  observer?.observe(grid);
   const previous = () => { pause(); move(-1); };
   const following = () => { pause(); move(1); };
   const keydown = event => {
@@ -628,8 +631,7 @@ function initializeHomeCarousel(grid, featured = false) {
       grid.setAttribute("tabindex", "0");
       grid.setAttribute("role", "region");
       grid.setAttribute("aria-label", featured ? t("Featured products carousel", "Carrousel des produits vedettes") : t("Shop by category carousel", "Carrousel des catégories"));
-      checkVisibility();
-      if (featured) timer = setInterval(autoAdvance, 3200);
+      if (featured) timer = setInterval(autoAdvance, 2700);
     } else {
       grid.removeAttribute("tabindex");
       grid.removeAttribute("role");
@@ -643,12 +645,9 @@ function initializeHomeCarousel(grid, featured = false) {
   grid.addEventListener("scroll", update, { passive: true });
   grid.addEventListener("keydown", keydown);
   grid.addEventListener("pointerdown", pointerDown, {passive: true});
-  grid.addEventListener("touchstart", pause, {passive: true});
-  grid.addEventListener("touchend", pointerUp, {passive: true});
   grid.addEventListener("wheel", pause, {passive: true});
   window.addEventListener("pointerup", pointerUp, {passive: true});
   window.addEventListener("pointercancel", pointerUp, {passive: true});
-  window.addEventListener("scroll", checkVisibility, {passive: true});
   mobile.addEventListener("change", setMode);
   const resize = "ResizeObserver" in window ? new ResizeObserver(update) : null;
   resize?.observe(grid);
@@ -656,18 +655,14 @@ function initializeHomeCarousel(grid, featured = false) {
   grid._homeFeaturedCleanup = () => {
     grid._featuredCarouselCleanup?.();
     clearInterval(timer);
-    observer?.disconnect();
     prev.removeEventListener("click", previous);
     next.removeEventListener("click", following);
     grid.removeEventListener("scroll", update);
     grid.removeEventListener("keydown", keydown);
     grid.removeEventListener("pointerdown", pointerDown);
-    grid.removeEventListener("touchstart", pause);
-    grid.removeEventListener("touchend", pointerUp);
     grid.removeEventListener("wheel", pause);
     window.removeEventListener("pointerup", pointerUp);
     window.removeEventListener("pointercancel", pointerUp);
-    window.removeEventListener("scroll", checkVisibility);
     mobile.removeEventListener("change", setMode);
     resize?.disconnect();
     delete grid._homeFeaturedCleanup;
@@ -928,11 +923,7 @@ function initializeCatalogueFeatures() {
       return searchable.includes(query) && (!document.body.dataset.scent || document.body.dataset.scent === "all" || scentFamilies(product).includes(document.body.dataset.scent));
     });
     if (sort?.value === "name") matches.sort((a, b) => a.name.localeCompare(b.name));
-    if (sort?.value === "featured" && categoryContext === "artisan-soap") {
-      matches.sort((a, b) => ARTISAN_DISPLAY_ORDER.indexOf(a.id) - ARTISAN_DISPLAY_ORDER.indexOf(b.id));
-    } else if (sort?.value === "featured") {
-      matches.sort((a, b) => Number(b.featured) - Number(a.featured));
-    }
+    if (!sort?.value || sort.value === "featured") return prioritizeProducts(matches,{legacyOrder:categoryContext === "artisan-soap" ? ARTISAN_DISPLAY_ORDER : []});
     if (sort?.value === "price-low") matches.sort((a, b) => (Number.isFinite(a.price) ? a.price : Infinity) - (Number.isFinite(b.price) ? b.price : Infinity) || a.name.localeCompare(b.name));
     if (sort?.value === "price-high") matches.sort((a, b) => (Number.isFinite(b.price) ? b.price : -Infinity) - (Number.isFinite(a.price) ? a.price : -Infinity) || a.name.localeCompare(b.name));
     return sort?.value === "preorder"
@@ -1134,11 +1125,9 @@ function productTags(product) {
 }
 
 function relatedProducts(product) {
-  const matches = visibleProducts.filter(item => item.category === product.category &&
-    item.id !== product.id && !isProductUnavailable(item));
-  return product.category === "artisan-soap"
-    ? matches.filter(item => item.availabilityStatus !== "preorder")
-    : matches.slice(0, 3);
+  const matches = prioritizeProducts(visibleProducts.filter(item => item.category === product.category &&
+    item.id !== product.id && isDiscoverable(item) && ((!isProductUnavailable(item) && (product.category !== "artisan-soap" || item.availabilityStatus !== "preorder")) || isNewArrival(item))),{legacyOrder:product.category === "artisan-soap" ? ARTISAN_DISPLAY_ORDER : []});
+  return product.category === "artisan-soap" ? matches : matches.slice(0, 3);
 }
 
 function refreshRelatedProducts() {
@@ -1601,7 +1590,7 @@ loadInventory();
 function renderCampaignProducts(){
   const grid=document.querySelector('[data-campaign-products]');
   if(!grid)return;
-  const products=visibleProducts.filter(p=>p.category==='artisan-soap'&&!isProductUnavailable(p)&&p.availabilityStatus!=='preorder');
+  const products=prioritizeProducts(visibleProducts.filter(p=>p.category==='artisan-soap'&&!isProductUnavailable(p)&&p.availabilityStatus!=='preorder'),{legacyOrder:ARTISAN_DISPLAY_ORDER});
   renderProductGrid(grid,products);
   const stock=document.querySelector('[data-campaign-stock-note]');
   if(stock){stock.hidden=products.length>0;stock.textContent=products.length?'':t('No soaps are available right now. Please check back soon.','Aucun savon disponible en ce moment. Revenez bientôt.');}
