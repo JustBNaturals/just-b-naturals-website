@@ -572,47 +572,74 @@ function initializeHomeCarousel(grid, featured = false) {
   const next = nav.querySelector("[data-featured-next]");
   prev.setAttribute("aria-label", featured ? t("Previous products", "Produits précédents") : t("Previous categories", "Catégories précédentes"));
   next.setAttribute("aria-label", featured ? t("Next products", "Produits suivants") : t("Next categories", "Catégories suivantes"));
-  let timer = 0, pauseUntil = 0, pointerHeld = false, pointerStart = null;
-  const pause = () => { pauseUntil = performance.now() + 4500; };
-  const pointerDown = event => { pointerHeld = true; pointerStart = {x:event.clientX,y:event.clientY}; };
-  const pointerUp = event => {
-    // Ignore taps/swipes elsewhere on the page. In particular, vertical scrolling
-    // past the carousel must not keep resetting its automatic advance timer.
-    if(!pointerHeld)return;
-    const horizontal=pointerStart&&Math.abs(event.clientX-pointerStart.x)>Math.abs(event.clientY-pointerStart.y);
-    pointerHeld=false;pointerStart=null;
-    if(horizontal||event.type==='pointerup')pause();
-  };
-  function update() {
-    if (!mobile.matches) { nav.hidden = true; return; }
-    const end = Math.max(0, grid.scrollWidth - grid.clientWidth);
-    nav.hidden = end <= 2;
-    prev.disabled = grid.scrollLeft <= 2;
-    next.disabled = grid.scrollLeft >= end - 2;
+  let pauseUntil=0,pointerHeld=false,touchHeld=false,frame=0,clones=[],originals=[],looping=false;
+  let position=0,previousTime=0;
+  const pause=()=>{pauseUntil=performance.now()+3200;};
+  const pointerDown=()=>{pointerHeld=true;pause();};
+  const pointerUp=()=>{if(pointerHeld){pointerHeld=false;pause();}};
+  const touchStart=()=>{touchHeld=true;pause();};
+  const touchEnd=()=>{if(touchHeld){touchHeld=false;pause();}};
+  function loopWidth(){
+    if(!clones.length||!originals.length)return 0;
+    return clones[0].getBoundingClientRect().left-originals[0].getBoundingClientRect().left;
   }
-  function move(direction) {
-    const cards=[...grid.querySelectorAll(featured ? ":scope > .product-card" : ":scope > .category-card")];
-    if(!cards.length)return;
+  function update(){
+    if(!mobile.matches){nav.hidden=true;return;}
     const end=Math.max(0,grid.scrollWidth-grid.clientWidth);
+    nav.hidden=end<=2;
+    prev.disabled=!looping&&grid.scrollLeft<=2;
+    next.disabled=!looping&&grid.scrollLeft>=end-2;
+    // Let the native touch momentum finish before movement resumes.
+    if(looping&&(pointerHeld||touchHeld||performance.now()<pauseUntil))pauseUntil=Math.max(pauseUntil,performance.now()+850);
+  }
+  function move(direction){
+    const cards=[...grid.querySelectorAll(featured?":scope > .product-card":":scope > .category-card")];
+    if(!cards.length)return;
+    const end=Math.max(0,grid.scrollWidth-grid.clientWidth),width=loopWidth();
+    let offset=grid.scrollLeft;
+    if(looping&&width>0){
+      // The first/last cards in the second copy are visually identical. Jump
+      // between copies before moving so the arrows also loop without a blank.
+      if(direction<0&&offset<3){grid.scrollLeft=width;offset=grid.scrollLeft;}
+      else if(direction>0&&offset>=width){grid.scrollLeft=offset%width;offset=grid.scrollLeft;}
+    }
     const gridLeft=grid.getBoundingClientRect().left;
     const padding=parseFloat(getComputedStyle(grid).scrollPaddingLeft)||0;
     const points=[...new Set([0,...cards.map(card=>Math.max(0,Math.min(end,Math.round(card.getBoundingClientRect().left-gridLeft+grid.scrollLeft-grid.clientLeft-padding)))),end])].sort((a,b)=>a-b);
-    const position=grid.scrollLeft;
-    const target=direction>0 ? points.find(point=>point>position+3)??end : [...points].reverse().find(point=>point<position-3)??0;
-    // Target an actual snap point rather than relying on scrollBy: mobile
-    // Safari can snap the relative smooth scroll back to the current card.
+    const target=direction>0?points.find(point=>point>offset+3)??end:[...points].reverse().find(point=>point<offset-3)??0;
     grid.scrollTo({left:target,behavior:reduced.matches?"auto":"smooth"});
   }
-  function autoAdvance() {
-    if(!featured||!mobile.matches||reduced.matches||document.hidden||pointerHeld||
-       performance.now()<pauseUntil||grid.querySelector(":focus-visible")||nav.querySelector(":focus-visible"))return;
-    const box=grid.getBoundingClientRect();
-    const visible=Math.min(box.bottom,innerHeight)-Math.max(box.top,0);
-    if(visible<Math.min(box.height*.2,80))return;
-    const end=grid.scrollWidth-grid.clientWidth;
-    if(end<=2)return;
-    if(grid.scrollLeft>=end-3)grid.scrollTo({left:0,behavior:"auto"});
-    else move(1);
+  function tick(time){
+    const elapsed=previousTime?Math.min(50,time-previousTime):0;previousTime=time;
+    const box=grid.getBoundingClientRect(),visible=Math.min(box.bottom,innerHeight)-Math.max(box.top,0);
+    const width=loopWidth();
+    const moving=looping&&width>0&&visible>=Math.min(box.height*.2,80)&&!document.hidden&&!reduced.matches&&!pointerHeld&&!touchHeld&&time>=pauseUntil&&!grid.matches(":focus-visible")&&!grid.querySelector(":focus-visible")&&!nav.querySelector(":focus-visible");
+    if(moving){
+      // Accumulate subpixel motion rather than rounding away each animation
+      // frame. Keep native scrolling off snap points and wrap the duplicate row.
+      if(Math.abs(grid.scrollLeft-position)>2)position=grid.scrollLeft;
+      position=Math.max(0,position)+elapsed*.034;
+      if(position>=width)position%=width;
+      grid.scrollLeft=position;
+    }else position=grid.scrollLeft;
+    frame=requestAnimationFrame(tick);
+  }
+  function stopLoop(){
+    cancelAnimationFrame(frame);frame=0;looping=false;previousTime=0;
+    grid.classList.remove("is-continuous-carousel");
+    clones.forEach(card=>card.remove());clones=[];originals=[];
+  }
+  function startLoop(){
+    originals=[...grid.querySelectorAll(":scope > .product-card:not([hidden])")];
+    if(reduced.matches||originals.length<2||grid.scrollWidth<=grid.clientWidth+2)return;
+    grid.classList.add("is-continuous-carousel");
+    clones=originals.map(card=>{
+      const clone=card.cloneNode(true);clone.setAttribute("aria-hidden","true");
+      clone.querySelectorAll("a,button,input,select,textarea").forEach(el=>el.setAttribute("tabindex","-1"));
+      grid.append(clone);return clone;
+    });
+    looping=true;position=grid.scrollLeft;frame=requestAnimationFrame(tick);
+    activateImageFallbacks(grid);
   }
   const previous = () => { pause(); move(-1); };
   const following = () => { pause(); move(1); };
@@ -624,14 +651,14 @@ function initializeHomeCarousel(grid, featured = false) {
   };
   function setMode() {
     grid._featuredCarouselCleanup?.();
-    clearInterval(timer);
+    stopLoop();
     grid.scrollLeft = 0;
     if (featured) grid.classList.add("featured-carousel");
     if (mobile.matches) {
       grid.setAttribute("tabindex", "0");
       grid.setAttribute("role", "region");
       grid.setAttribute("aria-label", featured ? t("Featured products carousel", "Carrousel des produits vedettes") : t("Shop by category carousel", "Carrousel des catégories"));
-      if (featured) timer = setInterval(autoAdvance, 2700);
+      if (featured) startLoop();
     } else {
       grid.removeAttribute("tabindex");
       grid.removeAttribute("role");
@@ -645,25 +672,33 @@ function initializeHomeCarousel(grid, featured = false) {
   grid.addEventListener("scroll", update, { passive: true });
   grid.addEventListener("keydown", keydown);
   grid.addEventListener("pointerdown", pointerDown, {passive: true});
+  grid.addEventListener("touchstart", touchStart, {passive: true});
+  grid.addEventListener("touchend", touchEnd, {passive: true});
+  grid.addEventListener("touchcancel", touchEnd, {passive: true});
   grid.addEventListener("wheel", pause, {passive: true});
   window.addEventListener("pointerup", pointerUp, {passive: true});
   window.addEventListener("pointercancel", pointerUp, {passive: true});
   mobile.addEventListener("change", setMode);
+  reduced.addEventListener("change", setMode);
   const resize = "ResizeObserver" in window ? new ResizeObserver(update) : null;
   resize?.observe(grid);
   setMode();
   grid._homeFeaturedCleanup = () => {
     grid._featuredCarouselCleanup?.();
-    clearInterval(timer);
+    stopLoop();
     prev.removeEventListener("click", previous);
     next.removeEventListener("click", following);
     grid.removeEventListener("scroll", update);
     grid.removeEventListener("keydown", keydown);
     grid.removeEventListener("pointerdown", pointerDown);
+    grid.removeEventListener("touchstart", touchStart);
+    grid.removeEventListener("touchend", touchEnd);
+    grid.removeEventListener("touchcancel", touchEnd);
     grid.removeEventListener("wheel", pause);
     window.removeEventListener("pointerup", pointerUp);
     window.removeEventListener("pointercancel", pointerUp);
     mobile.removeEventListener("change", setMode);
+    reduced.removeEventListener("change", setMode);
     resize?.disconnect();
     delete grid._homeFeaturedCleanup;
   };
