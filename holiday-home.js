@@ -1,4 +1,5 @@
-import { holidayGifts, initializeFeaturedCarousel } from "./script.js?v=20261220-unified";
+import { productTitleMarkup } from "./product-title.js?v=20261220-soap-scents";
+import { holidayGifts, initializeFeaturedCarousel } from "./script.js?v=20261220-soap-scents";
 import { startSnow } from "./gift-snow.js?v=20261112-wide";
 import { christmasLights } from "./christmas-lights.js?v=20261112-wide";
 import { t, campaignLanguage } from "./campaign-ui.js?v=20261016-natural-fade";
@@ -146,6 +147,7 @@ if (announcement && torontoToday >= "2026-11-12" && torontoToday <= "2026-12-31"
         title.textContent = product.id === "gift-little-thank-you"
           ? t("A Little Thank You gift set","Coffret Un petit merci")
           : product.name;
+        if (product.nameFr) title.innerHTML = productTitleMarkup(product.name, true);
         const price = document.createElement("b");
         price.textContent = money(product.price);
         link.append(image,title,price);

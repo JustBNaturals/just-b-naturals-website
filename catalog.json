@@ -2,7 +2,7 @@
   {
     "id": "matcha-lavender-soap",
     "category": "artisan-soap",
-    "name": "Matcha & Lavender",
+    "name": "Matcha & Lavender (Lavender, Bergamot, Patchouli & Cedarwood)",
     "kicker": "Just B Clean",
     "description": "This soothing, mineral-rich bar is crafted with organic olive oil, organic coconut oil, raw unrefined shea butter, and castor oil, creating a creamy, conditioning lather that nourishes the skin. Kaolin clay, matcha powder, and French green clay lend a soft, earthy color and a gentle detoxifying touch.",
     "cardDescription": "This soothing, mineral-rich bar is crafted with organic olive oil, organic coconut oil, raw unrefined shea butter, and castor oil, creating a creamy, conditioning lather…",
@@ -37,7 +37,7 @@
   {
     "id": "rosemary-sage-soap",
     "category": "artisan-soap",
-    "name": "Rosemary & Sage",
+    "name": "Rosemary & Sage (Rosemary, Clary Sage & Cedarwood)",
     "kicker": "Just B Clean",
     "description": "A refreshing, herbaceous bar crafted with saponified organic olive oil, organic coconut oil, raw unrefined shea butter, and castor oil to create a creamy, nourishing lather. French green clay offers a gentle detoxifying cleanse, while activated charcoal adds a deeper purifying touch and a striking natural contrast in the swirl.",
     "cardDescription": "A refreshing, herbaceous bar crafted with saponified organic olive oil, organic coconut oil, raw unrefined shea butter, and castor oil to create a creamy, nourishing…",
@@ -72,7 +72,7 @@
   {
     "id": "lemon-rosemary-soap",
     "category": "artisan-soap",
-    "name": "Lemon & Rosemary",
+    "name": "Lemon & Rosemary (Lemongrass, Rosemary & Clary Sage)",
     "kicker": "Just B Clean",
     "description": "This refreshing, nature-inspired bar is crafted with saponified organic olive oil, organic coconut oil, raw unrefined shea butter, and all-natural castor oil, creating a creamy, conditioning lather that leaves skin soft and nourished. Kaolin clay, French green clay, and matcha powder give the soap its beautiful light green swirls, adding gentle detoxifying and soothing properties.",
     "cardDescription": "This refreshing, nature-inspired bar is crafted with saponified organic olive oil, organic coconut oil, raw unrefined shea butter, and all-natural castor oil, creating a…",
@@ -109,7 +109,7 @@
   {
     "id": "ember-ash-soap",
     "category": "artisan-soap",
-    "name": "Ember & Ash",
+    "name": "Ember & Ash (Patchouli, Frankincense & Sweet Orange)",
     "kicker": "Just B Clean",
     "description": "This bold, minimalist bar is crafted with saponified organic olive oil, organic coconut oil, raw unrefined shea butter, and sweet almond oil, creating a creamy, conditioning lather that feels gentle and nourishing on the skin. Activated charcoal gives the soap its dramatic, deep black color, clean, modern, and visually striking.",
     "cardDescription": "This bold, minimalist bar is crafted with saponified organic olive oil, organic coconut oil, raw unrefined shea butter, and sweet almond oil, creating a creamy…",
@@ -144,7 +144,7 @@
   {
     "id": "sweater-weather-soap",
     "category": "artisan-soap",
-    "name": "Sweater Weather",
+    "name": "Sweater Weather (Cedarwood, Fir, Clary Sage & Peppermint)",
     "kicker": "Just B Clean",
     "description": "Handcrafted in small batches, this nourishing soap is made with saponified organic olive oil, grass-fed tallow, organic coconut oil, and organic castor oil for a rich, creamy lather that deeply comforts the skin. Organic coconut milk, raw honey, and colloidal oats add soothing moisture, creating a gentle bar ideal for daily use.",
     "cardDescription": "Handcrafted in small batches, this nourishing soap is made with saponified organic olive oil, grass-fed tallow, organic coconut oil, and organic castor oil for a rich…",
@@ -179,7 +179,7 @@
   {
     "id": "coconut-lavender-soap",
     "category": "artisan-soap",
-    "name": "Coconut Lavender",
+    "name": "Coconut Lavender (Lavender & Coconut Milk)",
     "kicker": "Just B Clean",
     "description": "A gentle, creamy bar crafted with saponified organic olive oil, unrefined shea butter, organic coconut oil, and organic castor oil to deliver a rich, nourishing lather. Organic coconut milk adds silky moisture, creating a soothing cleanse that feels soft and comforting on the skin.",
     "cardDescription": "A gentle, creamy bar crafted with saponified organic olive oil, unrefined shea butter, organic coconut oil, and organic castor oil to deliver a rich, nourishing lather.",
@@ -214,7 +214,7 @@
   {
     "id": "whisper-citrus-soap",
     "category": "artisan-soap",
-    "name": "Whisper of Citrus",
+    "name": "Whisper of Citrus (Grapefruit & Cedarwood)",
     "kicker": "Just B Clean",
     "description": "A soft, minimalist bar crafted with saponified organic olive oil, organic coconut oil, raw unrefined shea butter, and all-natural sweet almond oil to create a creamy, nourishing lather that feels delicate on the skin. The formula is intentionally simple and soothing, perfect for those who prefer an understated, fragrance-light cleanse.",
     "cardDescription": "A soft, minimalist bar crafted with saponified organic olive oil, organic coconut oil, raw unrefined shea butter, and all-natural sweet almond oil to create a creamy…",
@@ -251,7 +251,7 @@
   {
     "id": "charcoal-blush-soap",
     "category": "artisan-soap",
-    "name": "Charcoal & Blush",
+    "name": "Charcoal & Blush (Patchouli, Frankincense & Sweet Orange)",
     "kicker": "Just B Clean",
     "description": "A gentle activated charcoal bar with a very light, natural aroma. Soft earthy notes of patchouli and frankincense are balanced by a delicate hint of sweet orange, creating a clean, understated scent that stays close to the soap rather than lingering heavily.",
     "cardDescription": "A gentle activated charcoal bar with a very light, natural aroma.",
@@ -283,7 +283,7 @@
   {
     "id": "cedar-eucalyptus-loofah-soap",
     "category": "artisan-soap",
-    "name": "Cedarwood & Eucalyptus Loofah",
+    "name": "Cedarwood & Eucalyptus Loofah (Cedarwood, Eucalyptus & Peppermint)",
     "kicker": "Just B Clean",
     "description": "A refreshing exfoliating bar with natural loofah for a satisfying scrub. Crisp eucalyptus and cooling peppermint create a clean, invigorating aroma, while cedarwood adds a warm, earthy base. Mango and shea butters give the bar a rich, creamy feel that balances the exfoliation.",
     "cardDescription": "A refreshing exfoliating bar with natural loofah for a satisfying scrub.",
@@ -315,7 +315,7 @@
   {
     "id": "lemongrass-lavender-soap",
     "category": "artisan-soap",
-    "name": "Lemongrass & Lavender",
+    "name": "Lemongrass & Lavender (Lemongrass & Lavender)",
     "kicker": "Just B Clean",
     "description": "A gentle, earthy bar crafted with nourishing organic oils, turmeric, and natural Brazilian purple and kaolin clays. Fresh lemongrass and soft lavender create a clean, calming botanical scent, while the clays give the bar its naturally rich character.",
     "cardDescription": "A gentle, earthy bar crafted with nourishing organic oils, turmeric, and natural Brazilian purple and kaolin clays.",
@@ -347,7 +347,7 @@
   {
     "id": "ylang-ylang-soap",
     "category": "artisan-soap",
-    "name": "Ylang Ylang",
+    "name": "Ylang Ylang (Ylang-Ylang, Sweet Orange & Cedarwood)",
     "kicker": "Just B Clean",
     "description": "A soft, creamy bar made with nourishing organic oils, unrefined shea butter, and coconut milk. French pink clay adds a gentle, silky touch, while ylang-ylang, sweet orange, and cedarwood create a warm, lightly floral scent with soft citrus and woody notes.",
     "cardDescription": "A soft, creamy bar made with nourishing organic oils, unrefined shea butter, and coconut milk.",
@@ -379,7 +379,7 @@
   {
     "id": "honey-oat-comfort-soap",
     "category": "artisan-soap",
-    "name": "Oat Tallow",
+    "name": "Oat Tallow (Unscented · Calendula & Oatmeal)",
     "kicker": "Just B Clean",
     "description": "A gentle, unscented bar crafted especially for dry, delicate and sensitive-feeling skin. Grass-fed tallow creates a rich, creamy lather while providing skin-conditioning fatty acids that help leave skin feeling soft and nourished. Calendula-infused olive oil, traditionally valued for its soothing properties, pairs beautifully with colloidal oatmeal to comfort and condition the skin. Organic coconut milk adds extra creaminess for a mild, luxurious everyday cleanse.",
     "cardDescription": "A gentle, unscented bar crafted especially for dry, delicate and sensitive-feeling skin.",
@@ -412,7 +412,7 @@
   {
     "id": "chocolate-pumpkin-pie-soap",
     "category": "artisan-soap",
-    "name": "Pumpkin & Cream",
+    "name": "Pumpkin & Cream (Sweet Orange, Lavender & Clove)",
     "kicker": "Just B Clean",
     "description": "This cozy, skin-nourishing bar is crafted with saponified organic olive oil, shea butter, coconut oil, and castor oil for a rich, creamy lather. Real pumpkin purée and 10% cream give the soap its velvety texture and naturally moisturizing feel. Turmeric adds a warm golden hue, while steam-distilled sweet orange, lavender, and clove essential oils create a soft, comforting aroma.",
     "cardDescription": "A cozy, creamy seasonal bar made with real pumpkin purée, 10% cream, turmeric, and pure essential oils.",
@@ -448,7 +448,7 @@
   {
     "id": "chocolate-pumpkin-soap",
     "category": "artisan-soap",
-    "name": "Chocolate Pumpkin",
+    "name": "Chocolate Pumpkin (Sweet Orange, Cedarwood, Clove & Cinnamon)",
     "kicker": "Just B Clean",
     "description": "A cozy, comforting autumn treat for your skin. Handcrafted with real pumpkin puree, cacao powder, and French clay, this bar creates a creamy, deeply nourishing lather powered by rich shea butter and olive oil. Scented naturally with a warm fall blend of sweet orange, cedarwood, clove, and a sprinkle of cinnamon. Perfect for bringing a touch of warm seasonal luxury to your daily routine.",
     "cardDescription": "A creamy autumn soap with real pumpkin puree, cocoa powder, French clay, and warm notes of sweet orange, cedarwood, clove, and cinnamon.",
@@ -482,7 +482,7 @@
   {
     "id": "almond-milk-mocha-soap",
     "category": "artisan-soap",
-    "name": "Mocha Latté",
+    "name": "Mocha Latté (Espresso, Cocoa & Almond Milk)",
     "kicker": "Just B Clean",
     "description": "This indulgent bar blends creamy nourishment with the warm comfort of coffee. Made with saponified organic olive oil, shea butter, coconut oil, and castor oil, organic almond milk adds a soft, creamy feel while brewed espresso, coffee grounds, and cocoa powder give the bar its rich mocha character.",
     "cardDescription": "A creamy mocha-inspired bar made with organic almond milk, brewed espresso, coffee grounds, and cocoa powder.",
@@ -515,7 +515,7 @@
   {
     "id": "unscented-loofah-soap",
     "category": "artisan-soap",
-    "name": "Unscented Loofah",
+    "name": "Unscented Loofah (No Added Fragrance · Coconut Milk)",
     "kicker": "Just B Clean",
     "description": "A creamy, naturally exfoliating bar made with nourishing organic oils, unrefined shea butter, and coconut milk. Sugar and natural loofah provide a gentle scrub, leaving skin feeling smooth, refreshed, and clean.",
     "cardDescription": "A creamy, naturally exfoliating bar made with nourishing organic oils, unrefined shea butter, and coconut milk.",
@@ -547,7 +547,7 @@
   {
     "id": "mint-eucalyptus-spa-soap",
     "category": "artisan-soap",
-    "name": "Mint & Eucalyptus Spa Bar",
+    "name": "Mint & Eucalyptus Spa Bar (Peppermint & Eucalyptus)",
     "kicker": "Just B Clean",
     "description": "A fresh, invigorating bar crafted with nourishing organic oils and rich unrefined shea butter. Cooling peppermint and crisp eucalyptus create a refreshing, clean aroma that awakens the senses and leaves you feeling fresh and revitalized.",
     "cardDescription": "A fresh, invigorating bar crafted with nourishing organic oils and rich unrefined shea butter.",
@@ -579,7 +579,7 @@
   {
     "id": "spiced-banana-soap",
     "category": "artisan-soap",
-    "name": "Spiced Banana",
+    "name": "Spiced Banana (Banana, Honey & Cinnamon)",
     "kicker": "Just B Clean",
     "description": "A warm, creamy bar made with real banana, organic coconut milk, raw honey, and nourishing oils and butters. A touch of ground cinnamon adds a cozy, comforting aroma, while decorative oats give each bar a naturally rustic finish.",
     "cardDescription": "A warm, creamy bar made with real banana, organic coconut milk, raw honey, and nourishing oils and butters.",
@@ -611,7 +611,7 @@
   {
     "id": "cedar-lemon-soap",
     "category": "artisan-soap",
-    "name": "Cedar Lemon",
+    "name": "Cedar Lemon (Cedarwood, Lemongrass & Patchouli)",
     "kicker": "Just B Clean",
     "description": "A fresh, earthy bar crafted with nourishing oils and butters, French green clay, matcha, and turmeric. Bright lemongrass gives the soap a clean, citrusy freshness, while cedarwood and patchouli add warm, woody, grounding notes. The natural clays and botanicals give the bar its distinctive colour and character, creating a refreshing everyday soap with a balanced, nature-inspired aroma.",
     "cardDescription": "A fresh, earthy bar crafted with nourishing oils and butters, French green clay, matcha, and turmeric.",
@@ -1266,7 +1266,7 @@
   {
     "id": "solid-dish-soap",
     "category": "home-linen",
-    "name": "Solid Dish Soap Set",
+    "name": "Solid Dish Soap Set (Lemon)",
     "kicker": "Just B Clean",
     "description": "Lemon-scented solid dish soap and a bamboo dish brush in festive gift packaging. The soap is made with plant-based oils. Let the soap and brush dry between uses.",
     "cardDescription": "Lemon-scented solid dish soap and a bamboo dish brush in festive gift packaging.",
@@ -1351,7 +1351,7 @@
   {
     "id": "blue-cedar-soap",
     "category": "artisan-soap",
-    "name": "Blue Cedar",
+    "name": "Blue Cedar (Cedarwood)",
     "kicker": "Just B Clean",
     "description": "A simple, timeless bar made with nourishing oils, creamy coconut milk, and naturally derived indigo powder. Designed around a straightforward formula, this soap delivers a rich, creamy lather and a clean, uncomplicated wash for everyday use. A classic with a gentle woody scent, perfect for anyone who appreciates simple ingredients and an understated, natural aroma.",
     "cardDescription": "A simple, timeless coconut-milk bar with naturally derived indigo and a gentle cedarwood scent.",
@@ -1384,7 +1384,7 @@
   {
     "id": "chamomile-soap",
     "category": "artisan-soap",
-    "name": "Chamomile",
+    "name": "Chamomile (Sweet Orange & Frankincense)",
     "kicker": "Just B Clean",
     "description": "A soft, nurturing bar crafted with chamomile-infused organic olive oil, shea butter, coconut oil, castor oil, and creamy organic coconut milk. Turmeric lends a warm natural hue, while steam-distilled sweet orange and frankincense essential oils create a subtle citrus-resinous scent. Dried chamomile flowers finish each bar with a simple botanical detail.",
     "cardDescription": "A nurturing chamomile-infused bar with coconut milk, turmeric, sweet orange, frankincense, and dried chamomile flowers.",
@@ -1417,7 +1417,7 @@
   {
     "id": "forest-soap",
     "category": "artisan-soap",
-    "name": "Forest",
+    "name": "Forest (Cedarwood, Fir, Frankincense, Peppermint & Eucalyptus)",
     "kicker": "Just B Clean",
     "description": "A three-tone, forest-inspired bar made with organic olive oil, shea butter, coconut oil, and castor oil for a creamy everyday cleanse. Chlorella, cocoa, and kaolin powders create its earthy layers, while cedarwood, fir, frankincense, peppermint, and eucalyptus essential oils give it a crisp, fresh, grounding scent.",
     "cardDescription": "A three-tone forest bar with earthy botanical powders and a crisp blend of woodsy, minty essential oils.",
@@ -1450,7 +1450,7 @@
   {
     "id": "ocean-soap",
     "category": "artisan-soap",
-    "name": "Ocean",
+    "name": "Ocean (Lavender, Cedarwood & Peppermint)",
     "kicker": "Just B Clean",
     "description": "A seaside-inspired bar made with organic olive oil, shea butter, coconut oil, and castor oil for a creamy wash. French green clay and indigo powder create its cool ocean hues, while Himalayan salt adds gentle texture. Lavender, cedarwood, and peppermint essential oils give it a fresh, airy scent.",
     "cardDescription": "A fresh seaside-inspired bar with green clay, indigo, Himalayan salt, lavender, cedarwood, and peppermint.",
@@ -1483,7 +1483,7 @@
   {
     "id": "rose-matter-soap",
     "category": "artisan-soap",
-    "name": "Rose Madder",
+    "name": "Rose Madder (Clary Sage, Bergamot & Frankincense)",
     "kicker": "Just B Clean",
     "description": "A rustic dusty rose-coloured bar naturally tinted with madder root and enriched with organic coconut milk and raw honey. Clary sage brings a soft herbal-floral note, bergamot adds delicate citrus, and frankincense lends a warm, resinous finish. The result is earthy, elegant, and gently botanical.",
     "cardDescription": "A dusty rose botanical bar with coconut milk, raw honey, madder root, clary sage, bergamot, and frankincense.",
@@ -1516,7 +1516,7 @@
   {
     "id": "serenity-soap",
     "category": "artisan-soap",
-    "name": "Serenity",
+    "name": "Serenity (Lavender, Frankincense & Orange)",
     "kicker": "Just B Clean",
     "description": "A soothing artisan soap crafted for moments of calm. Soft pastel colours create a delicate, elegant look, while its gentle character makes it perfect for a relaxing daily cleanse. Beautifully simple and effortlessly serene, it's a lovely addition to any bath or skincare routine.",
     "cardDescription": "A soothing artisan soap crafted for moments of calm. Soft pastel colours create a delicate, elegant look, while its gentle character makes it perfect for a relaxing daily cleanse. Beautifully simple and effortlessly serene, it's a lovely addition to any bath or skincare routine.",
@@ -1548,7 +1548,7 @@
   {
     "id": "cozy-soap",
     "category": "artisan-soap",
-    "name": "Cozy",
+    "name": "Cozy (Cedarwood, Frankincense & Peppermint)",
     "kicker": "Just B Clean",
     "description": "A warm and comforting artisan soap with rich cocoa hues and gentle blue swirls. Cozy creates a luxurious, creamy lather, while notes of cedarwood, frankincense, and peppermint offer a soothing balance of warmth and freshness. Perfect for slow mornings and peaceful evenings.",
     "cardDescription": "A warm and comforting artisan soap with rich cocoa hues and gentle blue swirls. Cozy creates a luxurious, creamy lather, while notes of cedarwood, frankincense, and peppermint offer a soothing balance of warmth and freshness. Perfect for slow mornings and peaceful evenings.",
@@ -1580,7 +1580,7 @@
   {
     "id": "sunshine-soap",
     "category": "artisan-soap",
-    "name": "Sunshine",
+    "name": "Sunshine (Orange & Litsea)",
     "kicker": "Just B Clean",
     "description": "Bright, cheerful, and full of warmth, Sunshine is a handcrafted soap inspired by golden mornings and clear summer skies. Its sunny hues and delicate botanical accents bring a sense of joy to your daily routine, turning an ordinary wash into a small moment of happiness.",
     "cardDescription": "Bright, cheerful, and full of warmth, Sunshine is a handcrafted soap inspired by golden mornings and clear summer skies. Its sunny hues and delicate botanical accents bring a sense of joy to your daily routine, turning an ordinary wash into a small moment of happiness.",
@@ -1614,7 +1614,7 @@
   {
     "id": "maple-chai-soap",
     "category": "artisan-soap",
-    "name": "Maple Chai",
+    "name": "Maple Chai (Orange, Cedarwood, Cinnamon, Clove, Ginger & Nutmeg)",
     "kicker": "Just B Clean",
     "description": "Warm, comforting, and richly aromatic, Maple Chai brings to mind cozy kitchens, crisp autumn days, and a steaming cup of spiced tea shared with good company. Inspired by traditional chai blends and sweet maple notes, this handcrafted soap transforms an everyday routine into a moment of comfort and calm.",
     "cardDescription": "Warm, comforting, and richly aromatic, Maple Chai brings to mind cozy kitchens, crisp autumn days, and a steaming cup of spiced tea shared with good company. Inspired by traditional chai blends and sweet maple notes, this handcrafted soap transforms an everyday routine into a moment of comfort and calm.",
@@ -1647,7 +1647,7 @@
   {
     "id": "boreal-soap",
     "category": "artisan-soap",
-    "name": "Boreal",
+    "name": "Boreal (Peppermint, Eucalyptus, Tea Tree & Cedarwood)",
     "kicker": "Just B Clean",
     "description": "A bold black-and-white artisan soap inspired by the northern wilderness. Boreal creates a rich, creamy lather that leaves skin feeling soft, refreshed, and comforted, while its crisp woodland aroma brings a sense of calm and clarity to your daily routine.",
     "cardDescription": "A bold black-and-white artisan soap inspired by the northern wilderness. Boreal creates a rich, creamy lather that leaves skin feeling soft, refreshed, and comforted, while its crisp woodland aroma brings a sense of calm and clarity to your daily routine.",
@@ -1679,7 +1679,7 @@
   {
     "id": "evergreen-soap",
     "category": "artisan-soap",
-    "name": "Evergreen",
+    "name": "Evergreen (Fir, Pine, Orange & Cedarwood)",
     "kicker": "Just B Clean",
     "description": "A forest-inspired artisan soap with the fresh scent of fir, pine, cedarwood, and sweet orange. Rich, creamy lather and natural botanicals leave skin feeling clean, refreshed, and beautifully soft while bringing the tranquility of the woods to your everyday routine.",
     "cardDescription": "A forest-inspired artisan soap with the fresh scent of fir, pine, cedarwood, and sweet orange. Rich, creamy lather and natural botanicals leave skin feeling clean, refreshed, and beautifully soft while bringing the tranquility of the woods to your everyday routine.",
@@ -1711,7 +1711,7 @@
   {
     "id": "gingerbread-soap",
     "category": "artisan-soap",
-    "name": "Gingerbread",
+    "name": "Gingerbread (Vanilla, Orange, Cinnamon & Patchouli)",
     "kicker": "Just B Clean",
     "description": "A warm, spice-inspired artisan soap with notes of vanilla, orange, cinnamon leaf, and patchouli. Gingerbread creates a rich, creamy lather and fills your daily routine with the comforting scent of freshly baked treats and cozy winter days.",
     "cardDescription": "A warm, spice-inspired artisan soap with notes of vanilla, orange, cinnamon leaf, and patchouli. Gingerbread creates a rich, creamy lather and fills your daily routine with the comforting scent of freshly baked treats and cozy winter days.",
@@ -1743,7 +1743,7 @@
   {
     "id": "peppermint-twist-soap",
     "category": "artisan-soap",
-    "name": "Peppermint Twist",
+    "name": "Peppermint Twist (Peppermint, Orange & Litsea)",
     "kicker": "Just B Clean",
     "description": "Bright, playful, and refreshing, Peppermint Twist brings a burst of energy to your daily routine. Swirls of soft pink and natural green create a cheerful, candy-inspired design that's as beautiful as it is inviting.",
     "cardDescription": "Bright, playful, and refreshing, Peppermint Twist brings a burst of energy to your daily routine. Swirls of soft pink and natural green create a cheerful, candy-inspired design that's as beautiful as it is inviting.",
@@ -1776,7 +1776,7 @@
   {
     "id": "grinch-soap",
     "category": "artisan-soap",
-    "name": "Grinch (Mistletoe)",
+    "name": "Grinch – Mistletoe (Fir, Cedarwood, Orange & Rosemary)",
     "kicker": "Just B Clean",
     "description": "A festive artisan soap inspired by evergreen forests and holiday traditions. Rich natural greens and cheerful seasonal colours create a playful appearance, while the fresh blend of fir needle, cedarwood, orange, and rosemary evokes the scent of winter woodlands. Creamy lather and nourishing oils leave skin feeling soft, refreshed, and cared for.",
     "cardDescription": "A festive artisan soap inspired by evergreen forests and holiday traditions. Rich natural greens and cheerful seasonal colours create a playful appearance, while the fresh blend of fir needle, cedarwood, orange, and rosemary evokes the scent of winter woodlands. Creamy lather and nourishing oils leave skin feeling soft, refreshed, and cared for.",
@@ -1808,7 +1808,7 @@
   {
     "id": "brume-soap",
     "category": "artisan-soap",
-    "name": "Brume",
+    "name": "Brume (Fir, Pine & Peppermint)",
     "kicker": "Just B Clean",
     "description": "Brume is fresh, crisp, and quietly invigorating. Deep natural hues inspired by woodland landscapes give this handcrafted soap a striking appearance, while its clean, forest-fresh aroma creates a sense of calm and clarity.",
     "cardDescription": "Brume is fresh, crisp, and quietly invigorating. Deep natural hues inspired by woodland landscapes give this handcrafted soap a striking appearance, while its clean, forest-fresh aroma creates a sense of calm and clarity.",
@@ -1841,7 +1841,7 @@
   {
     "id": "himalayan-salt-scrub",
     "category": "artisan-soap",
-    "name": "Himalayan Salt Scrub",
+    "name": "Himalayan Salt Scrub (Orange & Eucalyptus)",
     "kicker": "Just B Clean",
     "description": "Awaken your senses with this invigorating salt scrub, crafted to polish, soften, and refresh the skin. Mineral-rich Himalayan salt provides gentle exfoliation, helping to smooth away dullness while revealing skin that feels renewed and silky soft.",
     "cardDescription": "Awaken your senses with this invigorating salt scrub, crafted to polish, soften, and refresh the skin. Mineral-rich Himalayan salt provides gentle exfoliation, helping to smooth away dullness while revealing skin that feels renewed and silky soft.",
@@ -1875,7 +1875,7 @@
   {
     "id": "odds-n-ends",
     "category": "artisan-soap",
-    "name": "Odds n Ends",
+    "name": "Odds n Ends (Assorted Scents)",
     "kicker": "Artisan Soap Pieces",
     "description": "Why throw away perfectly good soap just because it’s not pretty? Zero waste, zero fuss. Odds n Ends is a mix of the little offcuts and irregular pieces left over from making our artisan soaps. Shapes, colours and scents vary with each assortment.",
     "cardDescription": "Perfectly good artisan soap in little offcuts and irregular pieces. Zero waste, zero fuss.",

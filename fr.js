@@ -179,6 +179,8 @@
         product.safety = "Tester d'abord sur une zone peu visible. Éviter les yeux, les flammes et les surfaces délicates.";
       }
     });
+    // Apply the ingredient-grounded bilingual soap titles after existing translation overrides.
+    products.forEach(product => { if (product.nameFr) product.name = product.nameFr; });
   }
 
   const text = new Map(Object.entries({

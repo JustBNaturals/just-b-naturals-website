@@ -1,9 +1,9 @@
-import { PRODUCTS } from './product-data.js?v=20261220-special';
+import { PRODUCTS } from './product-data.js?v=20261220-soap-scents';
 const mount=document.querySelector('[data-customer-reviews]');
 const fr=new URLSearchParams(location.search).get('lang')==='fr';
 const t=(en,f)=>fr?f:en;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const nameFor=id=>{const p=PRODUCTS.find(p=>p.id===id);return p?(fr?p.fr?.name||p.name:p.name):'';};
+const nameFor=id=>{const p=PRODUCTS.find(p=>p.id===id);return p?(fr?p.nameFr||p.fr?.name||p.name:p.name):'';};
 const nameOptions=PRODUCTS.filter(p=>!p.unlisted).sort((a,b)=>nameFor(a.id).localeCompare(nameFor(b.id))).map(p=>`<option value="${esc(p.id)}">${esc(nameFor(p.id))}</option>`).join('');
 function formatDate(s){const d=new Date(s?.includes('T')?s:s?.replace(' ','T')+'Z');return isNaN(d)?'':d.toLocaleDateString(fr?'fr-CA':'en-CA',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});}
 function reviewDetails(r){

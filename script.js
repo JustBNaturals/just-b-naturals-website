@@ -1,8 +1,9 @@
-import { initializeGrowth, scentFamilies } from "./growth.js?v=20261220-unified";
+import { productTitleMarkup } from "./product-title.js?v=20261220-soap-scents";
+import { initializeGrowth, scentFamilies } from "./growth.js?v=20261220-soap-scents";
 import { isNewArrival, isDiscoverable, prioritizeProducts, rankFeatured, storefrontCategory } from "./product-priority.js?v=20261220-special";
-import { PRODUCTS } from "./product-data.js?v=20261220-special";
+import { PRODUCTS } from "./product-data.js?v=20261220-soap-scents";
 import { LOCAL_DELIVERY_MAX_KM, LOCAL_DELIVERY_FEE_CENTS, FREE_DELIVERY_THRESHOLD_CENTS } from "./delivery.js";
-import "./fr.js?v=20261220-unified";
+import "./fr.js?v=20261220-soap-scents";
 import { CAMPAIGN_DEFAULTS, campaignActive, isThankYouCode, priceOrder } from "./promotion.js?v=bonus10";
 import { campaignLanguage, t, initializeCampaignLanguage, campaignHero, campaignPopup, octoberHomeCard, awarenessContent } from "./campaign-ui.js?v=20261016-natural-fade";
 let growthTools = null;
@@ -457,7 +458,7 @@ function productCard(product) {
     <a class="product-art" href="${productPageUrl(product)}" aria-label="View ${product.name}"><span class="art-ring"></span>${artMarkup(product)}<span class="image-hint">View product</span></a>
     <div class="product-copy">
       <p class="product-kicker">${storefrontCategory(product) === "special-requests" ? t("Special Requests","Demandes spéciales") : product.kicker}</p>
-      <div class="product-title-row"><h2><a href="${productPageUrl(product)}">${product.name}</a></h2>${Number.isFinite(product.price) ? `<span class="product-price">${formatPrice(product.price)}</span>` : ""}</div>
+      <div class="product-title-row"><h2><a href="${productPageUrl(product)}">${productTitleMarkup(product.name, Boolean(product.nameFr))}</a></h2>${Number.isFinite(product.price) ? `<span class="product-price">${formatPrice(product.price)}</span>` : ""}</div>
       <p class="product-description">${product.cardDescription || product.description}</p>
       ${availability}
       <div class="product-order-options"><button class="button button-dark add-order-button" type="button" data-add-order="${product.id}">${product.availabilityStatus === "preorder" ? t("Order from next batch","Commander du prochain lot") : t("Add to cart")} <span>＋</span></button><button class="notify-product-button${unavailable ? " notify-product-button--primary" : ""}" type="button" data-notify-product="${product.id}" ${unavailable ? "" : "hidden"}>${t("Notify me when available","M’avertir lorsque disponible")}</button><a class="product-detail-link" href="${productPageUrl(product)}">${t("View full details")}</a></div>
@@ -719,7 +720,7 @@ function orderItemMarkup(item) {
   const key = orderLineKey(item);
   return `<article class="order-list-item" data-order-item="${escapeHtml(key)}">
     <a href="${productPageUrl(product)}" aria-label="View ${product.name}"><img src="${product.image}" alt="" loading="lazy" style="${productImageStyle(product)}"></a>
-    <div class="order-item-copy"><h3><a href="${productPageUrl(product)}">${product.name}</a></h3><p>${t(CATEGORY_LABELS[storefrontCategory(product)] || "Just B Natural")}${Number.isFinite(product.price) ? ` · ${formatPrice(product.price * item.quantity)}` : ""}</p>
+    <div class="order-item-copy"><h3><a href="${productPageUrl(product)}">${productTitleMarkup(product.name, Boolean(product.nameFr))}</a></h3><p>${t(CATEGORY_LABELS[storefrontCategory(product)] || "Just B Natural")}${Number.isFinite(product.price) ? ` · ${formatPrice(product.price * item.quantity)}` : ""}</p>
       <div class="order-item-controls"><div class="quantity-control" aria-label="Quantity for ${product.name}"><button type="button" data-order-quantity="-1" data-order-key="${escapeHtml(key)}" aria-label="Remove one ${product.name}">−</button><strong aria-live="polite">${item.quantity}</strong><button type="button" data-order-quantity="1" data-order-key="${escapeHtml(key)}" aria-label="Add one ${product.name}">+</button></div><button class="remove-order-item" type="button" data-order-remove="${escapeHtml(key)}">${t("Remove")}</button></div>
     </div>
   </article>`;
@@ -1025,7 +1026,7 @@ function initializeCatalogueFeatures() {
     image.src = product.image;
     image.style.cssText = productImageStyle(product);
     image.alt = product.name;
-    dialog.querySelector("h2").textContent = product.name;
+    dialog.querySelector("h2").innerHTML = productTitleMarkup(product.name, Boolean(product.nameFr));
     const dialogAdd = dialog.querySelector(".dialog-add-order");
     dialogAdd.dataset.addOrder = product.id;
     const status = dialog.querySelector("[data-dialog-add-status]");
@@ -1246,7 +1247,7 @@ function renderProductPage() {
         <div class="product-detail-media"><span class="product-detail-ring" aria-hidden="true"></span><img src="${product.image}" alt="${product.name}" ${["boreal-soap","evergreen-soap","gingerbread-soap","peppermint-twist-soap","grinch-soap","brume-soap","himalayan-salt-scrub","serenity-soap","cozy-soap","sunshine-soap","maple-chai-soap"].includes(product.id) ? "data-soap-focused" : ""} style="${productImageStyle(product)}"><span class="product-image-tagline product-image-tagline--detail" aria-hidden="true">Pure · Natural · Handcrafted</span></div>
         <div class="product-detail-purchase">
           <p class="eyebrow">${product.kicker}</p>
-          <h1>${product.name}</h1>
+          <h1>${productTitleMarkup(product.name, Boolean(product.nameFr))}</h1>
           <p class="product-detail-kicker">${categoryLabel}</p>
           ${Number.isFinite(product.price) ? `<p class="product-detail-price" data-price-product="${product.id}">${formatPrice(product.price)}</p>` : `<p class="product-detail-price" data-price-product="${product.id}" hidden></p>`}
           <p class="product-detail-description">${heroDescription}</p>

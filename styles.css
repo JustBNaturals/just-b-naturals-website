@@ -1463,3 +1463,11 @@ footer { padding: 62px 0 28px; background: var(--dark); color: rgba(255,255,255,
 
 /* Keep the November soap gallery square so tall source photos frame the bars. */
 .product-detail-media:has([data-soap-focused]) { min-height: 0; aspect-ratio: 1; align-self: center; }
+
+/* Soap names keep their signature title; the actual scent is a readable secondary line. */
+.soap-scent{display:block;margin-top:.24em;font-family:var(--sans);font-size:max(.72em,12px);font-weight:500;line-height:1.3;letter-spacing:0;color:var(--muted);white-space:normal;overflow-wrap:break-word}
+.product-detail-purchase h1 .soap-scent,.product-prerender h1 .soap-scent{font-size:clamp(16px,.52em,26px);margin-top:.32em;line-height:1.35}
+.product-title-row h2{min-width:0}
+.hol-picks a .soap-scent{font-size:max(.7em,12px)}
+
+.product-title-row h2:has(.soap-scent){display:block;overflow:visible;-webkit-line-clamp:unset}

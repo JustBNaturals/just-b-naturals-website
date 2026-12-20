@@ -1,9 +1,10 @@
+import { productTitleMarkup } from './product-title.js?v=20261220-soap-scents';
 import {priceOrder} from './promotion.js';
 import {cartSuggestions} from './recommendations.js?v=20261220-special';
 export function scentFamilies(product){
  if(product.scentFamilies)return product.scentFamilies;
  const text=[product.name,...(product.ingredients||[])].join(' ').toLowerCase();
- if(/unscented|sans parfum/.test(text))return ['unscented'];
+ if(/unscented|sans parfum|non parfumé/.test(text))return ['unscented'];
  const tags=[];
  if(/lavender|lavande|geranium|géranium|ylang|chamomile|camomille|\brose\b/.test(text))tags.push('floral');
  if(/lemon|citron|citrus|bergamot|orange|mint|menthe|eucalyptus|eucalypt/.test(text))tags.push('fresh');
@@ -46,7 +47,7 @@ export function initializeGrowth(api){
   recommendations.hidden=!inventoryReady||!api.cart().length;
   if(recommendations.hidden){recommendations.innerHTML='';return;}
   const delivery=state.remaining===null?'':`<p class="cart-delivery-progress">${state.remaining?t('You’re '+format(state.remaining)+' away from free local delivery.','Il vous manque '+format(state.remaining)+' pour la livraison locale gratuite.'):t('Your cart qualifies for free local delivery.','Votre panier est admissible à la livraison locale gratuite.')} <span>${t('DM us to arrange pickup.','Écrivez-nous pour organiser le ramassage.')}</span></p>`;
-  recommendations.innerHTML=delivery+(state.items.length?`<h3>${t('A little something to go with it','Pour accompagner votre choix')}</h3><div class="cart-suggestion-list">${state.items.map(item=>{const p=item.product;return `<article class="cart-suggestion"><a href="product-${encodeURIComponent(p.id)}.html${language==='fr'?'?lang=fr':''}"><img src="${escape(p.image)}" alt="${escape(p.name)}" width="64" height="64" loading="lazy"></a><div><a href="product-${encodeURIComponent(p.id)}.html${language==='fr'?'?lang=fr':''}">${escape(p.name)}</a><p>${format(item.priceCents)}${item.completesPair?' · '+t('Completes your soap pair','Complète votre duo de savons'):''}</p></div><button type="button" data-recommend-add="${p.id}" aria-label="${escape(t('Add '+p.name+' to cart','Ajouter '+p.name+' au panier'))}">${t('Add','Ajouter')} +</button></article>`;}).join('')}</div>`:'');
+  recommendations.innerHTML=delivery+(state.items.length?`<h3>${t('A little something to go with it','Pour accompagner votre choix')}</h3><div class="cart-suggestion-list">${state.items.map(item=>{const p=item.product;return `<article class="cart-suggestion"><a href="product-${encodeURIComponent(p.id)}.html${language==='fr'?'?lang=fr':''}"><img src="${escape(p.image)}" alt="${escape(p.name)}" width="64" height="64" loading="lazy"></a><div><a href="product-${encodeURIComponent(p.id)}.html${language==='fr'?'?lang=fr':''}">${productTitleMarkup(p.name, Boolean(p.nameFr))}</a><p>${format(item.priceCents)}${item.completesPair?' · '+t('Completes your soap pair','Complète votre duo de savons'):''}</p></div><button type="button" data-recommend-add="${p.id}" aria-label="${escape(t('Add '+p.name+' to cart','Ajouter '+p.name+' au panier'))}">${t('Add','Ajouter')} +</button></article>`;}).join('')}</div>`:'');
  }
  recommendations?.addEventListener('click',e=>{const button=e.target.closest('[data-recommend-add]');if(!button)return;const id=button.dataset.recommendAdd;const item=cartSuggestions(products,[...inventory.values()],api.cart(),api.config(),scentFamilies).items.find(i=>i.product.id===id);if(!item)return;if(api.add(id)){track('recommendation_added',id);document.querySelector('[data-order-drawer-title]')?.focus();}});
  const gifts=document.querySelector('[data-gift-sets]');
@@ -68,7 +69,7 @@ export function initializeGrowth(api){
   if(!document.querySelector('link[rel="stylesheet"][href^="reviews.css"]')){
    const style=document.createElement('link');style.rel='stylesheet';style.href='reviews.css?v=20261220-unified';document.head.append(style);
   }
-  import('./reviews.js?v=20261220-unified').catch(()=>{reviews.innerHTML='<h2 id="reviews-title">'+t('Customer reviews','Avis clients')+'</h2><p>'+t('Reviews could not be loaded. Please refresh to try again.','Impossible de charger les avis. Actualisez la page pour réessayer.')+'</p>';});
+  import('./reviews.js?v=20261220-soap-scents').catch(()=>{reviews.innerHTML='<h2 id="reviews-title">'+t('Customer reviews','Avis clients')+'</h2><p>'+t('Reviews could not be loaded. Please refresh to try again.','Impossible de charger les avis. Actualisez la page pour réessayer.')+'</p>';});
  }
  let sticky=null;
  const purchase=document.querySelector('.product-detail-add');

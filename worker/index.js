@@ -1,3 +1,4 @@
+import { productTitleMarkup } from "../product-title.js";
 import {reviewRoute,retryReviewNotifications} from "./reviews.js";
 import {reviewApprovalEmail} from "./review-email.js";
 import {secureResponse,boundedJsonRequest} from "./security.js";
@@ -398,8 +399,9 @@ async function serveAsset(request,env){
  const headers=new Headers(response.headers);headers.set('Cache-Control','no-cache');
  const id=/^\/product-(.+?)(?:\.html)?\/?$/.exec(url.pathname)?.[1];
  const product=PRODUCT_SEO[id];if(!product)return new Response(response.body,{status:response.status,headers});
- let html=await response.text();html=html.replace(/script\.js\?v=[^"'\s]+/g,"script.js?v=20261218-priority");const fr=url.searchParams.get('lang')==='fr';
+ let html=await response.text();html=html.replace(/script\.js\?v=[^"'\s]+/g,"script.js?v=20261220-soap-scents");const fr=url.searchParams.get('lang')==='fr';
  const name=fr?product.frName:product.name,description=fr?product.frDescription:product.description;
+ if(product.soapScent)html=html.replace(/(<section class="shell product-prerender">[\s\S]*?<h1>)[\s\S]*?(<\/h1>)/,(_,a,b)=>a+productTitleMarkup(name,true)+b);
  const schema={'@context':'https://schema.org','@type':'Product',name,description,image:['https://justbnatural.ca/'+product.image],sku:id,brand:{'@type':'Brand',name:'Just B Natural'}};
  try{const stock=await env.INVENTORY_DB.prepare('SELECT price_cents,stock_count,is_active,availability_status FROM inventory WHERE product_id=?').bind(id).first();
   if(stock&&stock.is_active!==0&&Number.isInteger(stock.price_cents))schema.offers={'@type':'Offer',url:'https://justbnatural.ca/product-'+id+(fr?'?lang=fr':''),priceCurrency:'CAD',price:(stock.price_cents/100).toFixed(2),availability:stock.availability_status==='preorder'?'https://schema.org/PreOrder':stock.stock_count===0?'https://schema.org/OutOfStock':'https://schema.org/InStock'};
