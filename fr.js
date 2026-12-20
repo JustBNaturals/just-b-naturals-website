@@ -303,7 +303,7 @@
     const nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
     nodes.forEach(node => {
-      if (node.parentElement?.closest("script, style")) return;
+      if (node.parentElement?.closest("script, style, .justb-review-card blockquote, .review-detail-dialog blockquote")) return;
       const before = node.nodeValue;
       const leading = before.match(/^\s*/)?.[0] || "";
       const trailing = before.match(/\s*$/)?.[0] || "";

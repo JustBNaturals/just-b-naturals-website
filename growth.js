@@ -60,10 +60,15 @@ export function initializeGrowth(api){
   const mount=document.querySelector('.product-detail-purchase');if(!mount)return;mount.querySelector('.buying-facts')?.remove();
   const p=products.find(p=>p.id===document.body.dataset.productId);const detail=storefront?.details?.find(d=>d.product_id===p?.id);const box=document.createElement('div');box.className='buying-facts';box.innerHTML=`${detail?.size_label?`<p><strong>${t('Size','Format')}:</strong> ${escape(detail.size_label)}</p>`:''}<p>${t('Handmade in Gatineau · Outaouais & nearby Ottawa','Fait à Gatineau · Outaouais et environs d’Ottawa')}</p><p>${t('Free local delivery from $50. DM us to arrange pickup.','Livraison locale gratuite dès 50 $. Ramassage à convenir par message privé.')}</p><p>${t('Cash or e-transfer after your order is confirmed.','Comptant ou virement après confirmation de la commande.')}</p><a href="local-pickup.html${language==='fr'?'?lang=fr':''}">${t('Pickup & delivery details','Détails du ramassage et de la livraison')} →</a>`;mount.querySelector('.product-detail-add')?.after(box);
  }
- // Reuse the shop's permission-based reviews; these are shop-wide testimonials.
+ // Use the same moderated review carousel on every storefront collection and
+ // product page. Reviews are shop-wide, not reviews of the current product.
  if(document.querySelector('.product-detail-purchase,[data-catalog],[data-category]')&&!document.querySelector('[data-customer-reviews]')){
-  const reviews=document.createElement('section');reviews.className='section shell';reviews.dataset.customerReviews='';reviews.hidden=true;
+  const reviews=document.createElement('section');reviews.className='section shell justb-reviews';reviews.id='customer-reviews';reviews.dataset.customerReviews='';reviews.setAttribute('aria-labelledby','reviews-title');
   const before=document.querySelector('.related-products');if(before)before.before(reviews);else document.querySelector('main')?.append(reviews);
+  if(!document.querySelector('link[rel="stylesheet"][href^="reviews.css"]')){
+   const style=document.createElement('link');style.rel='stylesheet';style.href='reviews.css?v=20261220-unified';document.head.append(style);
+  }
+  import('./reviews.js?v=20261220-unified').catch(()=>{reviews.innerHTML='<h2 id="reviews-title">'+t('Customer reviews','Avis clients')+'</h2><p>'+t('Reviews could not be loaded. Please refresh to try again.','Impossible de charger les avis. Actualisez la page pour réessayer.')+'</p>';});
  }
  let sticky=null;
  const purchase=document.querySelector('.product-detail-add');
@@ -82,11 +87,7 @@ export function initializeGrowth(api){
   const add=sticky.querySelector('[data-add-order]'),notify=sticky.querySelector('[data-notify-product]');add.hidden=!!soldOut;notify.hidden=!soldOut;
   const item=api.cart().find(item=>item.id===p?.id);add.classList.toggle('is-added',!!item);add.textContent=item?t(`Added ✓ · ${item.quantity}`,`Ajouté ✓ · ${item.quantity}`):p?.availabilityStatus==='preorder'?t('Order from next batch +','Commander du prochain lot +'):t('Add to cart +','Ajouter au panier +');
  }
- function showReviews(){
-  const mount=document.querySelector('[data-customer-reviews]');if(!mount||mount.hasAttribute('data-review-home')||!storefront?.reviews?.length)return;
-  const entries=storefront.reviews.filter(r=>language!=='fr'||r.quote_fr);if(!entries.length)return;mount.hidden=false;mount.innerHTML=`<p class="eyebrow">${t('From our customers','Les mots de nos clients')}</p><h2>${t('A few words from our customers.','Quelques mots de nos clients.')}</h2><div class="customer-review-grid">${entries.slice(0,3).map(r=>`<figure><blockquote>${escape(language==='fr'?r.quote_fr:r.quote_en)}</blockquote><figcaption>${escape(r.author)}</figcaption></figure>`).join('')}</div>`;
- }
- if(document.querySelector('.product-detail-purchase,[data-customer-reviews]'))fetch('/api/storefront',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{storefront=data;addBuyingFacts();showReviews();}).catch(()=>{});
+ if(document.querySelector('.product-detail-purchase'))fetch('/api/storefront',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{storefront=data;addBuyingFacts();}).catch(()=>{});
  addBuyingFacts();
  return {track,refresh(){renderSuggestions();renderGifts();addBuyingFacts();refreshSticky();},setInventory(records){inventory=new Map(records.map(r=>[r.id,r]));inventoryReady=true;renderSuggestions();renderGifts();refreshSticky();}};
 }

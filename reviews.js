@@ -1,5 +1,5 @@
-import { PRODUCTS } from './product-data.js?v=20261218-soaps';
-const mount=document.querySelector('[data-review-home]');
+import { PRODUCTS } from './product-data.js?v=20261220-special';
+const mount=document.querySelector('[data-customer-reviews]');
 const fr=new URLSearchParams(location.search).get('lang')==='fr';
 const t=(en,f)=>fr?f:en;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -7,8 +7,9 @@ const nameFor=id=>{const p=PRODUCTS.find(p=>p.id===id);return p?(fr?p.fr?.name||
 const nameOptions=PRODUCTS.filter(p=>!p.unlisted).sort((a,b)=>nameFor(a.id).localeCompare(nameFor(b.id))).map(p=>`<option value="${esc(p.id)}">${esc(nameFor(p.id))}</option>`).join('');
 function formatDate(s){const d=new Date(s?.includes('T')?s:s?.replace(' ','T')+'Z');return isNaN(d)?'':d.toLocaleDateString(fr?'fr-CA':'en-CA',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});}
 function reviewDetails(r){
-  const quote=fr?(r.quote_fr||r.quote_en):(r.quote_en||r.quote_fr);
-  const originalLang=fr&&r.quote_fr?'fr':!fr&&r.quote_en?'en':r.quote_fr?'fr':'en';
+  const english=String(r.quote_en??'').trim(),french=String(r.quote_fr??'').trim();
+  const originalLang=fr?(french?'fr':'en'):(english?'en':'fr');
+  const quote=originalLang==='fr'?french:english;
   const photo=r.photo_url&&(/^\/api\/reviews\/photo\?id=-?\d+$/.test(r.photo_url)||r.photo_url==='/images/reviews/review01.webp')?r.photo_url:'';
   const stars=Number.isInteger(r.rating)&&r.rating>=1&&r.rating<=5?`<span class="review-stars" role="img" aria-label="${r.rating} ${t('out of 5 stars','étoiles sur 5')}">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span>`:'';
   const context=[r.product_id?nameFor(r.product_id):'',r.source==='facebook'?t('Facebook testimonial','Témoignage Facebook'):'',r.source==='facebook'&&fr?'Traduction':''].filter(Boolean).join(' · ');
@@ -18,8 +19,9 @@ function reviewCard(r,i){
   const {quote,originalLang,photo,stars,context}=reviewDetails(r);
   return `<article class="justb-review-card" aria-label="${esc(r.author)}"><div class="review-card-head"><div class="review-credit"><strong>${esc(r.author)}</strong><small>${esc(formatDate(r.created_at))}</small></div>${stars}</div><div class="review-card-body${photo?' has-photo':''}"><blockquote lang="${originalLang}">${esc(quote)}</blockquote>${photo?`<img class="review-photo" src="${esc(photo)}" alt="${t('Customer’s Just B products','Produits Just B du client')}" loading="lazy" decoding="async">`:''}</div><div class="review-card-footer">${context?`<small class="review-context">${esc(context)}</small>`:''}<button type="button" class="review-read-more" data-review-full="${i}" aria-label="${esc(t('Read full review by ','Lire l’avis complet de ')+r.author)}">${t('Read full review','Lire l’avis complet')} <span aria-hidden="true">→</span></button></div></article>`;
 }
-if(mount){
- mount.innerHTML=`<div class="review-heading"><div><h2 id="reviews-title">${t('Customer reviews','Avis clients')}</h2></div><button class="button button-dark" type="button" data-review-open aria-expanded="false" aria-controls="review-form">${t('Write a review','Écrire un avis')} <span aria-hidden="true">→</span></button></div><div data-review-list class="justb-review-list" role="region" aria-label="${t('Customer reviews carousel','Carrousel des avis clients')}"><p>${t('Loading reviews…','Chargement des avis…')}</p></div><div class="review-carousel-controls" data-review-controls hidden><span class="review-position" data-review-position></span><div class="review-arrows"><button type="button" data-review-prev aria-label="${t('Previous review','Avis précédent')}">←</button><button type="button" data-review-play aria-label="${t('Pause automatic reviews','Mettre le défilement en pause')}" title="${t('Pause automatic reviews','Mettre le défilement en pause')}"></button><button type="button" data-review-next aria-label="${t('Next review','Avis suivant')}">→</button></div></div><dialog class="review-detail-dialog" aria-labelledby="review-dialog-title"><div class="review-detail-inner"><button class="review-dialog-close" type="button" aria-label="${t('Close review','Fermer l’avis')}">×</button><div data-review-detail></div></div></dialog><form class="review-form" id="review-form" hidden><h3>${t('Share your experience','Partagez votre expérience')}</h3><p>${t('Tell us what you thought. Reviews are published after moderation.','Dites-nous ce que vous en pensez. Les avis sont publiés après modération.')}</p>
+if(mount&&!mount.dataset.reviewInitialized){
+ mount.dataset.reviewInitialized="true";mount.hidden=false;
+ mount.innerHTML=`<div class="review-heading"><div><h2 id="reviews-title">${t('Customer reviews','Avis clients')}</h2></div><button class="button button-dark" type="button" data-review-open aria-expanded="false" aria-controls="review-form">${t('Write a review','Écrire un avis')} <span aria-hidden="true">→</span></button></div><div data-review-list class="justb-review-list" role="region" aria-label="${t('Customer reviews carousel','Carrousel des avis clients')}"><p>${t('Loading reviews…','Chargement des avis…')}</p></div><div class="review-carousel-controls" data-review-controls hidden><span class="review-position" data-review-position></span><div class="review-arrows"><button type="button" data-review-prev aria-label="${t('Previous review','Avis précédent')}">←</button><button type="button" data-review-play aria-label="${t('Pause automatic reviews','Mettre le défilement en pause')}" title="${t('Pause automatic reviews','Mettre le défilement en pause')}"><span class="review-play-symbol" aria-hidden="true"></span></button><button type="button" data-review-next aria-label="${t('Next review','Avis suivant')}">→</button></div></div><dialog class="review-detail-dialog" aria-labelledby="review-dialog-title"><div class="review-detail-inner"><button class="review-dialog-close" type="button" aria-label="${t('Close review','Fermer l’avis')}">×</button><div data-review-detail></div></div></dialog><form class="review-form" id="review-form" hidden><h3>${t('Share your experience','Partagez votre expérience')}</h3><p>${t('Tell us what you thought. Reviews are published after moderation.','Dites-nous ce que vous en pensez. Les avis sont publiés après modération.')}</p>
  <div class="review-form-fields"><label>${t('Display name (first name and last initial)','Nom affiché (prénom et initiale du nom)')}<input name="name" required minlength="2" maxlength="60" autocomplete="given-name" placeholder="${t('e.g. Marie L.','p. ex. Marie L.')}"></label>
  <label>${t('Product purchased (optional)','Produit acheté (facultatif)')}<select name="productId"><option value="">${t('General experience','Expérience générale')}</option>${nameOptions}</select></label></div>
  <fieldset class="review-rating"><legend>${t('Your rating','Votre note')}</legend><div class="review-rating-options">${[1,2,3,4,5].map(n=>`<label class="review-star-option"><input type="radio" name="rating" value="${n}" required aria-label="${n} ${t('out of 5 stars','étoiles sur 5')}"><span class="review-star-glyph" aria-hidden="true">☆</span><span class="review-star-number" aria-hidden="true">${n}</span></label>`).join('')}</div><p class="review-rating-value" data-rating-value role="status" aria-live="polite">${t('Select a rating from 1 to 5 stars','Choisissez une note de 1 à 5 étoiles')}</p></fieldset>
@@ -36,7 +38,7 @@ if(mount){
  let playing=!reduced.matches,pausedUntil=0,pointerHeld=false,hovered=false,lastOpener=null;
  const pauseBriefly=()=>{pausedUntil=performance.now()+9000;};
  function updatePlay(){
-   play.textContent="";play.dataset.playing=String(playing);const label=playing?t('Pause automatic reviews','Mettre le défilement en pause'):t('Play automatic reviews','Lancer le défilement automatique');
+   play.dataset.playing=String(playing);const label=playing?t('Pause automatic reviews','Mettre le défilement en pause'):t('Play automatic reviews','Lancer le défilement automatique');
    play.setAttribute('aria-label',label);play.title=label;play.hidden=reduced.matches;
  }
  function cards(){return [...list.querySelectorAll('.justb-review-card')];}
@@ -92,7 +94,7 @@ if(mount){
    const box=list.getBoundingClientRect(),visible=Math.min(box.bottom,innerHeight)-Math.max(box.top,0);
    if(playing&&!reduced.matches&&!document.hidden&&!pointerHeld&&!hovered&&!list.matches(':focus-visible')&&!list.querySelector(':focus-visible')&&!controls.querySelector(':focus-visible:not([data-review-play])')&&!dialog.open&&form.hidden&&performance.now()>pausedUntil&&visible>Math.min(100,box.height*.5)&&!controls.hidden)move(1);
  },6500);
- async function load(){try{const res=await fetch('/api/reviews',{cache:'no-store'});if(!res.ok)throw Error();entries=(await res.json()).reviews||[];render();}catch{list.textContent=t('Reviews could not be loaded. Please refresh to try again.','Impossible de charger les avis. Actualisez la page pour réessayer.');}}
+ async function load(){try{const res=await fetch('/api/reviews',{cache:'no-store'});if(!res.ok)throw Error();const data=await res.json();entries=(Array.isArray(data.reviews)?data.reviews:[]).filter(r=>r&&reviewDetails(r).quote);render();}catch{list.textContent=t('Reviews could not be loaded. Please refresh to try again.','Impossible de charger les avis. Actualisez la page pour réessayer.');}}
  // Re-encode customer images as small JPEGs (strips metadata and enforces the API's strict size cap).
  async function photoData(file){
    if(!file?.size)return null;

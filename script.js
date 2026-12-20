@@ -1,8 +1,8 @@
-import { initializeGrowth, scentFamilies } from "./growth.js?v=20261220-special";
+import { initializeGrowth, scentFamilies } from "./growth.js?v=20261220-unified";
 import { isNewArrival, isDiscoverable, prioritizeProducts, rankFeatured, storefrontCategory } from "./product-priority.js?v=20261220-special";
 import { PRODUCTS } from "./product-data.js?v=20261220-special";
 import { LOCAL_DELIVERY_MAX_KM, LOCAL_DELIVERY_FEE_CENTS, FREE_DELIVERY_THRESHOLD_CENTS } from "./delivery.js";
-import "./fr.js?v=20261220-special";
+import "./fr.js?v=20261220-unified";
 import { CAMPAIGN_DEFAULTS, campaignActive, isThankYouCode, priceOrder } from "./promotion.js?v=bonus10";
 import { campaignLanguage, t, initializeCampaignLanguage, campaignHero, campaignPopup, octoberHomeCard, awarenessContent } from "./campaign-ui.js?v=20261016-natural-fade";
 let growthTools = null;
