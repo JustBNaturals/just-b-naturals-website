@@ -140,8 +140,11 @@ export function prioritizeProducts(products,{legacyOrder=[],now=Date.now()}={}){
     return legacyPosition(a)-legacyPosition(b)||Number(Boolean(b.featured))-Number(Boolean(a.featured))||positions.get(a.id)-positions.get(b.id);
   });
 }
+export function storefrontCategory(product){
+  return product.shopCategory || product.category;
+}
 export function rankFeatured(products,now=Date.now()){
-  const visible=products.filter(isDiscoverable);
+  const visible=products.filter(p=>isDiscoverable(p)&&storefrontCategory(p)!=="special-requests");
   const recent=prioritizeProducts(visible.filter(p=>isNewArrival(p,now)),{now});
   const favourites=prioritizeProducts(visible.filter(p=>!isNewArrival(p,now)&&p.featured&&p.stock!==0&&p.availabilityStatus!=='preorder'&&(!p.requiresPrice||Number.isFinite(p.price))),{now,legacyOrder:['menthol-shower-steamer']});
   // Lead with two arrivals; interleave in-stock favourites so a featured row

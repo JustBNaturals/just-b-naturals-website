@@ -1,8 +1,8 @@
-import { initializeGrowth, scentFamilies } from "./growth.js?v=20261218-reviews";
-import { isNewArrival, isDiscoverable, prioritizeProducts, rankFeatured } from "./product-priority.js?v=20261218-priority";
-import { PRODUCTS } from "./product-data.js?v=20261218-soap-copy";
+import { initializeGrowth, scentFamilies } from "./growth.js?v=20261220-special";
+import { isNewArrival, isDiscoverable, prioritizeProducts, rankFeatured, storefrontCategory } from "./product-priority.js?v=20261220-special";
+import { PRODUCTS } from "./product-data.js?v=20261220-special";
 import { LOCAL_DELIVERY_MAX_KM, LOCAL_DELIVERY_FEE_CENTS, FREE_DELIVERY_THRESHOLD_CENTS } from "./delivery.js";
-import "./fr.js?v=20261218-soaps";
+import "./fr.js?v=20261220-special";
 import { CAMPAIGN_DEFAULTS, campaignActive, isThankYouCode, priceOrder } from "./promotion.js?v=bonus10";
 import { campaignLanguage, t, initializeCampaignLanguage, campaignHero, campaignPopup, octoberHomeCard, awarenessContent } from "./campaign-ui.js?v=20261016-natural-fade";
 let growthTools = null;
@@ -48,6 +48,7 @@ const NAV_ITEMS = [
   ["shop.html", "Shop all", "shop"],
   ["gift-sets.html", "Gift sets", "gift-sets"],
   ["artisan-soap.html", "Artisan soap", "artisan-soap"],
+  ["special-requests.html", "Special Requests", "special-requests"],
   ["sugar-scrubs.html", "Sugar scrubs", "sugar-scrubs"],
   ["roller-oils.html", "Botanical oils", "roller-oils"],
   ["body-care.html", "Body care", "body-care"],
@@ -57,6 +58,7 @@ const NAV_ITEMS = [
 ];
 
 const currentPage = document.body.dataset.page || "";
+const activeNavPage = PRODUCTS.some(product => product.id === document.body.dataset.productId && storefrontCategory(product) === "special-requests") ? "special-requests" : currentPage;
 const ORDER_STORAGE_KEY = "just-b-naturals-order-list-v1";
 const ORDER_NOTES_KEY = "just-b-naturals-order-notes-v1";
 const ORDER_COOKIE_KEY = "just-b-naturals-cart";
@@ -64,6 +66,7 @@ const generalOrderUrl = `mailto:${STORE.orderEmail}?subject=${encodeURIComponent
 
 const CATEGORY_LABELS = Object.freeze({
   "artisan-soap": "Artisan Soaps",
+  "special-requests": "Special Requests",
   "sugar-scrubs": "Sugar Scrubs",
   "roller-oils": "Botanical Oils",
   "body-care": "Body Care",
@@ -124,7 +127,7 @@ function updateAvailabilitySummaries() {
     const visibleIds = String(node.dataset.visibleProductIds || "").split(",").filter(Boolean);
     const products = visibleIds.length || node.hasAttribute("data-visible-product-ids")
       ? visibleIds.map(id => PRODUCTS.find(product => product.id === id)).filter(Boolean)
-      : category === "all" ? visibleProducts : visibleProducts.filter(product => product.category === category);
+      : category === "all" ? visibleProducts : visibleProducts.filter(product => storefrontCategory(product) === category);
     node.textContent = availabilitySummary(products);
   });
 }
@@ -309,7 +312,7 @@ function fullOrderEmailUrl() {
 }
 
 function navMarkup(mobile = false) {
-  return NAV_ITEMS.map(([href, label, page]) => `<a href="${href}"${currentPage === page ? ' class="active" aria-current="page"' : ""}>${t(label)}${mobile ? "<span>→</span>" : ""}</a>`).join("");
+  return NAV_ITEMS.map(([href, label, page]) => `<a href="${href}"${(page === activeNavPage) ? ' class="active" aria-current="page"' : ""}>${t(label)}${mobile ? "<span>→</span>" : ""}</a>`).join("");
 }
 
 function renderSiteChrome() {
@@ -359,9 +362,15 @@ function renderSiteChrome() {
       </form>
     </dialog>`;
 
+  if (activeNavPage === "special-requests") requestAnimationFrame(() => {
+    const strip = document.querySelector(".mobile-category-nav");
+    const active = strip?.querySelector('a[aria-current="page"]');
+    if (active && strip.clientWidth) strip.scrollLeft = active.offsetLeft - (strip.clientWidth - active.offsetWidth) / 2;
+  });
+
   if (footer) footer.innerHTML = `
     <section class="email-band newsletter-band"><div class="shell email-band-inner"><div><p class="eyebrow">Stay in the loop</p><h2>Small-batch news,<br>sent occasionally.</h2></div><form class="newsletter-form" data-newsletter-form><label for="newsletter-email">Email address</label><div class="newsletter-row"><input id="newsletter-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="160" pattern="[^@ ]+@[^@ ]+[.][A-Za-z]{2,}" title="Enter a complete email address, such as name@example.com." placeholder="you@example.com" required><button class="button button-light" type="submit">Join the list</button></div><label class="consent-check"><input name="consent" type="checkbox" required><span>I agree to receive occasional promotions from Just B Natural. I can unsubscribe anytime.</span></label><p class="newsletter-status" data-newsletter-status aria-live="polite"></p></form></div></section>
-    <footer><div class="shell footer-grid"><div class="footer-brand"><a class="brand brand-light" href="index.html"><img class="brand-logo footer-logo" src="images/just-b-logo-192.webp" alt=""><span>JUST B<br>NATURAL</span></a><p>Handcrafted in Gatineau. For everyday rituals across Outaouais and nearby Ottawa.</p></div><div><h2>Explore</h2><a href="shop.html">All products</a><a href="artisan-soap.html">Artisan soaps</a><a href="sugar-scrubs.html">Sugar scrubs</a><a href="roller-oils.html">Botanical oils</a><a href="body-care.html">Body care</a><a href="home-linen.html">Home & linen</a><a href="faq.html">Ingredients & FAQ</a><a href="gift-sets.html" data-en="Gift sets" data-fr="Coffrets-cadeaux">Gift sets</a><a href="local-pickup.html">Pickup & delivery</a></div><div><h2>Connect</h2><a href="checkout.html">Request an order</a><a href="${STORE.instagramUrl}" target="_blank" rel="noreferrer">Follow @justb.naturals ↗</a><a href="mailto:${STORE.orderEmail}">${STORE.orderEmail}</a><a href="privacy.html">Privacy</a></div></div><div class="shell footer-bottom"><p>© 2026 ${STORE.name}.</p><p>For external use only unless otherwise stated.</p></div></footer>
+    <footer><div class="shell footer-grid"><div class="footer-brand"><a class="brand brand-light" href="index.html"><img class="brand-logo footer-logo" src="images/just-b-logo-192.webp" alt=""><span>JUST B<br>NATURAL</span></a><p>Handcrafted in Gatineau. For everyday rituals across Outaouais and nearby Ottawa.</p></div><div><h2>Explore</h2><a href="shop.html">All products</a><a href="artisan-soap.html">Artisan soaps</a><a href="special-requests.html">Special Requests</a><a href="sugar-scrubs.html">Sugar scrubs</a><a href="roller-oils.html">Botanical oils</a><a href="body-care.html">Body care</a><a href="home-linen.html">Home & linen</a><a href="faq.html">Ingredients & FAQ</a><a href="gift-sets.html" data-en="Gift sets" data-fr="Coffrets-cadeaux">Gift sets</a><a href="local-pickup.html">Pickup & delivery</a></div><div><h2>Connect</h2><a href="checkout.html">Request an order</a><a href="${STORE.instagramUrl}" target="_blank" rel="noreferrer">Follow @justb.naturals ↗</a><a href="mailto:${STORE.orderEmail}">${STORE.orderEmail}</a><a href="privacy.html">Privacy</a></div></div><div class="shell footer-bottom"><p>© 2026 ${STORE.name}.</p><p>For external use only unless otherwise stated.</p></div></footer>
     <button class="back-to-top" type="button" aria-label="Back to top">↑</button>`;
 }
 
@@ -447,7 +456,7 @@ function productCard(product) {
   return `<article class="product-card" data-product-id="${product.id}" style="--tone:${product.tone};--accent:${product.accent}">
     <a class="product-art" href="${productPageUrl(product)}" aria-label="View ${product.name}"><span class="art-ring"></span>${artMarkup(product)}<span class="image-hint">View product</span></a>
     <div class="product-copy">
-      <p class="product-kicker">${product.kicker}</p>
+      <p class="product-kicker">${storefrontCategory(product) === "special-requests" ? t("Special Requests","Demandes spéciales") : product.kicker}</p>
       <div class="product-title-row"><h2><a href="${productPageUrl(product)}">${product.name}</a></h2>${Number.isFinite(product.price) ? `<span class="product-price">${formatPrice(product.price)}</span>` : ""}</div>
       <p class="product-description">${product.cardDescription || product.description}</p>
       ${availability}
@@ -468,7 +477,7 @@ function activateImageFallbacks(scope = document) {
 
 function renderProductGrid(grid, products) {
   if (inventoryPending) return;
-  const matches = products.filter(product => isDiscoverable(product) && (!isProductUnavailable(product) || ((isNewArrival(product) || product.newRelease) && grid.matches('[data-category],[data-catalog="all"],[data-catalog="featured"],[data-related-products]'))));
+  const matches = products.filter(product => isDiscoverable(product) && (!isProductUnavailable(product) || ((isNewArrival(product) || product.newRelease || storefrontCategory(product) === "special-requests") && grid.matches('[data-category],[data-catalog="all"],[data-catalog="featured"],[data-related-products]'))));
   grid.innerHTML = matches.map(productCard).join("");
   grid.dataset.productIds = matches.map(product => product.id).join(",");
   const count = grid.closest("section")?.querySelector("[data-product-count]");
@@ -710,7 +719,7 @@ function orderItemMarkup(item) {
   const key = orderLineKey(item);
   return `<article class="order-list-item" data-order-item="${escapeHtml(key)}">
     <a href="${productPageUrl(product)}" aria-label="View ${product.name}"><img src="${product.image}" alt="" loading="lazy" style="${productImageStyle(product)}"></a>
-    <div class="order-item-copy"><h3><a href="${productPageUrl(product)}">${product.name}</a></h3><p>${t(CATEGORY_LABELS[product.category] || "Just B Natural")}${Number.isFinite(product.price) ? ` · ${formatPrice(product.price * item.quantity)}` : ""}</p>
+    <div class="order-item-copy"><h3><a href="${productPageUrl(product)}">${product.name}</a></h3><p>${t(CATEGORY_LABELS[storefrontCategory(product)] || "Just B Natural")}${Number.isFinite(product.price) ? ` · ${formatPrice(product.price * item.quantity)}` : ""}</p>
       <div class="order-item-controls"><div class="quantity-control" aria-label="Quantity for ${product.name}"><button type="button" data-order-quantity="-1" data-order-key="${escapeHtml(key)}" aria-label="Remove one ${product.name}">−</button><strong aria-live="polite">${item.quantity}</strong><button type="button" data-order-quantity="1" data-order-key="${escapeHtml(key)}" aria-label="Add one ${product.name}">+</button></div><button class="remove-order-item" type="button" data-order-remove="${escapeHtml(key)}">${t("Remove")}</button></div>
     </div>
   </article>`;
@@ -973,7 +982,7 @@ function initializeCatalogueFeatures() {
 
     const updateShopGrid = () => {
       const query = search?.value.trim().toLowerCase() || "";
-      const products = visibleProducts.filter(product => activeCategory === "all" || product.category === activeCategory);
+      const products = visibleProducts.filter(product => activeCategory === "all" || storefrontCategory(product) === activeCategory);
       const visibleMatches = selectAndSortProducts(products, query, activeCategory);
       renderProductGrid(shopGrid, visibleMatches);
       filterButtons.forEach(button => {
@@ -996,11 +1005,12 @@ function initializeCatalogueFeatures() {
     const category = categoryGrid.dataset.category;
     const updateCategoryGrid = () => {
       const query = search?.value.trim().toLowerCase() || "";
-      const products = visibleProducts.filter(product => product.category === category);
+      const products = visibleProducts.filter(product => storefrontCategory(product) === category);
       renderProductGrid(categoryGrid, selectAndSortProducts(products, query, category));
     };
     search?.addEventListener("input", updateCategoryGrid);
     sort?.addEventListener("change", updateCategoryGrid);
+    if (!sort) document.addEventListener("jbn:inventory-ready", updateCategoryGrid);
     updateCategoryGrid();
   }
 
@@ -1160,7 +1170,7 @@ function productTags(product) {
 }
 
 function relatedProducts(product) {
-  const matches = prioritizeProducts(visibleProducts.filter(item => item.category === product.category &&
+  const matches = prioritizeProducts(visibleProducts.filter(item => storefrontCategory(item) === storefrontCategory(product) &&
     item.id !== product.id && isDiscoverable(item) && ((!isProductUnavailable(item) && (product.category !== "artisan-soap" || item.availabilityStatus !== "preorder")) || isNewArrival(item))),{legacyOrder:product.category === "artisan-soap" ? ARTISAN_DISPLAY_ORDER : []});
   return product.category === "artisan-soap" ? matches : matches.slice(0, 3);
 }
@@ -1185,7 +1195,7 @@ function renderProductPage() {
   }
 
   const isGiftSet = product.category === "gift-sets";
-  const categoryUrl = isGiftSet ? "gift-sets.html#gift-collection" : `shop.html#${product.category}`;
+  const categoryUrl = storefrontCategory(product) === "special-requests" ? "special-requests.html" : isGiftSet ? "gift-sets.html#gift-collection" : `shop.html#${product.category}`;
   const guide = productGuidance(product);
   const productSections = Array.isArray(product.sections) && product.sections.length
     ? product.sections
@@ -1213,7 +1223,7 @@ function renderProductPage() {
   const beforeUsing = productSections.find(section => section.title === "Before using")?.paragraphs.join(" ") || product.safety || "Review the complete ingredient list before use. Stop use if irritation occurs. For external use only.";
   const availabilityText = productAvailabilityText(product);
   const stockMarkup = availabilityText ? `<p class="stock-status product-detail-stock${product.availabilityStatus === "preorder" ? " is-preorder" : ""}" data-stock-product="${product.id}">${productAvailabilityMarkup(product)}</p>` : `<p class="stock-status product-detail-stock" data-stock-product="${product.id}" hidden></p>`;
-  const categoryLabel = CATEGORY_LABELS[product.category] || "Just B Natural";
+  const categoryLabel = CATEGORY_LABELS[storefrontCategory(product)] || "Just B Natural";
   const ingredientsText = product.ingredients.join(" ");
   const tags = productTags(product);
   const useDetailsOpen = window.matchMedia("(max-width: 620px)").matches ? "" : " open";
@@ -1261,7 +1271,7 @@ function renderProductPage() {
     </section>`}
     <section class="related-products section shell" hidden>
       <div class="section-heading"><div><p class="eyebrow">You may also like</p><h2>More from ${categoryLabel}</h2></div><a class="text-link" href="${categoryUrl}">View category <span>→</span></a></div>
-      <div class="product-grid" data-related-products ${product.category === "artisan-soap" ? 'data-related-soaps role="region" aria-label="Artisan soaps / Savons artisanaux" tabindex="0"' : ""}></div>
+      <div class="product-grid" data-related-products ${storefrontCategory(product) === "artisan-soap" ? 'data-related-soaps role="region" aria-label="Artisan soaps / Savons artisanaux" tabindex="0"' : ""}></div>
     </section>`;
   activateImageFallbacks(mount);
 }
@@ -1625,7 +1635,7 @@ loadInventory();
 function renderCampaignProducts(){
   const grid=document.querySelector('[data-campaign-products]');
   if(!grid)return;
-  const products=prioritizeProducts(visibleProducts.filter(p=>p.category==='artisan-soap'&&!isProductUnavailable(p)&&p.availabilityStatus!=='preorder'),{legacyOrder:ARTISAN_DISPLAY_ORDER});
+  const products=prioritizeProducts(visibleProducts.filter(p=>storefrontCategory(p)==='artisan-soap'&&!isProductUnavailable(p)&&p.availabilityStatus!=='preorder'),{legacyOrder:ARTISAN_DISPLAY_ORDER});
   renderProductGrid(grid,products);
   const stock=document.querySelector('[data-campaign-stock-note]');
   if(stock){stock.hidden=products.length>0;stock.textContent=products.length?'':t('No soaps are available right now. Please check back soon.','Aucun savon disponible en ce moment. Revenez bientôt.');}

@@ -9,7 +9,7 @@ export function cartSuggestions(products,records,cart,config,families,now=new Da
  const chosen=products.filter(p=>ids.has(p.id)),tags=new Set(chosen.flatMap(families));
  const gentle=chosen.length>0&&chosen.every(p=>families(p).includes('unscented'));
  const pair=pricing.active&&pricing.eligibleQuantity%2===1;
- const candidates=products.filter(p=>{const r=inventory.get(p.id);return !ids.has(p.id)&&r&&r.active!==false&&r.availabilityStatus!=='preorder'&&r.availabilityStatus!=='unavailable'&&(r.stock===null||Number.isInteger(r.stock)&&r.stock>0)&&Number.isInteger(r.priceCents)&&r.priceCents>=0&&(!gentle||families(p).includes('unscented'));}).map(p=>{
+ const candidates=products.filter(p=>{const r=inventory.get(p.id);return p.shopCategory!=="special-requests"&&!ids.has(p.id)&&r&&r.active!==false&&r.availabilityStatus!=='preorder'&&r.availabilityStatus!=='unavailable'&&(r.stock===null||Number.isInteger(r.stock)&&r.stock>0)&&Number.isInteger(r.priceCents)&&r.priceCents>=0&&(!gentle||families(p).includes('unscented'));}).map(p=>{
   const overlap=families(p).filter(tag=>tags.has(tag)).length;
   const soap=p.category==='artisan-soap';
   const score=(pair&&soap?100:0)+overlap*5+(!pair&&chosen.some(c=>c.category==='artisan-soap')&&p.category==='body-care'?15:0)+(!chosen.some(c=>c.category===p.category)?3:0);

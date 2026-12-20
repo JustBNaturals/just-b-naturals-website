@@ -146,3 +146,22 @@
   body[data-page="home"] .order-steps strong { font-size: 19px; }
   body[data-page="home"] .order-steps p { margin-top: 4px; }
 }
+
+/* Customer-requested scents: a sixth category, in the same visual family. */
+#home-category-carousel .category-special {
+  background: #e1c4b9;
+  --category-color: #d3b2a5;
+  --category-tint: #e8d8cf;
+}
+@media (min-width: 1051px) {
+  #home-category-carousel { grid-template-columns: repeat(6,minmax(0,1fr)); }
+  #home-category-carousel .category-card:nth-child(n) { grid-column: auto; padding-inline: 10px; }
+  #home-category-carousel .category-card h3 { font-size: clamp(18px,1.6vw,24px); }
+}
+@media (min-width: 741px) and (max-width: 1050px) {
+  #home-category-carousel { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  #home-category-carousel .category-card:nth-child(n) { grid-column: auto; width: 100%; padding-inline: 10px; }
+}
+@media (max-width: 740px) {
+  body[data-page="home"] #home-category-carousel .category-special { background: var(--paper); }
+}

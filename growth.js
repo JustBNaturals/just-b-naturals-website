@@ -1,5 +1,5 @@
 import {priceOrder} from './promotion.js';
-import {cartSuggestions} from './recommendations.js';
+import {cartSuggestions} from './recommendations.js?v=20261220-special';
 export function scentFamilies(product){
  if(product.scentFamilies)return product.scentFamilies;
  const text=[product.name,...(product.ingredients||[])].join(' ').toLowerCase();
@@ -52,7 +52,7 @@ export function initializeGrowth(api){
  const gifts=document.querySelector('[data-gift-sets]');
  function renderGifts(){
   if(!gifts)return;const sets=[{key:'duo',title:t('A soap duo','Un duo de savons'),categories:['artisan-soap','artisan-soap']},{key:'soft',title:t('Soap & a little softness','Savon et douceur'),categories:['artisan-soap','body-care']},{key:'ritual',title:t('An everyday ritual','Un rituel quotidien'),categories:['artisan-soap','sugar-scrubs']}];
-  gifts.innerHTML=sets.map(set=>{const chosen=[];for(const category of set.categories){const p=products.find(p=>p.category===category&&available(p)&&!chosen.some(x=>x.id===p.id));if(p)chosen.push(p);}if(chosen.length!==set.categories.length)return '';
+  gifts.innerHTML=sets.map(set=>{const chosen=[];for(const category of set.categories){const p=products.find(p=>p.category===category&&p.shopCategory!=="special-requests"&&available(p)&&!chosen.some(x=>x.id===p.id));if(p)chosen.push(p);}if(chosen.length!==set.categories.length)return '';
    const result=priceOrder(chosen.map(p=>({id:p.id,quantity:1,priceCents:inventory.get(p.id).priceCents})),api.config());return `<article class="gift-set"><div class="gift-set-images">${chosen.map(p=>`<a href="product-${encodeURIComponent(p.id)}.html"><img src="${escape(p.image)}" alt="${escape(p.name)}" loading="lazy"></a>`).join('')}</div><h2>${set.title}</h2><p>${chosen.map(p=>escape(p.name)).join(' + ')}</p><strong>${format(result.itemSubtotalCents)}</strong><button class="button button-dark" type="button" data-gift-add="${chosen.map(p=>p.id).join(',')}">${t('Add this combination','Ajouter cet ensemble')}</button><p role="status" data-gift-status></p></article>`;}).join('')||`<p>${t('New combinations will appear when products are available.','Les ensembles apparaîtront selon les produits disponibles.')}</p>`;
  }
  gifts?.addEventListener('click',e=>{const b=e.target.closest('[data-gift-add]');if(!b)return;const ids=b.dataset.giftAdd.split(',');const valid=ids.every(id=>{const p=products.find(p=>p.id===id);return available(p)&&(!Number.isInteger(p.stock)||p.stock>(api.cart().find(i=>i.id===id)?.quantity||0));});if(!valid){b.closest('article').querySelector('[data-gift-status]').textContent=t('Please check your cart quantities first.','Vérifiez les quantités au panier.');return;}ids.forEach(id=>api.add(id));track('gift_added');b.closest('article').querySelector('[data-gift-status]').textContent=t('Added to your cart.','Ajouté au panier.');});
