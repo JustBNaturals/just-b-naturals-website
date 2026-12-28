@@ -142,6 +142,9 @@ async function openInventory(key) {
   sessionStorage.setItem("jbn-inventory-key", inventoryKey);
   loginForm.hidden = true;
   manager.hidden = false;
+  import("./markets.js?v=20261228-market").then(({openMarkets})=>openMarkets(authorizedFetch)).catch(()=>{
+    document.querySelector('[data-market-report]').textContent="The market guide could not load. Please refresh to try again.";
+  });
   loginStatus.textContent = "";
   import("./review-admin.js?v=20261218-approval-email").then(module=>module.openReviewAdmin({fetcher:authorizedFetch,catalog})).catch(()=>{saveStatus.textContent="Review manager could not load; refresh to try again.";});
   import("./business-admin.js?v=20261017-portal").then(module=>module.openBusinessAdmin({fetcher:authorizedFetch,catalog})).catch(()=>{saveStatus.textContent="Inventory is ready. Business tools could not load; refresh to try again.";});

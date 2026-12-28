@@ -1,0 +1,10 @@
+.gift-heading { background:#e7eddf; padding:clamp(32px,5vw,70px) 0; text-align:center }
+.gift-heading h1 { font:500 clamp(40px,6vw,74px)/1.05 Newsreader,Georgia,serif; letter-spacing:-.04em; margin:0 0 14px }
+.gift-heading p:not(.eyebrow) { max-width:54ch; margin:0 auto; line-height:1.65; text-wrap:pretty }
+.gift-heading .hero-actions { display:flex; justify-content:center; align-items:center; gap:16px 24px; margin-top:24px; flex-flow:row wrap }
+.gift-collection { scroll-margin-top:8rem }
+.gift-collection + .gift-collection { padding-top:0 }
+.gift-collection .product-image { object-position:50% 61% }
+.gift-photo-note { display:block; font-size:.8rem; color:#695a49; margin-bottom:.6rem }
+.gift-collection [hidden] { display:none!important }
+@media(min-width:900px) { #small-gifts .featured-carousel > .product-card { flex-basis:calc((100% - 48px)/3) } }

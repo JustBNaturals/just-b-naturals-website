@@ -7,6 +7,7 @@
   <title>Inventory | Just B Natural</title>
   <link rel="stylesheet" href="styles.min.css?v=20261220-soap-scents">
   <link rel="stylesheet" href="inventory.css?v=20261017-dashboard">
+  <link rel="stylesheet" href="markets.css?v=20261228-market">
   <link rel="stylesheet" href="reviews.css?v=20261218-review-grid">
 </head>
 <body class="inventory-page">
@@ -18,7 +19,7 @@
     <section class="inventory-intro">
       <p class="eyebrow">Private stock manager</p>
       <h1>Your shop, at a glance.</h1>
-      <p>Check how the shop is doing, then update products below. Your changes go live when you save.</p><nav class="inventory-shortcuts" aria-label="Manager sections"><a href="#shop-overview">Shop overview</a><a href="#review-manager">Customer reviews ↓</a><a href="#stock-manager">Edit stock & prices ↓</a></nav>
+      <p>Check how the shop is doing, then update products below. Your changes go live when you save.</p><nav class="inventory-shortcuts" aria-label="Manager sections"><a href="#shop-overview">Shop overview</a><a href="#artisan-markets">Artisan markets ↓</a><a href="#review-manager">Customer reviews ↓</a><a href="#stock-manager">Edit stock & prices ↓</a></nav>
     </section>
 
     <form class="inventory-login" data-inventory-login>
@@ -28,6 +29,10 @@
     </form>
 
     <section class="inventory-manager" data-inventory-manager hidden>
+      <details id="artisan-markets">
+        <summary><strong>Local artisan markets</strong><span>Dates, booth fees &amp; booking contacts</span></summary>
+        <div data-market-report></div>
+      </details>
       <details class="inventory-guide">
         <summary>How stock updates work</summary>
         <p><b>Available now</b> lets customers order whenever stock is above 0. <b>Next batch available</b> shows the ready date and allows advance orders. Setting stock to <b>0</b> automatically shows Out of stock.</p>
@@ -51,6 +56,6 @@
     </section>
     <div class="inventory-save-toast" data-inventory-toast role="status" aria-live="polite" hidden><strong>Saved. It’s live! ✓</strong><span>The shop now has your latest inventory.</span></div>
   </main>
-  <script src="fr.js?v=20261220-soap-scents" defer></script><script src="inventory.js?v=20261218-approval-email"></script>
+  <script src="fr.js?v=20261228-market" defer></script><script src="inventory.js?v=20261228-market"></script>
 </body>
 </html>

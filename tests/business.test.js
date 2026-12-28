@@ -33,3 +33,51 @@ test('arranged delivery or pickup saves a request without an address or a fabric
     assert(sent.some(message=>message.htmlContent.includes('À confirmer avant le paiement')));
   }finally{db.close()}
 }));
+
+test('recent picks expose only available product IDs from recent paid sales, with an honest cart fallback',async()=>{
+ const {db,env}=setup();
+ try {
+   const get=async()=>await(await worker.fetch(request('/api/recent-picks'),env)).json();
+   assert.deepEqual(await get(),{kind:'cart',ids:[]});
+   const first='matcha-lavender-soap',other='rosemary-sage-soap';
+   const sale=(id,status,product,when='-1 day')=>db.prepare("INSERT INTO campaign_orders(order_id,status,order_json,created_at,retained_pairs) VALUES (?,?,?,datetime('now',?),0)")
+     .run(id,status,JSON.stringify({customer:'Not for the public',items:[{id:product,quantity:5,name:'Not for display'}]}),when);
+   for(const status of ['confirmed','pending','refunded','cancelled','partial_refund'])sale(status,status,other);
+   sale('old','paid',other,'-31 days');
+   await worker.fetch(request('/api/metrics',{event:'add_to_cart',productId:other}),env);
+   assert.deepEqual(await get(),{kind:'cart',ids:[other]});
+   sale('paid','paid',first);
+   sale('complete','completed',first);
+   assert.deepEqual(await get(),{kind:'purchased',ids:[first]});
+   db.prepare('UPDATE inventory SET stock_count=0 WHERE product_id=?').run(first);
+   assert.deepEqual(await get(),{kind:'cart',ids:[other]});
+   sale('new','completed',other);
+   assert.deepEqual(await get(),{kind:'purchased',ids:[other]});
+   db.exec('UPDATE inventory SET is_active=0');
+   assert.deepEqual(await get(),{kind:'cart',ids:[]});
+   assert.equal((await worker.fetch(request('/api/recent-picks',{}),env)).status,405);
+ }finally{db.close();}
+});
+test('market report and booking updates require manager access, validate fields and stay out of the storefront',async()=>{
+ const {db,env}=setup();
+ try {
+   const path='/api/business/markets';
+   const get=async()=>await worker.fetch(request(path+'?lang=fr',undefined,true),env);
+   assert.equal((await worker.fetch(request(path),env)).status,401);
+   const response=await get();
+   assert.equal(response.headers.get('Cache-Control'),'no-store');
+   const {events,progress}=await response.json();
+   assert.equal(progress.length,0);
+   assert.ok(events.length>=8&&events.every(e=>e.name&&e.email&&e.cost>0&&e.sources.length&&e.reputation&&(e.end||e.expiry)));
+   assert.ok(events.some(e=>e.price.includes('jour')));
+   const data={id:events[0].id,notes:'Private test notes',feeCents:5000,visitors:180,date:'2027-06-12',status:'booked'};
+   const save=async update=>await worker.fetch(request(path,{...data,...update},true),env);
+   assert.equal((await worker.fetch(request(path,data),env)).status,401);
+   for(const bad of [{id:'unknown'},{status:'invalid'},{date:'2027-02-30'},{feeCents:-10},{visitors:0.75},{notes:'x'.repeat(1501)}])assert.equal((await save(bad)).status,400);
+   assert.equal((await save({})).status,200);
+   assert.equal((await save({status:'contacted'})).status,200);
+   const rows=(await(await get()).json()).progress;
+   assert.deepEqual(rows,[{market_id:data.id,status:'contacted',notes:data.notes,fee_cents:5000,daily_visitors:180,market_date:data.date}]);
+   for(const route of ['/api/storefront','/api/reviews','/api/recent-picks'])assert.doesNotMatch(await(await worker.fetch(request(route),env)).text(),/Private test notes|market_progress/);
+ }finally{db.close();}
+});

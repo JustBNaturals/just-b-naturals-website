@@ -1,9 +1,9 @@
 import { productTitleMarkup } from "./product-title.js?v=20261220-soap-scents";
-import { initializeGrowth, scentFamilies } from "./growth.js?v=20261220-soap-scents";
+import { initializeGrowth, scentFamilies } from "./growth.js?v=20261228-market";
 import { isNewArrival, isDiscoverable, prioritizeProducts, rankFeatured, storefrontCategory } from "./product-priority.js?v=20261220-special";
-import { PRODUCTS } from "./product-data.js?v=20261220-soap-scents";
+import { PRODUCTS } from "./product-data.js?v=20261228-market";
 import { LOCAL_DELIVERY_MAX_KM, LOCAL_DELIVERY_FEE_CENTS, FREE_DELIVERY_THRESHOLD_CENTS } from "./delivery.js";
-import "./fr.js?v=20261220-soap-scents";
+import "./fr.js?v=20261228-market";
 import { CAMPAIGN_DEFAULTS, campaignActive, isThankYouCode, priceOrder } from "./promotion.js?v=bonus10";
 import { campaignLanguage, t, initializeCampaignLanguage, campaignHero, campaignPopup, octoberHomeCard, awarenessContent } from "./campaign-ui.js?v=20261016-natural-fade";
 let growthTools = null;
@@ -499,7 +499,7 @@ function featuredProducts() {
   return rankFeatured(visibleProducts);
 }
 
-export function initializeFeaturedCarousel(grid) {
+function initializeFeaturedCarousel(grid) {
   if (typeof grid._featuredCarouselCleanup === "function") grid._featuredCarouselCleanup();
   grid.classList.add("featured-carousel");
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -1481,12 +1481,6 @@ function initializeScrollLife() {
   }
 }
 
-export function holidayGifts() {
-  return PRODUCTS.filter(p => (p.holiday || p.category === "gift-sets") &&
-    !p.unlisted && !isProductUnavailable(p) && Number.isFinite(p.price))
-    .sort((a,b) => a.price - b.price);
-}
-
 function refreshGiftCards() {
   document.querySelectorAll("[data-inventory-gift-grid]").forEach(grid => {
     grid._featuredCarouselCleanup?.();
@@ -1498,8 +1492,32 @@ function refreshGiftCards() {
     });
     grid.hidden = available === 0;
     grid.nextElementSibling.hidden = available > 0;
-    if (grid.hasAttribute("data-stocking-carousel")) initializeFeaturedCarousel(grid);
+    if (grid.hasAttribute("data-small-gifts")) initializeFeaturedCarousel(grid);
   });
+}
+
+async function showRecentPicks(inventory) {
+  const section=document.querySelector('[data-recent-picks]');
+  if(!section||!inventory.size)return;
+  try {
+    const response=await fetch('/api/recent-picks',{cache:'no-store'});
+    if(!response.ok)return;
+    const {kind,ids}=await response.json();
+    if(!['purchased','cart'].includes(kind)||!Array.isArray(ids))return;
+    const picks=[...new Set(ids)].map(id=>visibleProducts.find(p=>p.id===id))
+      .filter(p=>p&&inventory.has(p.id)&&isDiscoverable(p)&&!isProductUnavailable(p)&&
+        p.availabilityStatus!=='preorder'&&storefrontCategory(p)!=='special-requests'&&p.image&&Number.isFinite(p.price));
+    if(!picks.length)return;
+    const title=kind==='purchased'?t('Recently purchased','Achats récents'):t('Recently added to carts','Ajouts récents aux paniers');
+    const cards=picks.map(p=>`<li><a href="${productPageUrl(p)}">
+      <img src="${escapeHtml(p.image)}" alt="" width="62" height="66" loading="lazy">
+      <span>${productTitleMarkup(p.name,Boolean(p.nameFr))}<small>${formatPrice(p.price)}</small></span>
+    </a></li>`).join('');
+    section.innerHTML=`<div class="picks-title"><h2 id="recent-title">${title}</h2>
+      <span>${t('In the last 30 days','Au cours des 30 derniers jours')}</span></div>
+      <ul tabindex="0" aria-labelledby="recent-title">${cards}</ul>`;
+    section.hidden=false;
+  }catch { /* Keep shopping available even when activity data cannot be read. */ }
 }
 
 async function loadInventory() {
@@ -1522,6 +1540,7 @@ async function loadInventory() {
     product.availability = productAvailabilityText(product);
   });
   inventoryPending = false;
+  showRecentPicks(inventory);
   document.dispatchEvent(new Event("jbn:inventory-ready"));
   const catalogueSort = document.querySelector("[data-product-sort]");
   if (catalogueSort) catalogueSort.dispatchEvent(new Event("change"));

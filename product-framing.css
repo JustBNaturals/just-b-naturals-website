@@ -1,0 +1,19 @@
+/* Frame the actual gifts and bars inside their original product photographs.
+   Match the clip to the zoom so thumbnails without a wrapper stay inside their box. */
+img[src$="/gift-soap-duo-20261113.webp"] { --frame-y:64%; --frame-size:.56; --frame-x:25% }
+img[src$="/gift-soap-trio.webp"] { --frame-y:39%; --frame-x:86%; --frame-size:.42 }
+img[src$="/gift-soap-quartet.webp"] { --frame-y:76%; --frame-size:.57 }
+img[src$="/gift-soap-and-scrub.webp"] { --frame-y:91%; --frame-size:.67 }
+img[src$="/gift-complete-care.webp"] { --frame-y:73%; --frame-size:.78 }
+img[src$="/odds-n-ends-20261113.webp"] { --frame-y:83%; --frame-size:.69 }
+img[src$="/pocket-ritual-20261113.webp"] { --frame-y:88%; --frame-size:.74 }
+img[src$="/grinch-soap-20261105.webp"] { --frame-y:74%; --frame-size:.73 }
+img[src$="/little-thank-you-20261123.webp"] { --frame-y:65%; --frame-size:.84 }
+img:is([src*="images/christmas/"],[src$="/grinch-soap-20261105.webp"]) {
+  --x-cut:calc(var(--frame-x,50%) * (1 - var(--frame-size,1)));
+  --y-cut:calc(var(--frame-y,50%) * (1 - var(--frame-size,1)));
+  object-position:var(--frame-x,50%) var(--frame-y,50%)!important;
+  transform-origin:var(--frame-x,50%) var(--frame-y,50%)!important;
+  transform:scale(calc(1 / var(--frame-size,1)))!important;
+  clip-path:inset(var(--y-cut) calc(100% - var(--frame-size,1)*100% - var(--x-cut)) calc(100% - var(--frame-size,1)*100% - var(--y-cut)) var(--x-cut));
+}

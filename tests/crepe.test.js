@@ -6,13 +6,15 @@ import {DatabaseSync} from 'node:sqlite';
 import {PRODUCTS} from '../product-data.js';
 import * as promotion from '../promotion.js';
 import * as delivery from '../delivery.js';
+import * as priority from '../product-priority.js';
+import {productTitleMarkup} from '../product-title.js';
 import worker from '../worker/index.js';
 
 function render(french) {
   const mount={innerHTML:'',querySelector:()=>null,querySelectorAll:()=>[]};
-  const context={PRODUCTS:structuredClone(PRODUCTS),...promotion,...delivery,console,URLSearchParams,Intl,Date,Map,Set,JSON,Math,Number,String,Array,Boolean,encodeURIComponent,decodeURIComponent,setTimeout,clearTimeout,
+  const context={PRODUCTS:structuredClone(PRODUCTS),...promotion,...delivery,...priority,productTitleMarkup,Event,console,URLSearchParams,Intl,Date,Map,Set,JSON,Math,Number,String,Array,Boolean,encodeURIComponent,decodeURIComponent,setTimeout,clearTimeout,
     location:{search:french?'?lang=fr':''},localStorage:{getItem:()=>null,setItem(){}},
-    document:{documentElement:{classList:{add(){}}},body:{dataset:{productId:'sourdough-crepe-mix'}},cookie:'',querySelector:selector=>selector==='[data-product-page]'?mount:null,querySelectorAll:()=>[],addEventListener(){}},
+    document:{documentElement:{classList:{add(){}}},body:{dataset:{productId:'sourdough-crepe-mix'}},cookie:'',dispatchEvent(){},querySelector:selector=>selector==='[data-product-page]'?mount:null,querySelectorAll:()=>[],addEventListener(){}},
     window:{location:{protocol:'https:'},matchMedia:()=>({matches:false})},campaignLanguage:french?'fr':'en',t:(en,fr)=>french?(fr||en):en};
   vm.createContext(context);
   vm.runInContext(readFileSync(new URL('../fr.js',import.meta.url),'utf8'),context);

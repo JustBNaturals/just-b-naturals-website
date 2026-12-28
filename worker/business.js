@@ -1,3 +1,4 @@
+import {marketReport} from './markets.js';
 // Additive business tables. No existing stock or order rows are migrated or deleted.
 const initialized=new WeakSet();
 export async function ensureBusiness(db){
@@ -56,15 +57,43 @@ export async function changeOrderStatus(db,{orderId,status,retainedPairs,restock
  await db.batch(statements);
  return {ok:true};
 }
+// Aggregate inside D1. No order identifiers, baskets, quantities, customer data or timestamps leave it.
+async function recentPicks(db,names){
+ const ids=async sql=>{
+   const rows=(await db.prepare(sql).all()).results||[];
+   return rows.map(row=>row.product_id).filter(id=>Object.hasOwn(names,id)).slice(0,8);
+ };
+ const available="i.is_active=1 AND COALESCE(i.availability_status,'available')='available' AND (i.stock_count IS NULL OR i.stock_count>0)";
+ const purchased=await ids(`SELECT i.product_id
+   FROM campaign_orders AS o
+   JOIN json_each(CASE WHEN json_valid(o.order_json) THEN o.order_json ELSE '{}' END,'$.items') AS item
+   JOIN inventory AS i ON i.product_id=json_extract(item.value,'$.id')
+   WHERE o.status IN ('paid','completed') AND o.created_at>=date('now','-29 days')
+     AND datetime(o.created_at)<=datetime('now') AND ${available}
+   GROUP BY i.product_id ORDER BY MAX(date(o.created_at)) DESC, COUNT(*) DESC, i.product_id`);
+ if(purchased.length)return {kind:'purchased',ids:purchased};
+ // An order request is never treated as a sale. Label actual cart activity separately.
+ const cart=await ids(`SELECT i.product_id FROM business_metrics AS m
+   JOIN inventory AS i ON i.product_id=m.product_id
+   WHERE m.event='add_to_cart' AND m.day BETWEEN date('now','-29 days') AND date('now') AND ${available}
+   GROUP BY i.product_id HAVING SUM(m.count)>0 ORDER BY MAX(m.day) DESC, SUM(m.count) DESC, i.product_id`);
+ return {kind:'cart',ids:cart};
+}
+
 export function sameOrigin(request){const origin=request.headers.get('Origin');return !origin||origin===new URL(request.url).origin;}
 export async function businessRoute(request,env,h){
  const path=new URL(request.url).pathname;const db=env.INVENTORY_DB;
- const publicRoute=['/api/storefront','/api/metrics'].includes(path);
+ const publicRoute=['/api/storefront','/api/metrics','/api/recent-picks'].includes(path);
  if(!publicRoute&&!path.startsWith('/api/business/'))return null;
  if(!sameOrigin(request))return h.json({error:'Request not allowed.'},403);
  if(!publicRoute&&!await h.auth(request,env))return h.json({error:'Open the private stock manager first.'},401);
  try{
+  if(path==='/api/business/markets')return await marketReport(request,db,h.json);
   await ensureBusiness(db);
+  if(path==='/api/recent-picks'){
+   if(request.method!=='GET')return h.json({error:'Method not allowed.'},405);
+   return h.json(await recentPicks(db,h.publicNames||h.names));
+  }
   if(path==='/api/storefront'&&request.method==='GET'){
    const details=await db.prepare('SELECT product_id,size_label FROM business_details').all();
    const reviews=await db.prepare('SELECT id,author,quote_en,quote_fr FROM business_reviews WHERE published=1 AND permission=1 ORDER BY id DESC LIMIT 6').all();

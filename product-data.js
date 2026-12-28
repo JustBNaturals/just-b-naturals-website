@@ -1329,8 +1329,8 @@ export const PRODUCTS = [
     "category": "home-linen",
     "name": "Solid Dish Soap Set (Lemon)",
     "kicker": "Just B Clean",
-    "description": "Lemon-scented solid dish soap and a bamboo dish brush in festive gift packaging. The soap is made with plant-based oils. Let the soap and brush dry between uses.",
-    "cardDescription": "Lemon-scented solid dish soap and a bamboo dish brush in festive gift packaging.",
+    "description": "Lemon-scented solid dish soap and a bamboo dish brush in gift packaging. The soap is made with plant-based oils. Let the soap and brush dry between uses.",
+    "cardDescription": "Lemon-scented solid dish soap and a bamboo dish brush in gift packaging.",
     "ingredients": [
       "Saponified Oils (Organic Coconut Oil, Olive Oil, Castor Oil), Stearic Acid, Citric Acid, Lemon Essential Oil."
     ],
@@ -1338,7 +1338,7 @@ export const PRODUCTS = [
       {
         "title": "About this product",
         "paragraphs": [
-          "Lemon-scented solid dish soap and a bamboo dish brush in festive gift packaging. The soap is made with plant-based oils. Let the soap and brush dry between uses."
+          "Lemon-scented solid dish soap and a bamboo dish brush in gift packaging. The soap is made with plant-based oils. Let the soap and brush dry between uses."
         ]
       },
       {
@@ -1357,7 +1357,7 @@ export const PRODUCTS = [
     "availability": null,
     "price": 20,
     "stock": null,
-    "image": "images/christmas/solid-dish-soap.webp",
+    "image": "images/catalog/solid-dish-soap.webp",
     "imageNote": null,
     "art": "spray",
     "tone": "#d9ded7",
@@ -1399,7 +1399,7 @@ export const PRODUCTS = [
     "availabilityStatus": "available",
     "price": 12,
     "stock": null,
-    "image": "images/christmas/sourdough-crepe-mix-20261113.webp",
+    "image": "images/catalog/sourdough-crepe-mix-20261104.webp",
     "imageNote": null,
     "art": "jar",
     "tone": "#e8ddcc",
@@ -1851,10 +1851,10 @@ export const PRODUCTS = [
   {
     "id": "grinch-soap",
     "category": "artisan-soap",
-    "name": "Grinch – Mistletoe (Fir, Cedarwood, Orange & Rosemary)",
+    "name": "Mistletoe (Fir, Cedarwood, Orange & Rosemary)",
     "kicker": "Just B Clean",
-    "description": "A festive artisan soap inspired by evergreen forests and holiday traditions. Rich natural greens and cheerful seasonal colours create a playful appearance, while the fresh blend of fir needle, cedarwood, orange, and rosemary evokes the scent of winter woodlands. Creamy lather and nourishing oils leave skin feeling soft, refreshed, and cared for.",
-    "cardDescription": "A festive artisan soap inspired by evergreen forests and holiday traditions. Rich natural greens and cheerful seasonal colours create a playful appearance, while the fresh blend of fir needle, cedarwood, orange, and rosemary evokes the scent of winter woodlands. Creamy lather and nourishing oils leave skin feeling soft, refreshed, and cared for.",
+    "description": "An artisan soap inspired by evergreen forests. The fresh blend of fir needle, cedarwood, orange, and rosemary evokes the scent of winter woodlands. Creamy lather and nourishing oils leave skin feeling soft, refreshed, and cared for.",
+    "cardDescription": "An artisan soap inspired by evergreen forests. The fresh blend of fir needle, cedarwood, orange, and rosemary evokes the scent of winter woodlands. Creamy lather and nourishing oils leave skin feeling soft, refreshed, and cared for.",
     "ingredients": [
       "Saponified Oils (Organic Olive Oil, Shea Butter, Organic Coconut Oil, Castor Oil), Organic Coconut Milk, Steam-Distilled Essential Oils (Fir Needle, Cedarwood, Orange, Rosemary), Madder Root Powder, Kaolin Clay, Purple Clay, Chlorella, French Green Clay."
     ],
@@ -1862,7 +1862,7 @@ export const PRODUCTS = [
       {
         "title": "About this product",
         "paragraphs": [
-          "A festive artisan soap inspired by evergreen forests and holiday traditions. Rich natural greens and cheerful seasonal colours create a playful appearance, while the fresh blend of fir needle, cedarwood, orange, and rosemary evokes the scent of winter woodlands. Creamy lather and nourishing oils leave skin feeling soft, refreshed, and cared for."
+          "An artisan soap inspired by evergreen forests. The fresh blend of fir needle, cedarwood, orange, and rosemary evokes the scent of winter woodlands. Creamy lather and nourishing oils leave skin feeling soft, refreshed, and cared for."
         ]
       }
     ],
@@ -1879,7 +1879,7 @@ export const PRODUCTS = [
     "tone": "#ded2bf",
     "accent": "#745f47",
     "featured": true,
-    "nameFr": "Grinch – Gui (Sapin, bois de cèdre, orange et romarin)"
+    "nameFr": "Gui (Sapin, bois de cèdre, orange et romarin)"
   },
   {
     "id": "brume-soap",
@@ -2011,7 +2011,7 @@ export const PRODUCTS = [
     "price": 25,
     "stock": null,
     "requiresPrice": true,
-    "image": "images/christmas/menthol-shower-steamer-20261113.webp",
+    "image": "images/menthol-shower-steamers.jpg",
     "art": "bar",
     "tone": "#e8e1d4",
     "accent": "#756a56",
@@ -2021,8 +2021,8 @@ export const PRODUCTS = [
   {
     "id": "gift-soap-duo",
     "category": "gift-sets",
-    "name": "Under the Tree Soap Duo",
-    "kicker": "Christmas Gift Set",
+    "name": "Artisan Soap Duo",
+    "kicker": "Gift Set",
     "description": "Two handmade soaps and a sisal soap bag in a ribbon-tied gift box.",
     "cardDescription": "Two handmade soaps and a sisal soap bag in a ribbon-tied gift box.",
     "ingredients": [],
@@ -2040,9 +2040,9 @@ export const PRODUCTS = [
     "id": "gift-soap-trio",
     "category": "gift-sets",
     "name": "Winter Soap Trio",
-    "kicker": "Christmas Gift Set",
-    "description": "Three handmade soaps and a sisal soap bag in a Christmas gift box.",
-    "cardDescription": "Three handmade soaps and a sisal soap bag in a Christmas gift box.",
+    "kicker": "Gift Set",
+    "description": "Three handmade soaps and a sisal soap bag in a gift box.",
+    "cardDescription": "Three handmade soaps and a sisal soap bag in a gift box.",
     "ingredients": [],
     "price": 32,
     "stock": null,
@@ -2058,7 +2058,7 @@ export const PRODUCTS = [
     "id": "gift-soap-quartet",
     "category": "gift-sets",
     "name": "Fireside Soap Quartet",
-    "kicker": "Christmas Gift Set",
+    "kicker": "Gift Set",
     "description": "Four handmade soaps and a sisal soap bag, packed together for gifting.",
     "cardDescription": "Four handmade soaps and a sisal soap bag, packed together for gifting.",
     "ingredients": [],
@@ -2076,9 +2076,9 @@ export const PRODUCTS = [
     "id": "gift-soap-and-scrub",
     "category": "gift-sets",
     "name": "Winter Glow Soap & Scrub",
-    "kicker": "Christmas Gift Set",
-    "description": "One artisan soap and one sugar body scrub, paired in festive gift packaging.",
-    "cardDescription": "One artisan soap and one sugar body scrub, paired in festive gift packaging.",
+    "kicker": "Gift Set",
+    "description": "One artisan soap and one sugar body scrub, paired in gift packaging.",
+    "cardDescription": "One artisan soap and one sugar body scrub, paired in gift packaging.",
     "ingredients": [],
     "price": 32,
     "stock": null,
@@ -2094,7 +2094,7 @@ export const PRODUCTS = [
     "id": "gift-soap-and-roll-on",
     "category": "gift-sets",
     "name": "The Pocket Ritual Gift Set",
-    "kicker": "Christmas Gift Set",
+    "kicker": "Gift Set",
     "description": "Two artisan soaps and one botanical roll-on oil in a ready-to-give set.",
     "cardDescription": "Two artisan soaps and one botanical roll-on oil in a ready-to-give set.",
     "ingredients": [],
@@ -2112,7 +2112,7 @@ export const PRODUCTS = [
     "id": "gift-complete-care",
     "category": "gift-sets",
     "name": "The Winter Ritual Gift Set",
-    "kicker": "Christmas Gift Set",
+    "kicker": "Gift Set",
     "description": "Two artisan soaps, one whipped tallow, one sugar scrub and two botanical roll-on oils in a ribbon-tied gift bag.",
     "cardDescription": "Two artisan soaps, one whipped tallow, one sugar scrub and two botanical roll-on oils in a ribbon-tied gift bag.",
     "ingredients": [],
@@ -2130,9 +2130,9 @@ export const PRODUCTS = [
     "id": "gift-little-thank-you",
     "category": "gift-sets",
     "name": "A Little Thank You",
-    "kicker": "Christmas Gift Set",
-    "description": "A thoughtful little thank-you, ready for the stocking or a favourite teacher. Each $12 set includes one artisan soap, an all-natural sisal soap bag and a bamboo soap dish, finished with festive wrapping.",
-    "cardDescription": "One artisan soap, an all-natural sisal bag and a bamboo soap dish. A ready-to-give thank-you for teachers, hosts and stockings.",
+    "kicker": "Gift Set",
+    "description": "A thoughtful little thank-you, ready for a favourite teacher or a thoughtful host. Each $12 set includes one artisan soap, an all-natural sisal soap bag and a bamboo soap dish, wrapped by hand.",
+    "cardDescription": "One artisan soap, an all-natural sisal bag and a bamboo soap dish. A ready-to-give thank-you for teachers and hosts.",
     "ingredients": [],
     "price": 12,
     "stock": null,

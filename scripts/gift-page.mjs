@@ -1,13 +1,13 @@
 import { readFileSync, writeFileSync } from 'node:fs';
-import { christmasLights } from '../christmas-lights.js';
+
 
 const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
 const localized = (en, fr) => `data-en="${escape(en)}" data-fr="${escape(fr)}"`;
 const format = (value, locale) => new Intl.NumberFormat(locale, {style:'currency',currency:'CAD'}).format(value);
 
-export const christmasHeroPhoto = 'images/christmas/gift-complete-care.webp';
+export const giftHeroPhoto = 'images/christmas/gift-complete-care.webp';
 
-export function buildChristmasPage(products, french) {
+export function buildGiftPage(products, french) {
   const renderCard = id => {
     const product = products.find(item => item.id === id);
     const fr = french.find(item => item.id === id);
@@ -30,22 +30,13 @@ export function buildChristmasPage(products, french) {
     <p class="catalog-empty" ${localized('No products currently available', 'Aucun produit disponible pour le moment')} hidden>No products currently available</p>`;
   const collection = [
     ['gift-collection','Wrapped gift sets','Coffrets prêts à offrir',['gift-soap-duo','gift-soap-trio','gift-soap-quartet','gift-soap-and-scrub','gift-soap-and-roll-on','gift-complete-care','gift-little-thank-you','solid-dish-soap']],
-    ['small-gifts','Small gifts & stocking stuffers','Petits cadeaux et surprises pour le bas de Noël',['odds-n-ends','sourdough-crepe-mix','menthol-shower-steamer']]
+    ['small-gifts','Small gifts','Petits cadeaux',['odds-n-ends','sourdough-crepe-mix','menthol-shower-steamer']]
   ].map(([section,title,fr,ids])=>`<section class="section shell gift-collection" id="${section}" aria-labelledby="${section}-title">
     <div class="section-heading gift-section-heading">
       <h2 id="${section}-title" ${localized(title,fr)}>${title}</h2>
-      <div class="gift-section-trim" aria-hidden="true">
-        <div class="gift-snow gift-snow--trim"></div>
-        ${christmasLights}
-      </div>
     </div>
-    ${renderGrid(ids, section === "small-gifts" ? ' data-stocking-carousel role="region" aria-labelledby="small-gifts-title" tabindex="0"' : "")}
+    ${renderGrid(ids, section === "small-gifts" ? ' data-small-gifts role="region" aria-labelledby="small-gifts-title" tabindex="0"' : "")}
   </section>`).join('\n');
-  for (const [file, markup] of [
-    ['gift-sets.html',collection],
-    ['christmas.html',renderGrid(['gift-soap-duo','gift-soap-trio','gift-soap-and-scrub','gift-complete-care'])]
-  ]) {
-    const page = readFileSync(file,'utf8');
-    writeFileSync(file,page.replace(/<!-- CHRISTMAS-CARDS -->[\s\S]*?<!-- \/CHRISTMAS-CARDS -->/,`<!-- CHRISTMAS-CARDS -->\n${markup}\n<!-- /CHRISTMAS-CARDS -->`));
-  }
+  const page = readFileSync('gift-sets.html','utf8');
+  writeFileSync('gift-sets.html',page.replace(/<!-- GIFT-CARDS -->[\s\S]*?<!-- \/GIFT-CARDS -->/, `<!-- GIFT-CARDS -->\n${collection}\n<!-- /GIFT-CARDS -->`));
 }

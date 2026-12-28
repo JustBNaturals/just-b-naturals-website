@@ -4,11 +4,13 @@ import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 import * as promotion from '../promotion.js';
 import * as delivery from '../delivery.js';
+import * as priority from '../product-priority.js';
+import {productTitleMarkup} from '../product-title.js';
 import {PRODUCTS} from '../product-data.js';
 function storefront(french=false){
-  const storage=new Map();const context={PRODUCTS:structuredClone(PRODUCTS),...promotion,...delivery,console,URLSearchParams,Intl,Date,Map,Set,JSON,Math,Number,String,Array,Boolean,encodeURIComponent,decodeURIComponent,setTimeout,clearTimeout,
+  const storage=new Map();const context={PRODUCTS:structuredClone(PRODUCTS),...promotion,...delivery,...priority,productTitleMarkup,Event,console,URLSearchParams,Intl,Date,Map,Set,JSON,Math,Number,String,Array,Boolean,encodeURIComponent,decodeURIComponent,setTimeout,clearTimeout,
     location:{search:french?'?lang=fr':''},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},
-    document:{documentElement:{classList:{add(){}}},body:{dataset:{}},cookie:'',querySelector:()=>null,querySelectorAll:()=>[],addEventListener(){}},
+    document:{documentElement:{classList:{add(){}}},body:{dataset:{}},cookie:'',dispatchEvent(){},querySelector:()=>null,querySelectorAll:()=>[],addEventListener(){}},
     window:{location:{protocol:'https:'}},campaignLanguage:french?'fr':'en',t:en=>en};
   vm.createContext(context);if(french)vm.runInContext(readFileSync(new URL('../fr.js',import.meta.url),'utf8'),context);
   let source=readFileSync(new URL('../script.js',import.meta.url),'utf8').replace(/^import .*;\n/gm,'');
@@ -27,8 +29,8 @@ test('cart quantity changes, removal, refresh persistence and fallback summary u
 
 test('existing French system translates soaps and includes the current Mocha bar in the offer',()=>{
   const {h}=storefront(true);const config={...promotion.CAMPAIGN_DEFAULTS,startDate:'2020-01-01',endDate:'2030-01-01'};
-  assert.equal(h.products.find(p=>p.id==='matcha-lavender-soap').name,'Matcha et lavande');
-  assert.equal(h.products.find(p=>p.id==='almond-milk-mocha-soap').name,'Mocha Latté');
+  assert.equal(h.products.find(p=>p.id==='matcha-lavender-soap').name,'Matcha et lavande (Lavande, bergamote, patchouli et bois de cèdre)');
+  assert.equal(h.products.find(p=>p.id==='almond-milk-mocha-soap').name,'Mocha Latté (Espresso, cacao et lait d’amande)');
   h.set([{id:'almond-milk-mocha-soap',quantity:2}],config);assert.equal(h.price().itemSubtotalCents,1400);
 });
 
