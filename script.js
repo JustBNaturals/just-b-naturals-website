@@ -1510,7 +1510,7 @@ async function showRecentPicks(inventory) {
     if(!picks.length)return;
     const title=kind==='purchased'?t('Recently purchased','Achats récents'):t('Recently added to carts','Ajouts récents aux paniers');
     const cards=picks.map(p=>`<li><a href="${productPageUrl(p)}">
-      <img src="${escapeHtml(p.image)}" alt="" width="62" height="66" loading="lazy">
+      <span class="picks-photo"><img src="${escapeHtml(p.image)}" alt="" width="62" height="70" loading="lazy"></span>
       <span>${productTitleMarkup(p.name,Boolean(p.nameFr))}<small>${formatPrice(p.price)}</small></span>
     </a></li>`).join('');
     section.innerHTML=`<div class="picks-title"><h2 id="recent-title">${title}</h2>
@@ -1611,6 +1611,13 @@ async function loadInventory() {
   updateAvailabilitySummaries();
   renderCampaignProducts();
   renderOrderList();
+  // A direct link can land before the featured grid has any height.
+  const reviewsTarget = document.querySelector('[data-review-home]:target');
+  if (reviewsTarget) requestAnimationFrame(() => {
+    if (reviewsTarget.getBoundingClientRect().top > window.innerHeight / 2) {
+      reviewsTarget.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  });
 }
 
 function initializeAvailabilityNotifications() {
