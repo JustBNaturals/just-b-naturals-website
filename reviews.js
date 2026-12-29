@@ -15,9 +15,14 @@ function reviewDetails(r){
   const context=[r.product_id?nameFor(r.product_id):'',r.source==='facebook'?t('Facebook testimonial','Témoignage Facebook'):'',r.source==='facebook'&&fr?'Traduction':''].filter(Boolean).join(' · ');
   return {quote,originalLang,photo,stars,context};
 }
-function reviewCard(r,i){
+const reviewTones=['sage','apricot','mist','honey','lavender'];
+function reviewCard(r,i,all){
+  const initial=Array.from(String(r.author||'').trim())[0]?.toLocaleUpperCase(fr?'fr':'en')||'✿';
+  // Don't repeat the same colour when looping from the last review to the first.
+  const tone=reviewTones[i%reviewTones.length];
+  const colour=i>0&&i===all.length-1&&tone===reviewTones[0]?reviewTones[1]:tone;
   const {quote,originalLang,photo,stars,context}=reviewDetails(r);
-  return `<article class="justb-review-card" aria-label="${esc(r.author)}"><div class="review-card-head"><div class="review-credit"><strong>${esc(r.author)}</strong><small>${esc(formatDate(r.created_at))}</small></div>${stars}</div><div class="review-card-body${photo?' has-photo':''}"><blockquote lang="${originalLang}">${esc(quote)}</blockquote>${photo?`<img class="review-photo" src="${esc(photo)}" alt="${t('Customer’s Just B products','Produits Just B du client')}" loading="lazy" decoding="async">`:''}</div><div class="review-card-footer">${context?`<small class="review-context">${esc(context)}</small>`:''}<button type="button" class="review-read-more" data-review-full="${i}" aria-label="${esc(t('Read full review by ','Lire l’avis complet de ')+r.author)}">${t('Read full review','Lire l’avis complet')} <span aria-hidden="true">→</span></button></div></article>`;
+  return `<article class="justb-review-card" data-tone="${colour}" aria-label="${esc(r.author)}"><div class="review-card-head"><span class="review-monogram" aria-hidden="true">${esc(initial)}</span><div class="review-credit"><strong>${esc(r.author)}</strong><small>${esc(formatDate(r.created_at))}</small></div>${stars}</div><div class="review-card-body${photo?' has-photo':''}"><blockquote lang="${originalLang}">${esc(quote)}</blockquote>${photo?`<img class="review-photo" src="${esc(photo)}" alt="${t('Customer’s Just B products','Produits Just B du client')}" loading="lazy" decoding="async">`:''}</div><div class="review-card-footer">${context?`<small class="review-context">${esc(context)}</small>`:''}<button type="button" class="review-read-more" data-review-full="${i}" aria-label="${esc(t('Read full review by ','Lire l’avis complet de ')+r.author)}">${t('Read full review','Lire l’avis complet')} <span aria-hidden="true">→</span></button></div></article>`;
 }
 if(mount&&!mount.dataset.reviewInitialized){
  mount.dataset.reviewInitialized="true";mount.hidden=false;
@@ -57,16 +62,20 @@ if(mount&&!mount.dataset.reviewInitialized){
    const quote=card.querySelector('blockquote'),button=card.querySelector('.review-read-more');
    button.hidden=!card.querySelector('img')&&quote.scrollHeight<=quote.clientHeight+2;
  }
- function arrange(){
+ function arrange(departing=null){
    const count=cards.length;
-   // Each review gets just one slot, even with a small number of entries.
+   // The outgoing review shares the centre cell until the two faces pass.
    cards.forEach((card,i)=>{
      let slot=(i-active+count)%count;
      if(slot>count/2)slot-=count;
-     card.hidden=Math.abs(slot)>2;
-     card.dataset.slot=String(slot);
+     const leaving=card===departing;
+     const preview=slot!==0&&!leaving;
+     card.hidden=Math.abs(slot)>2&&!leaving;
+     card.dataset.slot=leaving?'leaving':String(slot);
+     card.classList.toggle('review-preview',preview);
      card.setAttribute('aria-hidden',String(slot!==0));
-     if(slot)card.querySelector('[data-review-full]').hidden=true;
+     card.inert=leaving;
+     if(preview)card.querySelector('[data-review-full]').hidden=true;
    });
    position.textContent=(active+1)+t(' of ',' sur ')+count;
    updatePreview();
@@ -77,22 +86,43 @@ if(mount&&!mount.dataset.reviewInitialized){
    turning=true;
    const direction=Math.sign(delta);
    const flip=!reduced.matches&&typeof list.animate==='function';
-   // Swap faces edge-on so the new review is never displayed backwards.
-   const edge=sign=>'perspective(950px) rotateY('+(sign*direction*89)+'deg) scale(.95)';
-   const face='perspective(950px) rotateY(0deg) scale(1)';
-   const animate=(node,from,to,duration,easing)=>
-     node.animate([{transform:from},{transform:to}],{duration,easing}).finished.catch(()=>{});
+   const previous=cards[active];
+   const animations=[];
+   active=(active+delta+cards.length)%cards.length;
    try{
-     if(flip)await animate(cards[active],face,edge(-1),235,'ease-in');
-     active=(active+delta+cards.length)%cards.length;
-     arrange();
-     if(flip){
-       for(const preview of list.querySelectorAll('[aria-hidden=true][data-slot]:not([hidden])')){
-         preview.animate([{opacity:.45},{opacity:1}],{duration:310,easing:'ease-out'});
-       }
-       await animate(cards[active],edge(1),face,380,'cubic-bezier(.13,.68,.25,1)');
+     if(!flip){arrange();return;}
+     const centres=new Map();
+     for(const preview of list.querySelectorAll('.review-preview:not([hidden])')){
+       const rect=preview.getBoundingClientRect();
+       if(rect.width)centres.set(preview,rect.left+rect.width/2);
      }
+     arrange(previous);
+     // Keep the text facing the reader. Forward and back use opposite edges.
+     const pose=(x,angle,scale,opacity)=>({
+       transform:'perspective(960px) translateX('+(direction*x)+'%) rotateY('+(direction*angle)+'deg) scale('+scale+')',
+       opacity
+     });
+     const face=pose(0,0,1,1);
+     animations.push(previous.animate([face,pose(-23,-38,.95,.93),pose(-83,-83,.79,0)],
+       {duration:470,easing:'cubic-bezier(.35,0,.55,1)',fill:'both'}));
+     animations.push(cards[active].animate([pose(81,82,.79,0),pose(29,41,.94,.98),face],
+       {delay:130,duration:530,easing:'cubic-bezier(.21,.62,.32,1)',fill:'both'}));
+     for(const preview of list.querySelectorAll('.review-preview:not([hidden])')){
+       const rect=preview.getBoundingClientRect();
+       if(!rect.width)continue;
+       const distance=centres.has(preview)?centres.get(preview)-rect.left-rect.width/2:direction*rect.width*1.3;
+       animations.push(preview.animate([
+         {transform:'translateX('+distance+'px)',opacity:centres.has(preview) ? 1 : 0},
+         {transform:'translateX(0)',opacity:1}
+       ],{duration:590,easing:'ease-in-out'}));
+     }
+     await Promise.allSettled(animations.map(animation=>animation.finished));
    }finally{
+     for(const animation of animations)animation.cancel();
+     if(flip){
+       arrange();
+       if(!previous.hidden&&!reduced.matches)previous.animate([{opacity:0},{opacity:1}],{duration:160});
+     }
      turning=false;
      schedule();
    }

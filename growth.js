@@ -67,9 +67,9 @@ export function initializeGrowth(api){
   const reviews=document.createElement('section');reviews.className='section shell justb-reviews';reviews.id='customer-reviews';reviews.dataset.customerReviews='';reviews.setAttribute('aria-labelledby','reviews-title');
   const before=document.querySelector('.related-products');if(before)before.before(reviews);else document.querySelector('main')?.append(reviews);
   if(!document.querySelector('link[rel="stylesheet"][href^="reviews.css"]')){
-   const style=document.createElement('link');style.rel='stylesheet';style.href='reviews.css?v=20261229-flip';document.head.append(style);
+   const style=document.createElement('link');style.rel='stylesheet';style.href='reviews.css?v=20261229-turn';document.head.append(style);
   }
-  import('./reviews.js?v=20261229-flip').catch(()=>{reviews.innerHTML='<h2 id="reviews-title">'+t('What are people loving from Just B?','Les coups de cœur de notre clientèle')+'</h2><p>'+t('Reviews could not be loaded. Please refresh to try again.','Impossible de charger les avis. Actualisez la page pour réessayer.')+'</p>';});
+  import('./reviews.js?v=20261229-turn').catch(()=>{reviews.innerHTML='<h2 id="reviews-title">'+t('What are people loving from Just B?','Les coups de cœur de notre clientèle')+'</h2><p>'+t('Reviews could not be loaded. Please refresh to try again.','Impossible de charger les avis. Actualisez la page pour réessayer.')+'</p>';});
  }
  let sticky=null;
  const purchase=document.querySelector('.product-detail-add');
