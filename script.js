@@ -1,5 +1,5 @@
 import { productTitleMarkup } from "./product-title.js?v=20261220-soap-scents";
-import { initializeGrowth, scentFamilies } from "./growth.js?v=20261228-market";
+import { initializeGrowth, scentFamilies } from "./growth.js?v=20261229-flip";
 import { isNewArrival, isDiscoverable, prioritizeProducts, rankFeatured, storefrontCategory } from "./product-priority.js?v=20261220-special";
 import { PRODUCTS } from "./product-data.js?v=20261228-market";
 import { LOCAL_DELIVERY_MAX_KM, LOCAL_DELIVERY_FEE_CENTS, FREE_DELIVERY_THRESHOLD_CENTS } from "./delivery.js";
@@ -1515,8 +1515,32 @@ async function showRecentPicks(inventory) {
     </a></li>`).join('');
     section.innerHTML=`<div class="picks-title"><h2 id="recent-title">${title}</h2>
       <span>${t('In the last 30 days','Au cours des 30 derniers jours')}</span></div>
-      <ul tabindex="0" aria-labelledby="recent-title">${cards}</ul>`;
+      <ul id="recent-items" tabindex="0" aria-labelledby="recent-title">${cards}</ul>
+      <div class="picks-nav" hidden>
+        <button type="button" aria-controls="recent-items" aria-label="${t('Previous recent products','Produits récents précédents')}">←</button>
+        <button type="button" aria-controls="recent-items" aria-label="${t('Next recent products','Produits récents suivants')}">→</button>
+      </div>`;
     section.hidden=false;
+    const row=section.querySelector('ul'),nav=section.querySelector('.picks-nav');
+    const [previous,next]=nav.children;
+    const update=()=>{
+      const end=row.scrollWidth-row.clientWidth;
+      nav.hidden=end<2;
+      previous.disabled=row.scrollLeft<2;
+      next.disabled=row.scrollLeft>=end-2;
+    };
+    function browse(direction){
+      const [first,second]=row.children;
+      if(!second)return;
+      const step=second.offsetLeft-first.offsetLeft;
+      row.scrollBy({left:direction*step,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    }
+    previous.addEventListener('click',()=>browse(-1));
+    next.addEventListener('click',()=>browse(1));
+    row.addEventListener('scroll',update,{passive:true});
+    if('ResizeObserver' in window)new ResizeObserver(update).observe(row);
+    else window.addEventListener('resize',update);
+    update();
   }catch { /* Keep shopping available even when activity data cannot be read. */ }
 }
 

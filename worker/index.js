@@ -400,7 +400,7 @@ async function serveAsset(request,env){
  const headers=new Headers(response.headers);headers.set('Cache-Control','no-cache');
  const id=/^\/product-(.+?)(?:\.html)?\/?$/.exec(url.pathname)?.[1];
  const product=PRODUCT_SEO[id];if(!product)return new Response(response.body,{status:response.status,headers});
- let html=await response.text();html=html.replace(/script\.js\?v=[^"'\s]+/g,"script.js?v=20261228-market");const fr=url.searchParams.get('lang')==='fr';
+ let html=await response.text();html=html.replace(/script\.js\?v=[^"'\s]+/g,"script.js?v=20261229-flip");const fr=url.searchParams.get('lang')==='fr';
  const name=fr?product.frName:product.name,description=fr?product.frDescription:product.description;
  if(product.soapScent)html=html.replace(/(<section class="shell product-prerender">[\s\S]*?<h1>)[\s\S]*?(<\/h1>)/,(_,a,b)=>a+productTitleMarkup(name,true)+b);
  const schema={'@context':'https://schema.org','@type':'Product',name,description,image:['https://justbnatural.ca/'+product.image],sku:id,brand:{'@type':'Brand',name:'Just B Natural'}};
